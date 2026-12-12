@@ -1,0 +1,257 @@
+/* ---------- Myno AI — exact recreation of the brand splash screen ---------- */
+
+:root {
+  --bg: #000000;
+  --btn-bg: #171717;
+  --bar-bg: #121212;
+  --bar-border: rgba(255, 255, 255, 0.055);
+  --ring: rgba(255, 255, 255, 0.1);
+  --text: #f5f5f5;
+  --text-gray: #808080;
+  --placeholder: #7d7d7d;
+  --mic-bg: #1b1b1b;
+  --send-fill: #737373;
+  --send-arrow: #0e0e0e;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: var(--text);
+}
+
+/* Full-viewport black stage; the phone screen is centered with its exact
+   841:1799 aspect ratio (same dimensions as the reference capture). */
+.stage {
+  height: 100dvh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+.screen {
+  position: relative;
+  /* Exact 841:1799 aspect ratio (the reference capture's dimensions). */
+  width: min(100vw, calc(100dvh * 0.46748));
+  height: min(100dvh, calc(100vw * 2.13912));
+  background: var(--bg);
+  container-type: size;
+  overflow: hidden;
+}
+
+/* ---------- top bar ---------- */
+.top-bar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.icon-circle {
+  position: absolute;
+  top: 1.11cqh; /* y = 20 design px */
+  width: 11.05cqw; /* 93 design px */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+  color: var(--text);
+  transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-circle:active {
+  transform: scale(0.93);
+  filter: brightness(1.25);
+}
+
+.icon-circle {
+  left: 3.44cqw; /* x = 29 */
+}
+
+.icon-circle--right {
+  left: auto;
+  right: 3.44cqw; /* right edge x = 812 */
+}
+
+.icon-menu {
+  width: 6.75cqw; /* lines span 38 design px */
+  height: 6.75cqw;
+}
+
+.icon-sliders {
+  width: 5.6cqw;
+  height: 5.6cqw;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 33.94cqh; /* y = 611 design px, logo area */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 31.1cqw; /* 262 design px */
+  height: 18.89cqh; /* 340 design px */
+  display: block;
+}
+
+.brand {
+  margin: 1.78cqh 0 0; /* gap 32 design px below the logo */
+  font-size: 6.9cqw; /* ~58 design px */
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.brand__name {
+  color: var(--text);
+}
+
+.brand__suffix {
+  color: var(--text-gray);
+}
+
+/* ---------- input bar ---------- */
+.input-bar {
+  position: absolute;
+  left: 3.33cqw; /* x = 28 */
+  bottom: 6.38cqh; /* y = 1586 .. 1799 - 1684 = 115 design px */
+  width: 93.3cqw; /* 784 design px */
+  height: 5.45cqh; /* 98 design px */
+  background: var(--bar-bg);
+  border: 1px solid var(--bar-border);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  padding: 0 1.3cqw; /* 11 design px right */
+}
+
+.plus-circle {
+  flex: 0 0 auto;
+  width: 8.2cqw; /* 69 design px */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid var(--ring);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 1.78cqw; /* x = 43 */
+  color: var(--text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.plus-circle:active {
+  transform: scale(0.92);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.icon-plus {
+  width: 3.9cqw;
+  height: 3.9cqw;
+}
+
+.query-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.95cqw; /* ~28 design px */
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  padding: 0 0 0 6.3cqw;
+  caret-color: var(--text);
+  border-radius: 9999px;
+}
+
+.query-input::selection {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.query-input::placeholder {
+  color: var(--placeholder);
+}
+
+.mic-circle {
+  flex: 0 0 auto;
+  width: 8.8cqw; /* 74 design px */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mic-bg);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 1.65cqw; /* 14 design px gap to send */
+  color: var(--text);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.mic-circle:active {
+  transform: scale(0.9);
+  background-color: #262626;
+}
+
+.icon-mic {
+  width: 5.2cqw;
+  height: 5.2cqw;
+}
+
+.send-circle {
+  flex: 0 0 auto;
+  width: 8.9cqw; /* 75 design px */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 38%, #7c7c7c, #6e6e6e);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--send-arrow);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.send-circle:active {
+  transform: scale(0.9);
+  filter: brightness(1.12);
+}
+
+.icon-send {
+  width: 5.5cqw;
+  height: 5.5cqw;
+}
