@@ -1,31 +1,24 @@
-# Myno AI
+# Myno IA
 
-Splash screen + chat "Nymo AI" refeito 100% em HTML, CSS e JavaScript
-(sem React, sem Vite, sem build). O chat se adapta ao formato da tela:
-
-- **Telas estreitas (celulares)** — a recriação pixel-a-pixel da tela
-  original 841×1799 (proporção 0,46748), usando unidades `cqw`/`cqh`
-  de container query.
-- **Telas largas, tablets e modo paisagem** — layout full-viewport com
-  coluna de chat centralizada (~700 px), logo maior e botões em `clamp()`.
+Chat "Myno AI" — site estático em HTML + CSS (Tailwind via CDN) + JavaScript
+puro, com ícones Lucide e formatação Markdown via Marked.js.
 
 ## Estrutura
 
-- `index.html` — marcação completa: top bar (menu + ajustes), hero (logo +
-  "Nymo AI"), mensagens, botão "ir para o fim" e barra de input inferior
-  (`+`, placeholder "Fazer uma pergunta", microfone e enviar).
-- `assets/css/styles.css` — design de 841×1799 (narrow) + layout adaptativo
-  full-viewport (≥700 px ou paisagem). Poppins auto-hospedada em `assets/fonts/`.
-- `assets/js/app.js` — lógica do chat em vanilla JS: estado splash→chat,
-  mensagens (usuário + assistente simulado), indicador de digitação,
-  auto-scroll + botão "voltar ao fim", microfone (SpeechRecognition, com
-  fallback honesto), `+`/menu/ajustes com feedback, e `aria-live`.
-- `assets/fonts/` — Poppins 300 + 400 (woff2), servidas estaticamente.
+- `index.html` — site completo em um único arquivo:
+  - Tela inicial com logo (`assets/logo.png`) e "Oque vamos desenvolver?"
+  - Chat com entrada do usuário (bolha branca) e respostas do assistente
+    (bolha cinza com Markdown formatado), indicador de digitação animado
+    e auto-scroll suave.
+  - Barra de contexto (Acesso / Projeto) e barra inferior de controle.
+  - Integração com a API Gemini do Google (`gemini-3-flash-preview`) —
+    **a chave da API está vazia no arquivo** (`const apiKey = "";`), então
+    as respostas falham com "Instabilidade na conexão. Tente novamente."
+    até que a chave seja configurada pelo detentor do site.
 
 ## Rodando
 
-Sem build e sem dependências — sirva a pasta da raiz com qualquer servidor
-estático:
+Sem build — sirva a pasta da raiz com qualquer servidor estático:
 
 ```bash
 npx serve .
@@ -33,13 +26,11 @@ npx serve .
 python3 -m http.server 8080
 ```
 
-Abra o endereço gerado no navegador.
+## Notas
 
-## Notas / divergências
-
-- **Chat sem backend.** As respostas do assistente são simuladas no cliente
-  (indicador de digitação + resposta de demonstração marcada como such).
-  Nada é enviado a nenhum servidor.
-- Ícone de ajustes: original usava "trilha + anel" (não existe na Lucide);
-  aqui usa o equivalente "sliders" (trilhas horizontais com knobs) em SVG puro.
-- **Não há PWA, analytics ou serviço de terceiros.** Tudo é estático.
+- As fontes Poppins, Tailwind e Lucide não são auto-hospedadas: os scripts
+  e estilos vêm das CDNs oficiais (Tailwind, unpkg, jsDelivr, Google Fonts).
+- Não há PWA, analytics ou backend próprio; a chave da API é inserida
+  diretamente no código (não ideal — ver notas de segurança abaixo).
+- A chave da API inserida cliente-side fica exposta no navegador. Em produção,
+  prefira chamar um endpoint próprio com a chave server-side.

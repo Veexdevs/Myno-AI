@@ -1,105 +1,867 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Nymo AI — IA para sua pergunta a qualquer hora" />
-    <meta property="og:title" content="Nymo AI" />
-    <meta property="og:description" content="Faça uma pergunta" />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22424%20246%20800%201156%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cpath%20d%3D%22M650.0%2C891.5%20L597.0%2C864.5%20L573.0%2C854.5%20L544.0%2C844.5%20L510.0%2C835.5%20L484.0%2C831.5%20L483.0%2C830.5%20L425.0%2C827.5%20L424.5%2C821.0%20L431.0%2C819.5%20L483.0%2C817.5%20L484.0%2C816.5%20L510.0%2C812.5%20L534.0%2C806.5%20L565.0%2C796.5%20L606.0%2C779.5%20L643.0%2C760.5%20L674.0%2C739.5%20L686.0%2C729.5%20L703.5%2C712.0%20L723.5%2C686.0%20L736.5%2C665.0%20L751.5%2C635.0%20L763.5%2C605.0%20L778.5%2C557.0%20L794.5%2C492.0%20L809.5%2C417.0%20L812.5%2C383.0%20L813.5%2C382.0%20L813.5%2C372.0%20L814.5%2C371.0%20L816.5%2C333.0%20L817.5%2C332.0%20L820.5%2C248.0%20L822.0%2C246.5%20L826.0%2C246.5%20L827.5%2C248.0%20L827.5%2C262.0%20L828.5%2C263.0%20L829.5%2C314.0%20L830.5%2C315.0%20L830.5%2C332.0%20L831.5%2C333.0%20L833.5%2C371.0%20L834.5%2C372.0%20L834.5%2C382.0%20L835.5%2C383.0%20L838.5%2C417.0%20L843.5%2C441.0%20L843.5%2C446.0%20L869.5%2C557.0%20L884.5%2C605.0%20L898.5%2C639.0%20L863.5%2C676.0%20L771.5%2C768.0%20L739.5%2C802.0%20L650.0%2C891.5%20Z%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Cpath%20d%3D%22M652.0%2C680.5%20L642.0%2C680.5%20L636.5%2C675.0%20L536.5%2C551.0%20L462.5%2C463.0%20L459.5%2C459.0%20L461.0%2C455.5%20L467.0%2C457.5%20L487.0%2C472.5%20L500.0%2C480.5%20L504.0%2C484.5%20L507.0%2C485.5%20L547.0%2C513.5%20L579.0%2C537.5%20L589.0%2C543.5%20L653.0%2C590.5%20L674.0%2C604.5%20L678.0%2C608.5%20L685.0%2C612.5%20L691.5%2C619.0%20L693.5%2C628.0%20L693.5%2C636.0%20L690.5%2C649.0%20L685.5%2C659.0%20L672.0%2C672.5%20L663.0%2C677.5%20L652.0%2C680.5%20Z%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Cpath%20d%3D%22M1007.0%2C681.5%20L994.0%2C679.5%20L981.0%2C673.5%20L974.0%2C668.5%20L966.5%2C660.0%20L960.5%2C649.0%20L957.5%2C637.0%20L957.5%2C628.0%20L959.5%2C620.0%20L961.5%2C617.0%20L1050.0%2C554.5%20L1161.0%2C473.5%20L1189.0%2C455.5%20L1190.5%2C459.0%20L1188.5%2C462.0%20L1174.5%2C478.0%20L1159.5%2C499.0%20L1127.5%2C536.0%20L1015.5%2C675.0%20L1011.0%2C679.5%20L1007.0%2C681.5%20Z%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Cpath%20d%3D%22M826.0%2C1401.5%20L822.0%2C1401.5%20L820.5%2C1400.0%20L817.5%2C1316.0%20L816.5%2C1315.0%20L814.5%2C1277.0%20L813.5%2C1276.0%20L813.5%2C1266.0%20L812.5%2C1265.0%20L812.5%2C1256.0%20L811.5%2C1255.0%20L808.5%2C1224.0%20L797.5%2C1169.0%20L778.5%2C1091.0%20L763.5%2C1043.0%20L743.5%2C996.0%20L723.5%2C962.0%20L708.5%2C942.0%20L694.5%2C926.0%20L809.5%2C807.0%20L927.0%2C689.5%20L944.5%2C712.0%20L962.0%2C729.5%20L974.0%2C739.5%20L1005.0%2C760.5%20L1042.0%2C779.5%20L1083.0%2C796.5%20L1114.0%2C806.5%20L1138.0%2C812.5%20L1164.0%2C816.5%20L1165.0%2C817.5%20L1223.0%2C820.5%20L1223.5%2C827.0%20L1217.0%2C828.5%20L1165.0%2C830.5%20L1164.0%2C831.5%20L1138.0%2C835.5%20L1114.0%2C841.5%20L1083.0%2C851.5%20L1042.0%2C868.5%20L1005.0%2C887.5%20L974.0%2C908.5%20L962.0%2C918.5%20L944.5%2C936.0%20L924.5%2C962.0%20L911.5%2C983.0%20L896.5%2C1013.0%20L884.5%2C1043.0%20L869.5%2C1091.0%20L850.5%2C1169.0%20L839.5%2C1224.0%20L836.5%2C1255.0%20L835.5%2C1256.0%20L832.5%2C1301.0%20L831.5%2C1302.0%20L831.5%2C1315.0%20L830.5%2C1316.0%20L830.5%2C1333.0%20L829.5%2C1334.0%20L828.5%2C1385.0%20L827.5%2C1386.0%20L827.5%2C1400.0%20L826.0%2C1401.5%20Z%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Cpath%20d%3D%22M1189.0%2C1207.5%20L1183.0%2C1204.5%20L964.0%2C1047.5%20L959.5%2C1043.0%20L957.5%2C1038.0%20L957.5%2C1021.0%20L962.5%2C1006.0%20L970.5%2C995.0%20L981.0%2C986.5%20L991.0%2C981.5%20L1000.0%2C979.5%20L1010.0%2C980.5%20L1181.5%2C1190.0%20L1190.5%2C1203.0%20L1190.5%2C1206.0%20L1189.0%2C1207.5%20Z%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Cpath%20d%3D%22M461.0%2C1208.5%20L458.5%2C1207.0%20L459.5%2C1202.0%20L521.5%2C1125.0%20L609.5%2C1019.0%20L625.5%2C998.0%20L641.0%2C980.5%20L655.0%2C980.5%20L664.0%2C983.5%20L674.0%2C989.5%20L682.5%2C998.0%20L689.5%2C1010.0%20L693.5%2C1029.0%20L692.5%2C1039.0%20L690.5%2C1044.0%20L687.0%2C1047.5%20L461.0%2C1208.5%20Z%22%20fill%3D%22%23F5F5F5%22%2F%3E%3C%2Fsvg%3E" />
-    <title>Nymo AI</title>
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  <body>
-    <div class="stage">
-      <main class="screen is-splash" id="app" aria-label="Nymo AI">
-      
-        <!-- Top bar -->
-        <header class="top-bar">
-          <button class="icon-circle icon-circle--left" id="menuBtn" aria-label="Abrir menu">
-            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="18" x2="20" y2="18" />
-            </svg>
-          </button>
-          <button class="icon-circle icon-circle--right" id="slidersBtn" aria-label="Ajustes">
-            <svg class="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="21" y1="4" x2="14" y2="4" />
-              <line x1="10" y1="4" x2="3" y2="4" />
-              <line x1="21" y1="12" x2="12" y2="12" />
-              <line x1="8" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="20" x2="16" y2="20" />
-              <line x1="12" y1="20" x2="3" y2="20" />
-              <line x1="14" y1="2" x2="14" y2="6" />
-              <line x1="8" y1="10" x2="8" y2="14" />
-              <line x1="16" y1="18" x2="16" y2="22" />
-            </svg>
-          </button>
-        </header>
 
-        <!-- Hero (splash state) -->
-        <section class="hero" aria-hidden="true">
-          <svg class="logo" viewBox="424 246 800 1156" role="img" aria-label="Nymo AI">
-      <g fill="#F5F5F5"><path d="M650.0,891.5 L597.0,864.5 L573.0,854.5 L544.0,844.5 L510.0,835.5 L484.0,831.5 L483.0,830.5 L425.0,827.5 L424.5,821.0 L431.0,819.5 L483.0,817.5 L484.0,816.5 L510.0,812.5 L534.0,806.5 L565.0,796.5 L606.0,779.5 L643.0,760.5 L674.0,739.5 L686.0,729.5 L703.5,712.0 L723.5,686.0 L736.5,665.0 L751.5,635.0 L763.5,605.0 L778.5,557.0 L794.5,492.0 L809.5,417.0 L812.5,383.0 L813.5,382.0 L813.5,372.0 L814.5,371.0 L816.5,333.0 L817.5,332.0 L820.5,248.0 L822.0,246.5 L826.0,246.5 L827.5,248.0 L827.5,262.0 L828.5,263.0 L829.5,314.0 L830.5,315.0 L830.5,332.0 L831.5,333.0 L833.5,371.0 L834.5,372.0 L834.5,382.0 L835.5,383.0 L838.5,417.0 L843.5,441.0 L843.5,446.0 L869.5,557.0 L884.5,605.0 L898.5,639.0 L863.5,676.0 L771.5,768.0 L739.5,802.0 L650.0,891.5 Z"/>
-      <path d="M652.0,680.5 L642.0,680.5 L636.5,675.0 L536.5,551.0 L462.5,463.0 L459.5,459.0 L461.0,455.5 L467.0,457.5 L487.0,472.5 L500.0,480.5 L504.0,484.5 L507.0,485.5 L547.0,513.5 L579.0,537.5 L589.0,543.5 L653.0,590.5 L674.0,604.5 L678.0,608.5 L685.0,612.5 L691.5,619.0 L693.5,628.0 L693.5,636.0 L690.5,649.0 L685.5,659.0 L672.0,672.5 L663.0,677.5 L652.0,680.5 Z"/>
-      <path d="M1007.0,681.5 L994.0,679.5 L981.0,673.5 L974.0,668.5 L966.5,660.0 L960.5,649.0 L957.5,637.0 L957.5,628.0 L959.5,620.0 L961.5,617.0 L1050.0,554.5 L1161.0,473.5 L1189.0,455.5 L1190.5,459.0 L1188.5,462.0 L1174.5,478.0 L1159.5,499.0 L1127.5,536.0 L1015.5,675.0 L1011.0,679.5 L1007.0,681.5 Z"/>
-      <path d="M826.0,1401.5 L822.0,1401.5 L820.5,1400.0 L817.5,1316.0 L816.5,1315.0 L814.5,1277.0 L813.5,1276.0 L813.5,1266.0 L812.5,1265.0 L812.5,1256.0 L811.5,1255.0 L808.5,1224.0 L797.5,1169.0 L778.5,1091.0 L763.5,1043.0 L743.5,996.0 L723.5,962.0 L708.5,942.0 L694.5,926.0 L809.5,807.0 L927.0,689.5 L944.5,712.0 L962.0,729.5 L974.0,739.5 L1005.0,760.5 L1042.0,779.5 L1083.0,796.5 L1114.0,806.5 L1138.0,812.5 L1164.0,816.5 L1165.0,817.5 L1223.0,820.5 L1223.5,827.0 L1217.0,828.5 L1165.0,830.5 L1164.0,831.5 L1138.0,835.5 L1114.0,841.5 L1083.0,851.5 L1042.0,868.5 L1005.0,887.5 L974.0,908.5 L962.0,918.5 L944.5,936.0 L924.5,962.0 L911.5,983.0 L896.5,1013.0 L884.5,1043.0 L869.5,1091.0 L850.5,1169.0 L839.5,1224.0 L836.5,1255.0 L835.5,1256.0 L832.5,1301.0 L831.5,1302.0 L831.5,1315.0 L830.5,1316.0 L830.5,1333.0 L829.5,1334.0 L828.5,1385.0 L827.5,1386.0 L827.5,1400.0 L826.0,1401.5 Z"/>
-      <path d="M1189.0,1207.5 L1183.0,1204.5 L964.0,1047.5 L959.5,1043.0 L957.5,1038.0 L957.5,1021.0 L962.5,1006.0 L970.5,995.0 L981.0,986.5 L991.0,981.5 L1000.0,979.5 L1010.0,980.5 L1181.5,1190.0 L1190.5,1203.0 L1190.5,1206.0 L1189.0,1207.5 Z"/>
-      <path d="M461.0,1208.5 L458.5,1207.0 L459.5,1202.0 L521.5,1125.0 L609.5,1019.0 L625.5,998.0 L641.0,980.5 L655.0,980.5 L664.0,983.5 L674.0,989.5 L682.5,998.0 L689.5,1010.0 L693.5,1029.0 L692.5,1039.0 L690.5,1044.0 L687.0,1047.5 L461.0,1208.5 Z"/>
-    </g></svg>
-          <h1 class="brand"><span class="brand__name">Nymo</span> <span class="brand__suffix">AI</span></h1>
-        </section>
+<head>
 
-        <!-- Compact brand chip (chat mode) -->
-        <div class="brand-chip" aria-hidden="true">
-          <svg class="brand-chip-logo" viewBox="424 246 800 1156" aria-hidden="true"><g fill="#F5F5F5"><path d="M650.0,891.5 L597.0,864.5 L573.0,854.5 L544.0,844.5 L510.0,835.5 L484.0,831.5 L483.0,830.5 L425.0,827.5 L424.5,821.0 L431.0,819.5 L483.0,817.5 L484.0,816.5 L510.0,812.5 L534.0,806.5 L565.0,796.5 L606.0,779.5 L643.0,760.5 L674.0,739.5 L686.0,729.5 L703.5,712.0 L723.5,686.0 L736.5,665.0 L751.5,635.0 L763.5,605.0 L778.5,557.0 L794.5,492.0 L809.5,417.0 L812.5,383.0 L813.5,382.0 L813.5,372.0 L814.5,371.0 L816.5,333.0 L817.5,332.0 L820.5,248.0 L822.0,246.5 L826.0,246.5 L827.5,248.0 L827.5,262.0 L828.5,263.0 L829.5,314.0 L830.5,315.0 L830.5,332.0 L831.5,333.0 L833.5,371.0 L834.5,372.0 L834.5,382.0 L835.5,383.0 L838.5,417.0 L843.5,441.0 L843.5,446.0 L869.5,557.0 L884.5,605.0 L898.5,639.0 L863.5,676.0 L771.5,768.0 L739.5,802.0 L650.0,891.5 Z"/>
-      <path d="M652.0,680.5 L642.0,680.5 L636.5,675.0 L536.5,551.0 L462.5,463.0 L459.5,459.0 L461.0,455.5 L467.0,457.5 L487.0,472.5 L500.0,480.5 L504.0,484.5 L507.0,485.5 L547.0,513.5 L579.0,537.5 L589.0,543.5 L653.0,590.5 L674.0,604.5 L678.0,608.5 L685.0,612.5 L691.5,619.0 L693.5,628.0 L693.5,636.0 L690.5,649.0 L685.5,659.0 L672.0,672.5 L663.0,677.5 L652.0,680.5 Z"/>
-      <path d="M1007.0,681.5 L994.0,679.5 L981.0,673.5 L974.0,668.5 L966.5,660.0 L960.5,649.0 L957.5,637.0 L957.5,628.0 L959.5,620.0 L961.5,617.0 L1050.0,554.5 L1161.0,473.5 L1189.0,455.5 L1190.5,459.0 L1188.5,462.0 L1174.5,478.0 L1159.5,499.0 L1127.5,536.0 L1015.5,675.0 L1011.0,679.5 L1007.0,681.5 Z"/>
-      <path d="M826.0,1401.5 L822.0,1401.5 L820.5,1400.0 L817.5,1316.0 L816.5,1315.0 L814.5,1277.0 L813.5,1276.0 L813.5,1266.0 L812.5,1265.0 L812.5,1256.0 L811.5,1255.0 L808.5,1224.0 L797.5,1169.0 L778.5,1091.0 L763.5,1043.0 L743.5,996.0 L723.5,962.0 L708.5,942.0 L694.5,926.0 L809.5,807.0 L927.0,689.5 L944.5,712.0 L962.0,729.5 L974.0,739.5 L1005.0,760.5 L1042.0,779.5 L1083.0,796.5 L1114.0,806.5 L1138.0,812.5 L1164.0,816.5 L1165.0,817.5 L1223.0,820.5 L1223.5,827.0 L1217.0,828.5 L1165.0,830.5 L1164.0,831.5 L1138.0,835.5 L1114.0,841.5 L1083.0,851.5 L1042.0,868.5 L1005.0,887.5 L974.0,908.5 L962.0,918.5 L944.5,936.0 L924.5,962.0 L911.5,983.0 L896.5,1013.0 L884.5,1043.0 L869.5,1091.0 L850.5,1169.0 L839.5,1224.0 L836.5,1255.0 L835.5,1256.0 L832.5,1301.0 L831.5,1302.0 L831.5,1315.0 L830.5,1316.0 L830.5,1333.0 L829.5,1334.0 L828.5,1385.0 L827.5,1386.0 L827.5,1400.0 L826.0,1401.5 Z"/>
-      <path d="M1189.0,1207.5 L1183.0,1204.5 L964.0,1047.5 L959.5,1043.0 L957.5,1038.0 L957.5,1021.0 L962.5,1006.0 L970.5,995.0 L981.0,986.5 L991.0,981.5 L1000.0,979.5 L1010.0,980.5 L1181.5,1190.0 L1190.5,1203.0 L1190.5,1206.0 L1189.0,1207.5 Z"/>
-      <path d="M461.0,1208.5 L458.5,1207.0 L459.5,1202.0 L521.5,1125.0 L609.5,1019.0 L625.5,998.0 L641.0,980.5 L655.0,980.5 L664.0,983.5 L674.0,989.5 L682.5,998.0 L689.5,1010.0 L693.5,1029.0 L692.5,1039.0 L690.5,1044.0 L687.0,1047.5 L461.0,1208.5 Z"/></g></svg>
-          <span class="brand-chip-text">Nymo<span> AI</span></span>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Myno IA</title>
+
+    
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    
+
+    <!-- Marked.js para formatação limpa de respostas (Markdown) -->
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Google Fonts: Inter e Source Serif 4 (para o visual editorial da referência) -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    fontFamily: {
+
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+
+                        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+
+                    },
+
+                    colors: {
+
+                        apple: {
+
+                            black: '#000000',
+
+                            dark: '#0A0A0C',
+
+                            gray1: '#141416',
+
+                            gray2: '#1C1C1E',
+
+                            gray3: '#2C2C2E',
+
+                            gray4: '#3A3A3C',
+
+                            muted: '#8E8E93',
+
+                            light: '#F5F5F7',
+
+                            white: '#FFFFFF'
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+
+    <style>
+
+        /* Apple Motion Physics & Smooth Transitions */
+
+        :root {
+
+            --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+
+            --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.15);
+
+        }
+
+
+
+        body {
+
+            background-color: #000000;
+
+            color: #F5F5F7;
+
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+
+            -webkit-font-smoothing: antialiased;
+
+            -moz-osx-font-smoothing: grayscale;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* Vidro Fosco estilo Apple (Frosted Glass) */
+
+        .apple-glass {
+
+            background: rgba(20, 20, 22, 0.72);
+
+            backdrop-filter: blur(24px) saturate(180%);
+
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+        }
+
+
+
+        .apple-glass-light {
+
+            background: rgba(28, 28, 30, 0.65);
+
+            backdrop-filter: blur(16px);
+
+            -webkit-backdrop-filter: blur(16px);
+
+        }
+
+
+
+        /* Animação de entrada estilo Apple Motion */
+
+        @keyframes appleSlideUp {
+
+            0% {
+
+                opacity: 0;
+
+                transform: translateY(18px) scale(0.97);
+
+                filter: blur(4px);
+
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform: translateY(0) scale(1);
+
+                filter: blur(0);
+
+            }
+
+        }
+
+
+
+        @keyframes pulseGlow {
+
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+
+            50% { transform: scale(1.08); opacity: 1; }
+
+        }
+
+
+
+        @keyframes typingDot {
+
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+
+            40% { transform: scale(1); opacity: 1; }
+
+        }
+
+
+
+        .animate-apple-in {
+
+            animation: appleSlideUp 0.55s var(--ease-apple) forwards;
+
+        }
+
+
+
+        .animate-orb {
+
+            animation: pulseGlow 4s ease-in-out infinite;
+
+        }
+
+
+
+        .dot-1 { animation: typingDot 1.4s infinite ease-in-out both; animation-delay: -0.32s; }
+
+        .dot-2 { animation: typingDot 1.4s infinite ease-in-out both; animation-delay: -0.16s; }
+
+        .dot-3 { animation: typingDot 1.4s infinite ease-in-out both; }
+
+
+
+        /* Scrollbar ultra-minimalista */
+
+        ::-webkit-scrollbar {
+
+            width: 5px;
+
+        }
+
+        ::-webkit-scrollbar-track {
+
+            background: transparent;
+
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: rgba(255, 255, 255, 0.12);
+
+            border-radius: 9999px;
+
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+
+            background: rgba(255, 255, 255, 0.25);
+
+        }
+
+
+
+        /* Micro-interação de clique estilo iOS */
+
+        .apple-btn {
+
+            transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, opacity 0.2s ease;
+
+        }
+
+        .apple-btn:active {
+
+            transform: scale(0.94);
+
+        }
+
+
+
+        /* Formatação de texto dentro das mensagens da Myno IA */
+
+        .prose-myno p { margin-bottom: 0.65rem; line-height: 1.6; }
+
+        .prose-myno p:last-child { margin-bottom: 0; }
+
+        .prose-myno strong { color: #FFFFFF; font-weight: 600; }
+
+        .prose-myno ul, .prose-myno ol { margin-left: 1.25rem; margin-bottom: 0.65rem; list-style-type: disc; }
+
+        .prose-myno code {
+
+            background: rgba(255, 255, 255, 0.1);
+
+            padding: 0.15rem 0.4rem;
+
+            border-radius: 0.375rem;
+
+            font-size: 0.875em;
+
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        }
+
+        .prose-myno pre {
+
+            background: #0A0A0C;
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            padding: 0.85rem;
+
+            border-radius: 0.85rem;
+
+            overflow-x: auto;
+
+            margin: 0.75rem 0;
+
+        }
+
+        .prose-myno pre code {
+
+            background: transparent;
+
+            padding: 0;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="h-screen w-screen flex flex-col justify-between bg-black text-apple-light selection:bg-white selection:text-black">
+
+
+
+    <!-- Header Minimalista -->
+
+    <header class="fixed top-0 left-0 right-0 z-30 px-5 sm:px-6 pt-5 pb-3 flex items-center justify-between bg-gradient-to-b from-black via-black/90 to-transparent">
+
+        <div class="flex items-center gap-3.5 text-white select-none">
+
+            <i data-lucide="align-left" class="w-5 h-5 stroke-[2]"></i>
+
+            <span class="font-serif text-[19px] font-semibold tracking-tight text-white">Myno AI</span>
+
         </div>
 
-        <!-- Conversation -->
-        <section class="messages" id="messages" aria-live="polite" aria-label="Conversa"></section>
+    </header>
 
-        <button class="jump-button" id="jumpBtn" type="button" aria-label="Ir para a última mensagem" hidden>
-          <svg class="jump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m19 9-7 7-7-7" />
-          </svg>
-        </button>
 
-        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-        <!-- Composer (pinned to bottom) -->
-        <form class="input-bar" id="composer" autocomplete="off" role="form" aria-label="Fazer uma pergunta">
-          <button type="button" class="plus-circle" id="plusBtn" aria-label="Adicionar">
-            <svg class="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="M12 5v14" />
-            </svg>
-          </button>
-          <input id="queryInput" class="query-input" type="text" placeholder="Fazer uma pergunta" aria-label="Fazer uma pergunta" autocomplete="off" spellcheck="false" />
-          <button type="button" class="mic-circle" id="micBtn" aria-label="Áudio" aria-pressed="false">
-            <svg class="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" y1="19" x2="12" y2="22" />
-            </svg>
-          </button>
-          <button type="submit" class="send-circle is-disabled" id="sendBtn" aria-label="Enviar" aria-disabled="true" disabled>
-            <svg class="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m5 12 7-7 7 7" />
-              <path d="M12 19V5" />
-            </svg>
-          </button>
-        </form>
-      </main>
-    </div>
-    <script src="assets/js/app.js" defer></script>
-  </body>
+    <!-- Área Principal do Chat -->
+
+    <main id="chat-container" class="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 pt-20 pb-6 scroll-smooth">
+
+        <div id="messages-wrapper" class="max-w-2xl mx-auto flex flex-col gap-6 min-h-full">
+
+            
+
+            <!-- Tela Inicial -->
+
+            <div id="welcome-screen" class="my-auto flex flex-col items-center justify-center text-center animate-apple-in select-none pb-6">
+
+                
+
+                <!-- Contêiner da Logo -->
+
+                <div id="myno-logo-container" class="mb-6 flex items-center justify-center">
+
+                    <img id="myno-logo-fallback" src="assets/logo.png" alt="Myno AI" width="68" height="96">
+
+                </div>
+
+
+
+                <!-- Título Serifado Central -->
+
+                <h1 class="font-serif text-[21px] sm:text-2xl font-medium text-white tracking-tight">
+
+                    Oque vamos desenvolver?
+
+                </h1>
+
+            </div>
+
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Barra Inferior de Controle Visual (Apenas digitação e envio funcionais) -->
+
+    <footer class="relative z-20 px-4 sm:px-6 pb-5 pt-2 bg-gradient-to-t from-black via-black to-transparent">
+
+        <div class="max-w-2xl mx-auto">
+
+
+
+            <!-- Container Externo Escuro -->
+
+            <div class="bg-[#161618] rounded-[26px] border border-white/[0.06] shadow-[0_10px_35px_rgba(0,0,0,0.85)] overflow-hidden">
+
+                
+
+                <!-- Barra de Contexto Visual -->
+
+                <div class="px-4 py-2.5 flex items-center gap-4 text-[13px] font-serif text-zinc-200 select-none">
+
+                    <div class="flex items-center gap-1.5">
+
+                        <i data-lucide="cloud" class="w-4 h-4 text-zinc-300 stroke-[1.8]"></i>
+
+                        <span>Acesso</span>
+
+                        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-zinc-400 stroke-[2]"></i>
+
+                    </div>
+
+
+
+                    <div class="flex items-center gap-1.5">
+
+                        <i data-lucide="archive" class="w-4 h-4 text-zinc-300 stroke-[1.8]"></i>
+
+                        <span>Sem Projeto</span>
+
+                        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-zinc-400 stroke-[2]"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Cartão Interno Elevado (Input + Barra de Ícones) -->
+
+                <form id="chat-form" onsubmit="handleSendMessage(event)" class="bg-[#232326] rounded-[24px] p-3.5 flex flex-col gap-3 border-t border-white/[0.05]">
+
+
+
+                    <!-- Campo de Mensagem -->
+
+                    <textarea 
+
+                        id="user-input" 
+
+                        rows="1" 
+
+                        placeholder="Digite uma mensagem ou comando com /..." 
+
+                        class="w-full bg-transparent text-white placeholder-zinc-500 font-serif text-[14.5px] resize-none focus:outline-none max-h-32 leading-relaxed"
+
+                        oninput="autoResizeTextarea(this)"
+
+                        onkeydown="handleKeyDown(event)"
+
+                    ></textarea>
+
+
+
+                    <!-- Linha Inferior de Ícones Lucide -->
+
+                    <div class="flex items-center justify-between pt-0.5">
+
+                        <!-- Ícones da Esquerda (Puramente visuais) -->
+
+                        <div class="flex items-center gap-3.5 pl-0.5 text-zinc-300">
+
+                            <i data-lucide="plus" class="w-5 h-5 stroke-[1.9]"></i>
+
+                            <i data-lucide="cable" class="w-5 h-5 stroke-[1.8]"></i>
+
+                        </div>
+
+
+
+                        <!-- Ícones da Direita (message-circle e mic visuais + botão enviar funcional) -->
+
+                        <div class="flex items-center gap-3.5">
+
+                            <i data-lucide="message-circle" class="w-5 h-5 stroke-[1.8] text-zinc-300"></i>
+
+                            <i data-lucide="mic" class="w-5 h-5 stroke-[1.8] text-zinc-300"></i>
+
+
+
+                            <button 
+
+                                type="submit" 
+
+                                id="send-btn"
+
+                                disabled
+
+                                class="apple-btn w-9 h-9 rounded-full bg-white text-black disabled:bg-[#3A3A3E] disabled:text-zinc-300 flex items-center justify-center transition-all"
+
+                                title="Enviar"
+
+                            >
+
+                                <i data-lucide="arrow-up" class="w-4 h-4 stroke-[2.2]"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <script>
+
+        // Inicializar ícones Lucide
+
+        lucide.createIcons();
+
+
+
+        // Configuração da API Gemini
+
+        const apiKey = ""; 
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+
+
+        const systemInstructionText = `Você é a Myno IA, uma inteligência artificial minimalista, elegante e objetiva. 
+
+        Responda sempre em português do Brasil de forma clara, direta e bem estruturada.`;
+
+
+
+        let conversationHistory = [];
+
+        let isGenerating = false;
+
+
+
+        const chatContainer = document.getElementById('chat-container');
+
+        const messagesWrapper = document.getElementById('messages-wrapper');
+
+        const welcomeScreen = document.getElementById('welcome-screen');
+
+        const userInput = document.getElementById('user-input');
+
+        const sendBtn = document.getElementById('send-btn');
+
+
+
+        function updateSendButtonState() {
+
+            const hasText = userInput.value.trim().length > 0;
+
+            sendBtn.disabled = !hasText || isGenerating;
+
+        }
+
+
+
+        userInput.addEventListener('input', updateSendButtonState);
+
+
+
+        function autoResizeTextarea(el) {
+
+            el.style.height = 'auto';
+
+            el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+
+        }
+
+
+
+        function handleKeyDown(e) {
+
+            if (e.key === 'Enter' && !e.shiftKey) {
+
+                e.preventDefault();
+
+                if (!sendBtn.disabled) {
+
+                    handleSendMessage(e);
+
+                }
+
+            }
+
+        }
+
+
+
+        function scrollToBottom() {
+
+            chatContainer.scrollTo({
+
+                top: chatContainer.scrollHeight,
+
+                behavior: 'smooth'
+
+            });
+
+        }
+
+
+
+        function appendUserMessage(text) {
+
+            if (welcomeScreen && welcomeScreen.parentNode) {
+
+                welcomeScreen.style.display = 'none';
+
+            }
+
+
+
+            const msgDiv = document.createElement('div');
+
+            msgDiv.className = 'flex flex-col items-end gap-1.5 animate-apple-in';
+
+            
+
+            const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+
+            msgDiv.innerHTML = `<div class="max-w-[82%] sm:max-w-[75%] bg-white text-black px-4 py-2.5 rounded-[22px] rounded-br-[6px] text-sm sm:text-base leading-relaxed">${safeText}</div>`;
+
+            
+
+            messagesWrapper.appendChild(msgDiv);
+
+            scrollToBottom();
+
+        }
+
+
+
+        function appendTypingIndicator() {
+
+            const typingDiv = document.createElement('div');
+
+            typingDiv.id = 'typing-indicator';
+
+            typingDiv.className = 'flex items-center gap-3 animate-apple-in';
+
+            typingDiv.innerHTML = `
+
+                <div class="w-6 h-6 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0">
+
+                    <div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+
+                </div>
+
+                <div class="px-2 py-2 flex items-center gap-1.5">
+
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 dot-1"></span>
+
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 dot-2"></span>
+
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 dot-3"></span>
+
+                </div>
+
+            `;
+
+            messagesWrapper.appendChild(typingDiv);
+
+            scrollToBottom();
+
+        }
+
+
+
+        function removeTypingIndicator() {
+
+            const indicator = document.getElementById('typing-indicator');
+
+            if (indicator) indicator.remove();
+
+        }
+
+
+
+        function appendBotMessage(markdownText) {
+
+            removeTypingIndicator();
+
+
+
+            const msgDiv = document.createElement('div');
+
+            msgDiv.className = 'flex items-start gap-3 animate-apple-in';
+
+            
+
+            const formattedHtml = marked.parse(markdownText);
+
+
+
+            msgDiv.innerHTML = `
+
+                <div class="w-6 h-6 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0 mt-1">
+
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+
+                </div>
+
+                <div class="flex-1 max-w-[88%] sm:max-w-[82%]">
+
+                    <div class="bg-[#141416] border border-white/[0.06] text-apple-light px-4 py-3 rounded-[22px] rounded-bl-[6px] text-sm sm:text-base prose-myno">
+
+                        ${formattedHtml}
+
+                    </div>
+
+                </div>
+
+            `;
+
+            messagesWrapper.appendChild(msgDiv);
+
+            scrollToBottom();
+
+        }
+
+
+
+        async function fetchMynoResponse(promptText) {
+
+            conversationHistory.push({
+
+                role: "user",
+
+                parts: [{ text: promptText }]
+
+            });
+
+
+
+            const payload = {
+
+                contents: conversationHistory,
+
+                systemInstruction: {
+
+                    parts: [{ text: systemInstructionText }]
+
+                }
+
+            };
+
+
+
+            const delays = [1000, 2000, 4000, 8000];
+
+            
+
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+
+                try {
+
+                    const response = await fetch(apiUrl, {
+
+                        method: 'POST',
+
+                        headers: { 'Content-Type': 'application/json' },
+
+                        body: JSON.stringify(payload)
+
+                    });
+
+
+
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+
+
+                    const result = await response.json();
+
+                    const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+
+
+                    if (replyText) {
+
+                        conversationHistory.push({
+
+                            role: "model",
+
+                            parts: [{ text: replyText }]
+
+                        });
+
+                        return replyText;
+
+                    } else {
+
+                        throw new Error("Resposta vazia");
+
+                    }
+
+                } catch (err) {
+
+                    if (attempt === delays.length) {
+
+                        conversationHistory.pop();
+
+                        return "Instabilidade na conexão. Tente novamente.";
+
+                    }
+
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+
+                }
+
+            }
+
+        }
+
+
+
+        async function handleSendMessage(e) {
+
+            e.preventDefault();
+
+            const rawText = userInput.value.trim();
+
+            if (!rawText || isGenerating) return;
+
+
+
+            isGenerating = true;
+
+            userInput.value = '';
+
+            userInput.style.height = 'auto';
+
+            updateSendButtonState();
+
+
+
+            appendUserMessage(rawText);
+
+            appendTypingIndicator();
+
+
+
+            const responseText = await fetchMynoResponse(rawText);
+
+            
+
+            appendBotMessage(responseText);
+
+
+
+            isGenerating = false;
+
+            updateSendButtonState();
+
+        }
+
+    </script>
+
+</body>
+
 </html>
