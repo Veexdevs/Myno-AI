@@ -1103,6 +1103,8 @@
     </div>
 
 
+    <script src="assets/native.js"></script>
+
     <script>
 
         // Inicializar ícones Lucide
@@ -1310,6 +1312,30 @@
         async function requestAllDevicePermissions() {
 
             showToast('Pedindo permissões do aparelho…');
+
+            // App nativo: permissões nativas da plataforma (via bridge window.Native)
+
+            if (window.Native && window.Native.isNative()) {
+
+                const nativeResults = await window.Native.requestDevicePermissions().catch(() => ({}));
+
+                const total = Object.keys(nativeResults).length;
+
+                const granted = Object.values(nativeResults).filter((v) => v === 'granted').length;
+
+                if (total > 0) {
+
+                    showToast('Permissões do aparelho: ' + granted + ' de ' + total + ' concedidas');
+
+                } else {
+
+                    showToast('Nenhuma permissão disponível neste app', true);
+
+                }
+
+                return;
+
+            }
 
             const results = {};
 
@@ -1679,6 +1705,12 @@
 
         async function copyToClipboard(text) {
 
+            if (window.Native && window.Native.isNative()) {
+
+                try { return await window.Native.copyText(text); } catch (_) { /* cai no fallback web */ }
+
+            }
+
             if (navigator.clipboard && navigator.clipboard.writeText) {
 
                 try {
@@ -1729,6 +1761,12 @@
 
         function speakText(text) {
 
+            if (window.Native && window.Native.speakText) {
+
+                return window.Native.speakText(text);
+
+            }
+
             if (!('speechSynthesis' in window)) return;
 
             try {
@@ -1748,6 +1786,18 @@
 
 
         async function shareText(text, btn) {
+
+            if (window.Native && window.Native.isNative()) {
+
+                try {
+
+                    const ok = await window.Native.shareText(text);
+
+                    if (ok) { flashIcon(btn); return; }
+
+                } catch (_) { /* cai no fluxo web */ }
+
+            }
 
             if (navigator.share) {
 
@@ -1775,7 +1825,51 @@
 
 
 
-        function downloadText(text, role) {
+        function downloadText(text, role, btn) {
+
+            const filename = role === 'user' ? 'myno-mensagem-voce.txt' : 'myno-resposta.md';
+
+            if (window.Native && window.Native.isNative()) {
+
+                window.Native.saveFile(filename, text, {
+
+                    title: 'Salvar resposta',
+
+                    filters: [{ name: 'Arquivo Markdown', extensions: ['md', 'txt'] }]
+
+                }).then((path) => {
+
+                    if (path) { showToast('Arquivo salvo: ' + path); flashIcon(btn); }
+
+                }).catch(() => {
+
+                    // fallback: baixar como no navegador
+
+                    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+
+                    const url = URL.createObjectURL(blob);
+
+                    const a = document.createElement('a');
+
+                    a.href = url;
+
+                    a.download = filename;
+
+                    document.body.appendChild(a);
+
+                    a.click();
+
+                    a.remove();
+
+                    setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+                    flashIcon(btn);
+
+                });
+
+                return;
+
+            }
 
             const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
 
@@ -1785,7 +1879,7 @@
 
             a.href = url;
 
-            a.download = role === 'user' ? 'myno-mensagem-voce.txt' : 'myno-resposta.md';
+            a.download = filename;
 
             document.body.appendChild(a);
 
@@ -1881,7 +1975,7 @@
 
                     else if (action === 'trash') deleteMessage(msgDiv);
 
-                    else if (action === 'download') { downloadText(text, role); flashIcon(btn); }
+                    else if (action === 'download') { downloadText(text, role, btn); flashIcon(btn); }
 
                     else if (action === 'refresh') regenerateAssistantMessage(btn);
 
@@ -2226,6 +2320,36 @@
         });
 
         renderAccessButton();
+
+
+
+        // ---------- Atualização automática (desktop) ----------
+
+        // No app nativo de desktop (EXE / Linux) o app verifica atualizações
+        // a cada abertura e, se houver, pede ao usuário antes de instalar.
+        // No mobile, as atualizações chegam pelo GitHub Releases (reinstalação).
+
+        if (window.Native && window.Native.isNative() && window.Native.isDesktopNative()) {
+
+            window.Native.checkForUpdates().then((result) => {
+
+                if (!result || !result.available) return;
+
+                showToast('Nova versão ' + result.version + ' disponível.');
+
+                window.Native.confirmNative('Deseja atualizar para a versão ' + result.version + ' agora?', 'Atualização disponível').then((ok) => {
+
+                    if (!ok) return;
+
+                    showToast('Baixando atualização…');
+
+                    result.install().then(() => {}).catch(() => { showToast('Não foi possível instalar a atualização. Tente depois.', true); });
+
+                });
+
+            }).catch(() => {});
+
+        }
 
     </script>
 

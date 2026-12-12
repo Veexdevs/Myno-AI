@@ -4,3 +4,6 @@ dist-ssr/
 *.local
 .DS_Store
 .vite/
+src-tauri/gen/
+.tauri/
+/src-tauri/gen/

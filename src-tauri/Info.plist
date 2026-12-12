@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSCameraUsageDescription</key>
+    <string>A Myno AI usa a câmera do aparelho quando você concede acesso e pede explicitamente.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>A Myno AI usa o microfone do aparelho quando você concede acesso e pede explicitamente.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>A Myno AI usa a localização do aparelho quando você concede acesso e pede explicitamente.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>A Myno AI usa a rede local do aparelho quando você concede acesso.</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
+</dict>
+</plist>
