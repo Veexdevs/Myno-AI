@@ -7,7 +7,7 @@ export default function App() {
       <div className="screen" role="application" aria-label="Myno AI">
         {/* Top bar */}
         <div className="top-bar">
-          <button className="icon-circle" aria-label="Abrir menu">
+          <button className="icon-circle icon-circle--left" aria-label="Abrir menu">
             <Menu className="icon-menu" strokeWidth={2} />
           </button>
           <button className="icon-circle icon-circle--right" aria-label="Ajustes">
