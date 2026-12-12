@@ -11,10 +11,10 @@ puro, com ícones Lucide e formatação Markdown via Marked.js.
     (bolha cinza com Markdown formatado), indicador de digitação animado
     e auto-scroll suave.
   - Barra de contexto (Acesso / Projeto) e barra inferior de controle.
-  - Integração com a API Gemini do Google (`gemini-3-flash-preview`) —
-    **a chave da API está vazia no arquivo** (`const apiKey = "";`), então
-    as respostas falham com "Instabilidade na conexão. Tente novamente."
-    até que a chave seja configurada pelo detentor do site.
+  - Sem API de IA externa (o app é 100% local): as respostas da IA são
+    locais/estáticas — nada é enviado a servidores externos. O controle de
+    acesso ao aparelho fica na barra de contexto (Sem Acesso / Acesso /
+    Acesso Completo).
 
 ## Rodando
 
@@ -41,11 +41,26 @@ A barra de mensagem não fica cortada no rodapé: o `body` usa `100dvh`
 (viewport dinâmico) com fallback `100vh`, a mais baixa é posicionada acima
 do home-indicator com `env(safe-area-inset-bottom)` e ~20px de respiro.
 
+## Acesso ao aparelho
+
+O chip "Acesso" na barra de contexto controla o nível de acesso da Myno ao
+aparelho:
+
+- **Sem Acesso (padrão)** — a Myno não trabalha no aparelho; ações do
+  assistente usando o aparelho são bloqueadas.
+- **Acesso** — ao selecionar, o app solicita as permissões do navegador
+  (câmera, microfone, localização, notificações, área de transferência).
+  A partir daí, sempre que a Myno mexer em qualquer coisa do aparelho, ela
+  pergunta antes ("Permitir/Não"). Em um app nativo (APK/IPA/EXE), as
+  permissões nativas da plataforma seriam solicitadas pelo próprio app
+  nativo — o navegador aqui só consegue pedir as do navegador.
+- **Acesso Completo** — a Myno age no aparelho sem perguntar nada; o chip
+  ganha ícone de alerta amarelo.
+
 ## Notas
 
 - As fontes Poppins, Tailwind e Lucide não são auto-hospedadas: os scripts
   e estilos vêm das CDNs oficiais (Tailwind, unpkg, jsDelivr, Google Fonts).
-- A chave da API Gemini só aparece no código-fonte do navegador — não ideal.
 - Não há service worker no momento: o app funciona como site estático ao
   abrir o link (com conexão). Para funcionar offline, a próxima etapa é
   um service worker com cache das CDNs e assets.
