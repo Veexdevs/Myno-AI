@@ -26,11 +26,26 @@ npx serve .
 python3 -m http.server 8080
 ```
 
+## Instalar como app no aparelho
+
+O site é instalável como app (PWA): o `manifest.webmanifest` na raiz define
+`display: standalone`, `theme_color` preto e os ícones em `assets/icons/`
+(192×192, 512×512 e o touch icon 180×180 para o iOS).
+
+- **Android (Chrome/Edge):** abrir o link no navegador → menu ⋮ → "Adicionar
+  à tela inicial" → confirmar. Ou pelo banner automático "Adicionar app".
+- **iPhone/iPad (Safari):** abrir o link no Safari → botão Compartilhar →
+  "Adicionar à Tela de Início".
+
+A barra de mensagem não fica cortada no rodapé: o `body` usa `100dvh`
+(viewport dinâmico) com fallback `100vh`, a mais baixa é posicionada acima
+do home-indicator com `env(safe-area-inset-bottom)` e ~20px de respiro.
+
 ## Notas
 
 - As fontes Poppins, Tailwind e Lucide não são auto-hospedadas: os scripts
   e estilos vêm das CDNs oficiais (Tailwind, unpkg, jsDelivr, Google Fonts).
-- Não há PWA, analytics ou backend próprio; a chave da API é inserida
-  diretamente no código (não ideal — ver notas de segurança abaixo).
-- A chave da API inserida cliente-side fica exposta no navegador. Em produção,
-  prefira chamar um endpoint próprio com a chave server-side.
+- A chave da API Gemini só aparece no código-fonte do navegador — não ideal.
+- Não há service worker no momento: o app funciona como site estático ao
+  abrir o link (com conexão). Para funcionar offline, a próxima etapa é
+  um service worker com cache das CDNs e assets.

@@ -36,6 +36,23 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 
+    <!-- Instalável como app (manifest PWA) -->
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <meta name="theme-color" content="#000000">
+
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <meta name="apple-mobile-web-app-title" content="Myno AI">
+
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
 
 
     <script>
@@ -304,6 +321,20 @@
 
             margin: 0.75rem 0;
 
+        }
+
+        /* ---------- Barra inferior sempre visível ----------
+           Na maior parte dos navegadores móveis, 100vh inclui a barra do
+           navegador (URL bar), fazendo o rodapé sair da tela visível.
+           Forçamos 100dvh (viewport dinâmico) com fallback 100vh e a
+           distância mínima do rodapé sobre a borda inferior. */
+        body.h-screen {
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        footer.pb-5 {
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
         }
 
         .prose-myno pre code {
