@@ -54,7 +54,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tauriScript: npm run build
+          # sem tauriScript: usa o script `tauri` do package.json (build:web + tauri CLI)
           tagName: ${{ github.ref_name }}
           releaseName: 'Myno AI ${{ github.ref_name }}'
           releaseBody: |
