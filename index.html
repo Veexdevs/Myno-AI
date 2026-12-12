@@ -345,6 +345,78 @@
 
         }
 
+        /* ---------- Fileira de ícones sob cada mensagem ---------- */
+
+        .icon-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.1rem;
+
+            margin-top: 0.3rem;
+
+            user-select: none;
+
+        }
+
+        .icon-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 1.9rem;
+
+            height: 1.9rem;
+
+            border: none;
+
+            border-radius: 0.5rem;
+
+            background: transparent;
+
+            color: #9A9AA0;
+
+            cursor: pointer;
+
+            transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+
+        }
+
+        .icon-btn svg {
+
+            width: 1.05rem;
+
+            height: 1.05rem;
+
+            stroke-width: 1.9;
+
+        }
+
+        .icon-btn:hover {
+
+            color: #F5F5F7;
+
+            background: rgba(255, 255, 255, 0.06);
+
+        }
+
+        .icon-btn:active {
+
+            transform: scale(0.88);
+
+        }
+
+        .icon-btn--done {
+
+            color: #7CE08A;
+
+        }
+
     </style>
 
 </head>
@@ -581,6 +653,304 @@
 
 
 
+        // ---------- Fileira de ícones sob cada mensagem ----------
+
+        const ICON_NAMES = {
+
+            volume: 'volume-2',
+
+            share: 'share-2',
+
+            copy: 'copy',
+
+            edit: 'pencil',
+
+            trash: 'trash-2',
+
+            refresh: 'refresh-cw',
+
+            download: 'download'
+
+        };
+
+        const ICON_LABELS = {
+
+            volume: 'Ouvir esta mensagem',
+
+            share: 'Compartilhar esta mensagem',
+
+            copy: 'Copiar texto',
+
+            edit: 'Editar esta mensagem',
+
+            trash: 'Apagar esta mensagem',
+
+            refresh: 'Refazer a resposta',
+
+            download: 'Baixar mensagem'
+
+        };
+
+        // Usuário: SEM o círculo de refazer
+
+        const USER_ACTIONS = ['volume', 'share', 'copy', 'edit', 'trash', 'download'];
+
+
+
+        // IA: SEM o lápis
+
+        const ASSISTANT_ACTIONS = ['volume', 'share', 'copy', 'trash', 'refresh', 'download'];
+
+
+
+        function iconRowHTML(actions) {
+
+            return `
+
+                <div class="icon-row" role="group" aria-label="Ações da mensagem">
+
+                    ${actions.map(action => `<button type="button" class="icon-btn" data-action="${action}" title="${ICON_LABELS[action]}" aria-label="${ICON_LABELS[action]}"><i data-lucide="${ICON_NAMES[action]}"></i></button>`).join('')}
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        function flashIcon(btn) {
+
+            if (!btn) return;
+
+            btn.classList.add('icon-btn--done');
+
+            clearTimeout(btn._flashTimer);
+
+            btn._flashTimer = setTimeout(() => btn.classList.remove('icon-btn--done'), 1100);
+
+        }
+
+
+
+        async function copyToClipboard(text) {
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+
+                try {
+
+                    await navigator.clipboard.writeText(text);
+
+                    return true;
+
+                } catch (err) { /* cai no fallback */ }
+
+            }
+
+            try {
+
+                const ta = document.createElement('textarea');
+
+                ta.value = text;
+
+                ta.setAttribute('readonly', '');
+
+                ta.style.position = 'fixed';
+
+                ta.style.top = '0';
+
+                ta.style.left = '0';
+
+                ta.style.opacity = '0';
+
+                document.body.appendChild(ta);
+
+                ta.select();
+
+                const ok = document.execCommand('copy');
+
+                ta.remove();
+
+                return ok;
+
+            } catch (err) {
+
+                return false;
+
+            }
+
+        }
+
+
+
+        function speakText(text) {
+
+            if (!('speechSynthesis' in window)) return;
+
+            try {
+
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+
+                utterance.lang = 'pt-BR';
+
+                window.speechSynthesis.speak(utterance);
+
+            } catch (err) { /* voz indisponível */ }
+
+        }
+
+
+
+        async function shareText(text, btn) {
+
+            if (navigator.share) {
+
+                try {
+
+                    await navigator.share({ title: 'Myno AI', text });
+
+                    flashIcon(btn);
+
+                    return;
+
+                } catch (err) {
+
+                    if (err && err.name === 'AbortError') return; // usuário cancelou
+
+                }
+
+            }
+
+            const ok = await copyToClipboard(text);
+
+            if (ok) flashIcon(btn);
+
+        }
+
+
+
+        function downloadText(text, role) {
+
+            const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+
+            a.href = url;
+
+            a.download = role === 'user' ? 'myno-mensagem-voce.txt' : 'myno-resposta.md';
+
+            document.body.appendChild(a);
+
+            a.click();
+
+            a.remove();
+
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        }
+
+
+
+        function editUserMessage(text) {
+
+            userInput.value = text;
+
+            updateSendButtonState();
+
+            autoResizeTextarea(userInput);
+
+            userInput.focus({ preventScroll: true });
+
+            userInput.setSelectionRange(text.length, text.length);
+
+        }
+
+
+
+        function rebuildHistoryFromDOM() {
+
+            const nextHistory = [];
+
+            messagesWrapper.querySelectorAll('[data-role]').forEach((msg) => {
+
+                const text = msg.dataset.rawText;
+
+                if (!text) return;
+
+                nextHistory.push({
+
+                    role: msg.dataset.role === 'assistant' ? 'model' : 'user',
+
+                    parts: [{ text }]
+
+                });
+
+            });
+
+            conversationHistory = nextHistory;
+
+        }
+
+
+
+        function deleteMessage(msgDiv) {
+
+            msgDiv.remove();
+
+            rebuildHistoryFromDOM();
+
+            // Se ficou vazio, volta para a tela inicial
+
+            if (!messagesWrapper.querySelector('[data-role]')) {
+
+                welcomeScreen.style.display = '';
+
+            }
+
+        }
+
+
+
+        function bindMessageActions(msgDiv, rawText, role) {
+
+            msgDiv.querySelectorAll('.icon-btn').forEach((btn) => {
+
+                btn.addEventListener('click', () => {
+
+                    const action = btn.getAttribute('data-action');
+
+                    const bubble = msgDiv.querySelector('.user-bubble, .prose-myno');
+
+                    const text = bubble ? String(bubble.innerText || bubble.textContent || '').trim() : rawText;
+
+
+
+                    if (action === 'volume') speakText(text);
+
+                    else if (action === 'share') shareText(text, btn);
+
+                    else if (action === 'copy') copyToClipboard(text).then((ok) => { if (ok) flashIcon(btn); });
+
+                    else if (action === 'edit') editUserMessage(rawText);
+
+                    else if (action === 'trash') deleteMessage(msgDiv);
+
+                    else if (action === 'download') { downloadText(text, role); flashIcon(btn); }
+
+                    else if (action === 'refresh') regenerateAssistantMessage(btn);
+
+                });
+
+            });
+
+        }
+
+
+
         function updateSendButtonState() {
 
             const hasText = userInput.value.trim().length > 0;
@@ -649,17 +1019,41 @@
 
             const msgDiv = document.createElement('div');
 
-            msgDiv.className = 'flex flex-col items-end gap-1.5 animate-apple-in';
+            msgDiv.className = 'flex items-end gap-3 self-end animate-apple-in';
 
-            
+            msgDiv.dataset.role = 'user';
+
+            msgDiv.dataset.rawText = text;
+
+
 
             const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
 
-            msgDiv.innerHTML = `<div class="max-w-[82%] sm:max-w-[75%] bg-white text-black px-4 py-2.5 rounded-[22px] rounded-br-[6px] text-sm sm:text-base leading-relaxed">${safeText}</div>`;
 
-            
+
+            msgDiv.innerHTML = `
+
+                <div class="flex flex-col items-end gap-1.5 max-w-[82%] sm:max-w-[75%]">
+
+                    <div class="user-bubble bg-white text-black px-4 py-2.5 rounded-[22px] rounded-br-[6px] text-sm sm:text-base leading-relaxed">${safeText}</div>
+
+                    ${iconRowHTML(USER_ACTIONS)}
+
+                </div>
+
+                <div class="w-6 h-6 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0">
+
+                    <i data-lucide="user"></i>
+
+                </div>
+
+            `;
+
+            bindMessageActions(msgDiv, text, 'user');
 
             messagesWrapper.appendChild(msgDiv);
+
+            lucide.createIcons();
 
             scrollToBottom();
 
@@ -713,7 +1107,7 @@
 
 
 
-        function appendBotMessage(markdownText) {
+        function appendBotMessage(markdownText, positionNode) {
 
             removeTypingIndicator();
 
@@ -723,7 +1117,11 @@
 
             msgDiv.className = 'flex items-start gap-3 animate-apple-in';
 
-            
+            msgDiv.dataset.role = 'assistant';
+
+            msgDiv.dataset.rawText = markdownText;
+
+
 
             const formattedHtml = marked.parse(markdownText);
 
@@ -745,13 +1143,105 @@
 
                     </div>
 
+                    ${iconRowHTML(ASSISTANT_ACTIONS)}
+
                 </div>
 
             `;
 
-            messagesWrapper.appendChild(msgDiv);
+            bindMessageActions(msgDiv, markdownText, 'assistant');
+
+            if (positionNode) {
+
+                positionNode.parentElement.insertBefore(msgDiv, positionNode);
+
+            } else {
+
+                messagesWrapper.appendChild(msgDiv);
+
+            }
+
+            lucide.createIcons();
 
             scrollToBottom();
+
+            return msgDiv;
+
+        }
+
+
+
+        async function regenerateAssistantMessage(btn) {
+
+            const assistantDiv = btn.closest('[data-role="assistant"]');
+
+            if (!assistantDiv || isGenerating) return;
+
+
+
+            const next = assistantDiv.nextElementSibling;
+
+
+
+            // O prompt do usuário é a mensagem do usuário imediatamente antes desta resposta
+
+            let promptText = null;
+
+            let sibling = assistantDiv.previousElementSibling;
+
+            while (sibling) {
+
+                if (sibling.dataset && sibling.dataset.role === 'user') {
+
+                    promptText = sibling.dataset.rawText;
+
+                    break;
+
+                }
+
+                sibling = sibling.previousElementSibling;
+
+            }
+
+            if (!promptText) {
+
+                console.warn('Refazer: nenhum prompt do usuário encontrado antes desta resposta.');
+
+                return;
+
+            }
+
+
+
+            assistantDiv.remove();
+
+
+
+            // Remove a resposta e o prompt correspondente do histórico (reconstrói a partir da tela)
+
+            rebuildHistoryFromDOM();
+
+            conversationHistory.pop(); // remove o prompt do usuário que vamos reenviar
+
+
+
+            isGenerating = true;
+
+            updateSendButtonState();
+
+            appendTypingIndicator();
+
+            const responseText = await fetchMynoResponse(promptText);
+
+            removeTypingIndicator();
+
+            isGenerating = false;
+
+            updateSendButtonState();
+
+            // Renderiza a nova resposta no lugar exato da antiga
+
+            appendBotMessage(responseText, next);
 
         }
 
