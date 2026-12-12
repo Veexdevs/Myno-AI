@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate site + Tauri scaffold
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Copy site into dist/ (Tauri bundle frontend)
+        run: node scripts/copy-site.mjs
+
+      - name: Validate Tauri scaffold
+        run: npm run check
+
+      - name: Confirm the native bridge is wired
+        run: |
+          grep -q 'assets/native.js' index.html
+          grep -q 'Native.saveFile' index.html
+
+      - name: Confirm Android patch script is present
+        run: |
+          test -f scripts/patch-android-manifest.mjs
+          node --check scripts/patch-android-manifest.mjs

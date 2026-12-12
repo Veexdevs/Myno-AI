@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Myno AI",
+  "version": "1.0.0",
+  "identifier": "com.myno.ai",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npm run build:web",
+    "beforeBuildCommand": "npm run build:web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Myno AI",
+        "width": 1100,
+        "height": 800,
+        "minWidth": 420,
+        "minHeight": 480,
+        "resizable": true,
+        "center": true,
+        "fullscreen": false,
+        "maximizable": true,
+        "minimizable": true,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' blob:;",
+      "dangerousDisableAssetCspModification": true
+    },
+    "macOSPrivateApi": false
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "shortDescription": "Myno AI — um assistente minimalista para suas perguntas.",
+    "longDescription": "Myno AI — um assistente minimalista para suas perguntas. Chat local, 100% privado, com controle de acesso ao aparelho. Sem APIs de IA externas: as respostas são geradas localmente.",
+    "publisher": "Veexdevs",
+    "category": "DeveloperTool",
+    "copyright": "MIT License",
+    "android": {
+      "minSdkVersion": 24
+    },
+    "iOS": {
+      "minimumSystemVersion": "15.0"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDMwNTNDMjE2Q0YyQTFCRTcKUldUbkd5clBGc0pUTUpJOU01V1dUYTZrQmVvRm14VnNzdDlLWUJMUndWSm52THBvRzUyVDMzTGIK===",
+      "endpoints": [
+        "https://github.com/Veexdevs/Myno-AI/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true
+    }
+  }
+}

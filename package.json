@@ -1,0 +1,32 @@
+{
+  "name": "myno-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Myno AI — um assistente minimalista para suas perguntas. Local, 100% privado.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:web": "node scripts/copy-site.mjs",
+    "check": "node scripts/check-tauri.mjs",
+    "dev": "npm run build:web && npx tauri dev",
+    "tauri": "npm run build:web && npx tauri",
+    "build": "npm run build:web && npx tauri build",
+    "android:init": "npx tauri android init",
+    "android:build": "npm run build:web && npx tauri android build --apk",
+    "ios:init": "npx tauri ios init",
+    "ios:build": "npm run build:web && npx tauri ios build --ci --no-sign",
+    "release": "npm run build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-clipboard-manager": "2.5.0",
+    "@tauri-apps/plugin-dialog": "2.9.0",
+    "@tauri-apps/plugin-fs": "2.8.0",
+    "@tauri-apps/plugin-notification": "2.8.1",
+    "@tauri-apps/plugin-process": "2.4.0",
+    "@tauri-apps/plugin-updater": "2.14.1"
+  }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "myno-ai"
+version = "1.0.0"
+description = "Myno AI — um assistente minimalista para suas perguntas. Local, 100% privado."
+authors = ["Veexdevs"]
+license = "MIT"
+repository = "https://github.com/Veexdevs/Myno-AI"
+edition = "2024"
+rust-version = "1.94"
+
+[lib]
+name = "myno_ai_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-process = "2"
+
+# Arquivos de atualização são desktop-only; Android e iOS recebem atualizações
+# pela página de Releases (reinstalação manual), não pelo updater.
+[target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
+tauri-plugin-updater = "2"
