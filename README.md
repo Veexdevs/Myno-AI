@@ -1,33 +1,45 @@
 # Myno AI
 
-Recreação fiel do splash screen "Nymo AI" (saída da marca, tela inicial escura),
-construída em React + Vite + TypeScript com ícones da biblioteca Lucide.
+Splash screen + chat "Nymo AI" refeito 100% em HTML, CSS e JavaScript
+(sem React, sem Vite, sem build). O chat se adapta ao formato da tela:
+
+- **Telas estreitas (celulares)** — a recriação pixel-a-pixel da tela
+  original 841×1799 (proporção 0,46748), usando unidades `cqw`/`cqh`
+  de container query.
+- **Telas largas, tablets e modo paisagem** — layout full-viewport com
+  coluna de chat centralizada (~700 px), logo maior e botões em `clamp()`.
 
 ## Estrutura
 
-- `src/Logo.tsx` + `src/logo-paths.ts` — o logotipo (estrela de quatro pontas
-  cortada diagonalmente + quatro pétalas) reconstruído como 6 sub-paths vetoriais
-  gerados a partir do arquivo original da marca (IoU ≈ 0,98).
-- `src/App.tsx` — a tela: top bar (menu + ajustes), hero com logo e "Nymo AI",
-  e a barra de input inferior com `+`, placeholder "Fazer uma pergunta",
-  microfone e botão de enviar.
-- `src/index.css` — layout em tela de 841×1799 (mesma proporção da captura de
-  referência), centralizado em qualquer viewport, com `container-type: size` e
-  unidades `cqw`/`cqh` para escala exata.
+- `index.html` — marcação completa: top bar (menu + ajustes), hero (logo +
+  "Nymo AI"), mensagens, botão "ir para o fim" e barra de input inferior
+  (`+`, placeholder "Fazer uma pergunta", microfone e enviar).
+- `assets/css/styles.css` — design de 841×1799 (narrow) + layout adaptativo
+  full-viewport (≥700 px ou paisagem). Poppins auto-hospedada em `assets/fonts/`.
+- `assets/js/app.js` — lógica do chat em vanilla JS: estado splash→chat,
+  mensagens (usuário + assistente simulado), indicador de digitação,
+  auto-scroll + botão "voltar ao fim", microfone (SpeechRecognition, com
+  fallback honesto), `+`/menu/ajustes com feedback, e `aria-live`.
+- `assets/fonts/` — Poppins 300 + 400 (woff2), servidas estaticamente.
 
 ## Rodando
 
+Sem build e sem dependências — sirva a pasta da raiz com qualquer servidor
+estático:
+
 ```bash
-npm install
-npm run dev
+npx serve .
+# ou
+python3 -m http.server 8080
 ```
 
-Build de produção: `npm run build`.
+Abra o endereço gerado no navegador.
 
 ## Notas / divergências
 
-- Ícones: `Menu`, `SlidersHorizontal`, `Plus`, `Mic` e `ArrowUp` (Lucide).
-  O ícone de ajustes no original usa o estilo "trilha + anel" (dois traços
-  horizontais com anel), que não existe na biblioteca Lucide; o ícone utilizado
-  é o `SlidersHorizontal` da Lucide (equivalente mais próximo).
-- A tela é uma recriação pixel-a-pixel do splash screen, sem backend de chat.
+- **Chat sem backend.** As respostas do assistente são simuladas no cliente
+  (indicador de digitação + resposta de demonstração marcada como such).
+  Nada é enviado a nenhum servidor.
+- Ícone de ajustes: original usava "trilha + anel" (não existe na Lucide);
+  aqui usa o equivalente "sliders" (trilhas horizontais com knobs) em SVG puro.
+- **Não há PWA, analytics ou serviço de terceiros.** Tudo é estático.
