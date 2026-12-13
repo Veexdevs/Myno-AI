@@ -3139,121 +3139,6 @@
         .sidebar-account-avatar span { font-size: 0.9rem; font-weight: 700; color: #F5F5F7; }
 
     
-        /* ---------- Logo splash (animação de entrada) ---------- */
-
-        .logo-splash {
-
-            position: fixed;
-
-            inset: 0;
-
-            z-index: 400;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            background: rgba(6, 6, 7, 0.78);
-
-            -webkit-backdrop-filter: blur(22px) saturate(1.3);
-
-            backdrop-filter: blur(22px) saturate(1.3);
-
-            opacity: 0;
-
-            visibility: hidden;
-
-            pointer-events: none;
-
-            transition: opacity 0.28s ease, visibility 0.28s ease;
-        }
-
-        .logo-splash[hidden] { display: none; }
-
-        .logo-splash.is-playing {
-
-            opacity: 1;
-
-            visibility: visible;
-        }
-
-        .logo-splash__ring {
-
-            position: absolute;
-
-            width: 200px;
-
-            height: 200px;
-
-            border-radius: 50%;
-
-            border: 1.5px solid rgba(255, 255, 255, 0.22);
-
-            opacity: 0;
-        }
-
-        .is-playing .logo-splash__ring {
-
-            animation: logo-ring-out 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-        }
-
-        @keyframes logo-ring-out {
-
-            0% { opacity: 0; transform: scale(0.55); }
-
-            30% { opacity: 0.55; }
-
-            100% { opacity: 0; transform: scale(1.35); }
-        }
-
-        .logo-splash__mark {
-
-            position: relative;
-
-            width: 140px;
-
-            height: 140px;
-
-            border-radius: 42px;
-
-            background: #000000;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
-        }
-
-        .logo-splash__mark img { width: 70px; height: 100px; }
-
-        .is-playing .logo-splash__mark {
-
-            animation: logo-splash-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        @keyframes logo-splash-in {
-
-            0% { opacity: 0; transform: scale(0.55) translateY(26px); filter: blur(12px); }
-
-            55% { opacity: 1; transform: scale(1.05) translateY(0); filter: blur(0); }
-
-            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .is-playing .logo-splash__mark,
-
-            .is-playing .logo-splash__ring { animation: none !important; }
-
-            .logo-splash { transition: none; }
-        }
-
 </style>
 
 </head>
@@ -3421,7 +3306,7 @@
 
             <!-- Tela Inicial -->
 
-            <div id="welcome-screen" class="my-auto flex flex-col items-center justify-center text-center animate-apple-in select-none pb-6">
+            <div id="welcome-screen" class="my-auto flex flex-col items-center justify-center text-center select-none pb-6">
 
                 
 
@@ -3786,20 +3671,6 @@
 
 
     <script src="assets/native.js"></script>
-
-    <!-- Logo splash (animação de entrada ao abrir o chat) -->
-
-    <div id="logo-splash" class="logo-splash" role="presentation" aria-hidden="true" hidden>
-
-        <div class="logo-splash__ring"></div>
-
-        <div class="logo-splash__mark">
-
-            <img src="assets/logo.png" alt="" width="70" height="100">
-
-        </div>
-
-    </div>
 
     <script>
 
@@ -6404,29 +6275,6 @@ function renderShareBody(body, data) {
 // ---------- Renderização de rotas ----------
 
 
-// ---------- Logo splash (animação de entrada) ----------
-
-const logoSplash = document.getElementById('logo-splash');
-
-let logoSplashTimer = null;
-
-function playLogoSplash() {
-    if (!logoSplash) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        logoSplash.hidden = true;
-        return;
-    }
-    clearTimeout(logoSplashTimer);
-    logoSplash.classList.remove('is-playing');
-    logoSplash.hidden = false;
-    void logoSplash.offsetWidth;
-    logoSplash.classList.add('is-playing');
-    logoSplashTimer = setTimeout(() => {
-        logoSplash.classList.remove('is-playing');
-        setTimeout(() => { logoSplash.hidden = true; }, 340);
-    }, 1650);
-}
-
 function renderRoute() {
     const route = parseRoute(currentPath());
 
@@ -6437,7 +6285,6 @@ function renderRoute() {
 
     if (route.name === 'chat') {
         showChatRoute(route.id);
-        playLogoSplash();
     } else if (route.name === 'login') {
         renderLoginPage();
     } else if (route.name === 'settings') {
