@@ -449,6 +449,172 @@
 
         }
 
+
+
+        /* ---------- Botões da barra de chat (chrome) ---------- */
+
+        .chrome-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 1.7rem;
+
+            height: 1.7rem;
+
+            border: none;
+
+            border-radius: 9999px;
+
+            background: transparent;
+
+            color: #C4C4C9;
+
+            cursor: pointer;
+
+            transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+
+        }
+
+        .chrome-btn svg {
+
+            width: 1.05rem;
+
+            height: 1.05rem;
+
+            stroke-width: 1.8;
+
+        }
+
+        .chrome-btn:hover {
+
+            color: #FFFFFF;
+
+            background: rgba(255, 255, 255, 0.08);
+
+        }
+
+        .chrome-btn:active {
+
+            transform: scale(0.88);
+
+        }
+
+        .chrome-btn:focus-visible {
+
+            outline: 2px solid rgba(255, 255, 255, 0.55);
+
+            outline-offset: 2px;
+
+        }
+
+        .chrome-btn--recording {
+
+            color: #F87171;
+
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.22);
+
+        }
+
+        .chrome-btn--recording svg {
+
+            animation: pulseMic 1s ease-in-out infinite;
+
+        }
+
+        @keyframes pulseMic {
+
+            0%, 100% { opacity: 1; }
+
+            50% { opacity: 0.3; }
+
+        }
+
+        /* ---------- Menu de ações (header) ---------- */
+
+        .menu-dropdown {
+
+            position: fixed;
+
+            top: 60px;
+
+            left: 18px;
+
+            z-index: 60;
+
+            min-width: 12.5rem;
+
+            background: #1D1D1F;
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 16px;
+
+            padding: 0.4rem;
+
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+            animation: accessMenuIn 0.18s ease both;
+
+        }
+
+        .menu-dropdown__item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.6rem;
+
+            width: 100%;
+
+            padding: 0.6rem 0.7rem;
+
+            background: transparent;
+
+            border: none;
+
+            border-radius: 12px;
+
+            color: #E4E4E7;
+
+            font-size: 13px;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+        }
+
+        .menu-dropdown__item svg {
+
+            color: #9A9AA0;
+
+        }
+
+        .menu-dropdown__item:hover,
+
+        .menu-dropdown__item:focus-visible {
+
+            background: rgba(255, 255, 255, 0.07);
+
+            color: #FFFFFF;
+
+        }
+
+        .menu-dropdown__item:hover svg,
+
+        .menu-dropdown__item:focus-visible svg {
+
+            color: #F5F5F7;
+
+        }
+
         /* ---------- Acesso do aparelho ---------- */
 
         .access-btn {
@@ -875,13 +1041,38 @@
 
         <div class="flex items-center gap-3.5 text-white select-none">
 
-            <i data-lucide="align-left" class="w-5 h-5 stroke-[2]"></i>
+            <button id="menu-btn" type="button" class="chrome-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-dropdown" title="Menu de ações" aria-label="Menu de ações">
+                <i data-lucide="align-left" class="w-5 h-5 stroke-[2]"></i>
+            </button>
 
             <span class="font-serif text-[19px] font-semibold tracking-tight text-white">Myno AI</span>
 
         </div>
 
     </header>
+
+    <!-- Menu de ações (header) -->
+
+    <div id="menu-dropdown" role="menu" aria-label="Menu de ações" class="menu-dropdown" hidden>
+
+        <button type="button" role="menuitem" id="menu-update-btn" class="menu-dropdown__item">
+
+            <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.8]"></i>
+
+            <span>Verificar atualização</span>
+
+        </button>
+
+        <button type="button" role="menuitem" id="menu-about-btn" class="menu-dropdown__item">
+
+            <i data-lucide="info" class="w-4 h-4 stroke-[1.8]"></i>
+
+            <span>Sobre o Myno AI</span>
+
+        </button>
+
+    </div>
+
 
 
 
@@ -1001,25 +1192,33 @@
 
                     <div class="flex items-center justify-between pt-0.5">
 
-                        <!-- Ícones da Esquerda (Puramente visuais) -->
+                        <!-- Ícones da Esquerda -->
 
                         <div class="flex items-center gap-3.5 pl-0.5 text-zinc-300">
 
-                            <i data-lucide="plus" class="w-5 h-5 stroke-[1.9]"></i>
+                            <button id="new-chat-btn" type="button" class="chrome-btn" title="Nova conversa" aria-label="Nova conversa">
+                                <i data-lucide="plus" class="w-5 h-5 stroke-[1.9]"></i>
+                            </button>
 
-                            <i data-lucide="cable" class="w-5 h-5 stroke-[1.8]"></i>
+                            <button id="perms-btn" type="button" class="chrome-btn" title="Permissões do aparelho" aria-label="Permissões do aparelho">
+                                <i data-lucide="cable" class="w-5 h-5 stroke-[1.8]"></i>
+                            </button>
 
                         </div>
 
 
 
-                        <!-- Ícones da Direita (message-circle e mic visuais + botão enviar funcional) -->
+                        <!-- Ícones da Direita + botão enviar -->
 
                         <div class="flex items-center gap-3.5">
 
-                            <i data-lucide="message-circle" class="w-5 h-5 stroke-[1.8] text-zinc-300"></i>
+                            <button id="export-btn" type="button" class="chrome-btn" title="Exportar conversa" aria-label="Exportar conversa">
+                                <i data-lucide="message-circle" class="w-5 h-5 stroke-[1.8]"></i>
+                            </button>
 
-                            <i data-lucide="mic" class="w-5 h-5 stroke-[1.8] text-zinc-300"></i>
+                            <button id="voice-btn" type="button" class="chrome-btn" title="Entrada por voz" aria-label="Entrada por voz" aria-pressed="false">
+                                <i data-lucide="mic" class="w-5 h-5 stroke-[1.8]"></i>
+                            </button>
 
 
 
@@ -2299,7 +2498,7 @@
 
         document.addEventListener('click', (e) => {
 
-            if (!accessMenu.hidden && !e.target.closest('#access-menu') && !e.target.closest('#access-btn')) {
+            if (!accessMenu.hidden && !e.target.closest('#access-menu') && !e.target.closest('#access-btn') && !e.target.closest('#perms-btn')) {
 
                 closeAccessMenu();
 
@@ -2321,6 +2520,438 @@
 
         renderAccessButton();
 
+
+
+        // ---------- Linha de botões do chat (+, mic, exportar, permissões, menu) ----------
+
+        // ---------- Nova conversa ----------
+
+        function startNewChat(btn) {
+
+            messagesWrapper.querySelectorAll('[data-role]').forEach((el) => el.remove());
+
+            removeTypingIndicator();
+
+            if (welcomeScreen && welcomeScreen.parentNode) {
+
+                welcomeScreen.style.display = '';
+
+            }
+
+            userInput.value = '';
+
+            userInput.style.height = 'auto';
+
+            updateSendButtonState();
+
+            userInput.focus({ preventScroll: true });
+
+            showToast('Nova conversa');
+
+            if (btn) flashIcon(btn);
+
+        }
+
+
+        // ---------- Permissões do aparelho (atalho para o chip de acesso) ----------
+
+        function openDevicePermissions() {
+
+            toggleAccessMenu();
+
+        }
+
+
+        // ---------- Exportar conversa ----------
+
+        function buildConversationMarkdown() {
+
+            const lines = [];
+
+            messagesWrapper.querySelectorAll('[data-role]').forEach((msgDiv) => {
+
+                const role = msgDiv.dataset.role;
+
+                const bubble = msgDiv.querySelector('.user-bubble, .prose-myno');
+
+                const text = bubble ? String(bubble.innerText || '').trim() : String(msgDiv.dataset.rawText || '').trim();
+
+                if (!text) return;
+
+                if (role === 'user') lines.push('**Você:** ' + text);
+
+                else if (role === 'assistant') lines.push('**Myno AI:** ' + text);
+
+            });
+
+            return lines.join('\n\n');
+
+        }
+
+
+        function exportConversation(btn) {
+
+            const hasMessages = Boolean(messagesWrapper.querySelector('[data-role]'));
+
+            if (!hasMessages) {
+
+                showToast('Conversa vazia — nada para exportar.', true);
+
+                return;
+
+            }
+
+            const markdown = '# Myno AI — Conversa\n\n' + buildConversationMarkdown() + '\n';
+
+            function doWebDownload() {
+
+                const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+
+                a.href = url;
+
+                a.download = 'myno-conversa.md';
+
+                document.body.appendChild(a);
+
+                a.click();
+
+                a.remove();
+
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+            }
+
+            if (window.Native && window.Native.isNative()) {
+
+                window.Native.saveFile('myno-conversa.md', markdown, {
+
+                    title: 'Exportar conversa',
+
+                    filters: [{ name: 'Arquivo Markdown', extensions: ['md'] }]
+
+                }).then((path) => {
+
+                    if (path) { showToast('Conversa exportada: ' + path); flashIcon(btn); }
+
+                }).catch(() => {
+
+                    doWebDownload();
+
+                    flashIcon(btn);
+
+                });
+
+                return;
+
+            }
+
+            doWebDownload();
+
+            flashIcon(btn);
+
+        }
+
+
+        // ---------- Entrada por voz ----------
+
+        let voiceRecognition = null;
+
+        let voiceActive = false;
+
+
+        function setVoiceButtonState(btn, active) {
+
+            if (!btn) return;
+
+            btn.classList.toggle('chrome-btn--recording', active);
+
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+        }
+
+
+        function stopVoice(btn) {
+
+            if (voiceRecognition) {
+
+                try { voiceRecognition.stop(); } catch (_) {}
+
+            }
+
+            voiceRecognition = null;
+
+            voiceActive = false;
+
+            setVoiceButtonState(btn, false);
+
+        }
+
+
+        function startVoiceInput(btn) {
+
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SR) {
+
+                showToast('Entrada por voz não está disponível neste ambiente.', true);
+
+                return;
+
+            }
+
+            if (voiceActive) {
+
+                stopVoice(btn);
+
+                showToast('Entrada por voz pausada.');
+
+                return;
+
+            }
+
+            confirmDeviceAction('usar o microfone para digitar por voz').then((ok) => {
+
+                if (!ok) return;
+
+                try {
+
+                    const rec = new SR();
+
+                    rec.lang = 'pt-BR';
+
+                    rec.interimResults = true;
+
+                    rec.maxAlternatives = 1;
+
+                    rec.onresult = (event) => {
+
+                        let transcript = '';
+
+                        for (let i = 0; i < event.results.length; i++) {
+
+                            transcript += event.results[i][0].transcript;
+
+                        }
+
+                        userInput.value = transcript;
+
+                        autoResizeTextarea(userInput);
+
+                        updateSendButtonState();
+
+                    };
+
+
+                    rec.onerror = () => {
+
+                        stopVoice(btn);
+
+                        showToast('Falha na entrada por voz.', true);
+
+                    };
+
+
+                    rec.onend = () => {
+
+                        voiceRecognition = null;
+
+                        voiceActive = false;
+
+                        setVoiceButtonState(btn, false);
+
+                    };
+
+
+                    voiceRecognition = rec;
+
+                    voiceActive = true;
+
+                    setVoiceButtonState(btn, true);
+
+                    showToast('Ouvindo… fale agora.');
+
+                    rec.start();
+
+                } catch (err) {
+
+                    stopVoice(btn);
+
+                    showToast('Entrada por voz não está disponível neste ambiente.', true);
+
+                }
+
+            });
+
+        }
+
+
+        // ---------- Menu de ações do header ----------
+
+        const menuBtn = document.getElementById('menu-btn');
+
+        const menuDropdown = document.getElementById('menu-dropdown');
+
+        function positionMenu() {
+
+            if (!menuBtn || !menuDropdown) return;
+
+            const rect = menuBtn.getBoundingClientRect();
+
+            menuDropdown.style.top = (rect.bottom + 12) + 'px';
+
+            menuDropdown.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - 280)) + 'px';
+
+        }
+
+
+        function closeMenu() {
+
+            if (!menuDropdown || !menuBtn) return;
+
+            menuDropdown.hidden = true;
+
+            menuBtn.setAttribute('aria-expanded', 'false');
+
+        }
+
+
+        function toggleMenu(forceOpen) {
+
+            if (!menuDropdown || !menuBtn) return;
+
+            const shouldOpen = forceOpen !== undefined ? forceOpen : menuDropdown.hidden;
+
+            if (shouldOpen) {
+
+                positionMenu();
+
+                menuDropdown.hidden = false;
+
+                menuBtn.setAttribute('aria-expanded', 'true');
+
+                const first = menuDropdown.querySelector('.menu-dropdown__item');
+
+                if (first) first.focus();
+
+            } else {
+
+                closeMenu();
+
+            }
+
+        }
+
+
+        // ---------- Atualização / Sobre ----------
+
+        function showAboutToast() {
+
+            showToast('Myno AI — chat local, 100% privado — v1.0.0');
+
+        }
+
+
+        function checkUpdatesNow() {
+
+            if (window.Native && window.Native.isNative()) {
+
+                if (window.Native.isDesktopNative()) {
+
+                    window.Native.checkForUpdates().then((result) => {
+
+                        if (!result || !result.available) {
+
+                            showToast('Você está na versão mais recente.');
+
+                            return;
+
+                        }
+
+                        showToast('Nova versão ' + result.version + ' disponível.');
+
+                        window.Native.confirmNative('Deseja atualizar para a versão ' + result.version + ' agora?', 'Atualização disponível').then((ok) => {
+
+                            if (!ok) return;
+
+                            showToast('Baixando atualização…');
+
+                            result.install().then(() => {}).catch(() => { showToast('Não foi possível instalar a atualização. Tente depois.', true); });
+
+                        });
+
+                    }).catch(() => showToast('Não foi possível verificar atualizações.', true));
+
+                    return;
+
+                }
+
+                showToast('Atualizações chegam pelo GitHub Releases — confira a página de Releases.');
+
+                return;
+
+            }
+
+            showToast('Atualizações automáticas no app desktop. No navegador, o site é sempre a versão mais nova.');
+
+        }
+
+
+        // ---------- Amarração dos botões ----------
+
+        const newChatBtn = document.getElementById('new-chat-btn');
+
+        const permsBtn = document.getElementById('perms-btn');
+
+        const exportBtn = document.getElementById('export-btn');
+
+        const voiceBtn = document.getElementById('voice-btn');
+
+        const menuUpdateBtn = document.getElementById('menu-update-btn');
+
+        const menuAboutBtn = document.getElementById('menu-about-btn');
+
+
+        if (newChatBtn) newChatBtn.addEventListener('click', () => startNewChat(newChatBtn));
+
+        if (permsBtn) permsBtn.addEventListener('click', () => openDevicePermissions());
+
+        if (exportBtn) exportBtn.addEventListener('click', () => exportConversation(exportBtn));
+
+        if (voiceBtn) voiceBtn.addEventListener('click', () => startVoiceInput(voiceBtn));
+
+        if (menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+
+        if (menuUpdateBtn) menuUpdateBtn.addEventListener('click', () => { closeMenu(); checkUpdatesNow(); });
+
+        if (menuAboutBtn) menuAboutBtn.addEventListener('click', () => { closeMenu(); showAboutToast(); });
+
+
+        document.addEventListener('click', (e) => {
+
+            if (menuDropdown && !menuDropdown.hidden && !e.target.closest('#menu-dropdown') && !e.target.closest('#menu-btn')) {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        document.addEventListener('keydown', (e) => {
+
+            if (e.key === 'Escape' && menuDropdown && !menuDropdown.hidden) {
+
+                closeMenu();
+
+                menuBtn.focus();
+
+            }
+
+        });
 
 
         // ---------- Atualização automática (desktop) ----------
