@@ -3313,7 +3313,7 @@
 
                 <div id="myno-logo-container" class="mb-6 flex items-center justify-center">
 
-                    <div style="width: 104px; height: 104px; border-radius: 32px; background: #000000; border: 1px solid rgba(255,255,255,0.10); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 40px rgba(0,0,0,0.6);">
+                    <div style="width: 104px; height: 104px; border-radius: 32px; background: #000000; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 40px rgba(0,0,0,0.6);">
 
                         <img id="myno-logo-fallback" src="assets/logo.png" alt="Myno AI" width="52" height="74">
 
@@ -4693,7 +4693,7 @@
 
             typingDiv.innerHTML = `
 
-                <div class="w-7 h-7 rounded-full bg-black border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                <div class="w-7 h-7 rounded-full bg-black flex items-center justify-center shrink-0 mt-0.5">
 
                     <img src="assets/logo.png" alt="Myno AI" class="w-4 h-4 object-contain">
 
@@ -4757,7 +4757,7 @@
 
             msgDiv.innerHTML = `
 
-                <div class="w-7 h-7 rounded-full bg-black border border-white/10 flex items-center justify-center shrink-0 mt-1">
+                <div class="w-7 h-7 rounded-full bg-black flex items-center justify-center shrink-0 mt-1">
 
                     <img src="assets/logo.png" alt="Myno AI" class="w-4 h-4 object-contain">
 
@@ -7505,7 +7505,7 @@ function resolveModelForMessage(text) {
 
 function resolveModelCaption() {
     const m = modelById(currentResolvedModel);
-    return m.name + ' ' + m.version + ' · Myno AI';
+    return 'Myno AI · ' + m.name + ' ' + m.version;
 }
 
 function localReplyFor(modelId) {
