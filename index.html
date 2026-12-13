@@ -1226,13 +1226,9 @@
 
             z-index: 58;
 
-            background: rgba(0, 0, 0, 0.68);
+            background: rgba(0, 0, 0, 0.72);
 
-            backdrop-filter: blur(3px);
-
-            -webkit-backdrop-filter: blur(3px);
-
-            animation: fadeIn 0.25s var(--ease-apple) both;
+            animation: fadeIn 0.25s ease both;
         }
 
         .sidebar-scrim[hidden] {
@@ -1260,31 +1256,19 @@
 
             flex-direction: column;
 
-            gap: 0.6rem;
+            gap: 0.95rem;
 
-            padding: 1rem 0.85rem 1rem 0.85rem;
+            padding: 1.35rem 1.25rem 1.25rem;
 
-            background:
+            background: #000000;
 
-                radial-gradient(120% 60% at 20% -10%, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0) 55%),
+            border-right: 1px solid rgba(255, 255, 255, 0.09);
 
-                linear-gradient(180deg, #131316 0%, #0D0D10 46%, #0A0A0D 100%);
-
-            backdrop-filter: blur(28px) saturate(170%);
-
-            -webkit-backdrop-filter: blur(28px) saturate(170%);
-
-            border-right: 1px solid rgba(255, 255, 255, 0.1);
-
-            box-shadow:
-
-                24px 0 64px rgba(0, 0, 0, 0.62),
-
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 24px 0 64px rgba(0, 0, 0, 0.6);
 
             transform: translateX(-106%);
 
-            transition: transform 0.38s var(--ease-apple);
+            transition: transform 0.32s var(--ease-apple);
         }
 
         .sidebar.is-open {
@@ -1306,17 +1290,12 @@
 
         .sidebar-head {
 
-            position: relative;
-
             display: flex;
 
             align-items: center;
 
             justify-content: space-between;
-
-            padding: 0.2rem 0.1rem 0.55rem;
-
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.2rem 0;
         }
 
         .sidebar-head__brand {
@@ -1325,74 +1304,31 @@
 
             align-items: center;
 
-            gap: 0.6rem;
+            gap: 0.62rem;
         }
 
         .sidebar-head__logo {
 
-            width: 2.1rem;
+            display: block;
 
-            height: 2.1rem;
+            width: 30px;
 
-            border-radius: 11px;
+            height: 30px;
 
-            background: linear-gradient(155deg, #2A2A2E 0%, #151517 70%);
-
-            border: 1px solid rgba(255, 255, 255, 0.14);
-
-            box-shadow:
-
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
-
-                0 6px 16px rgba(0, 0, 0, 0.5);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            overflow: hidden;
-        }
-
-        .sidebar-head__logo img {
-
-            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
-        }
-
-        .sidebar-head__name {
-
-            display: flex;
-
-            flex-direction: column;
-
-            line-height: 1.15;
+            object-fit: contain;
         }
 
         .sidebar-head__title {
 
             font-family: 'Source Serif 4', Georgia, serif;
 
-            font-size: 0.95rem;
+            font-size: 1.18rem;
 
             font-weight: 600;
 
-            letter-spacing: -0.01em;
+            letter-spacing: -0.015em;
 
             color: #FFFFFF;
-        }
-
-        .sidebar-head__sub {
-
-            font-size: 0.6rem;
-
-            letter-spacing: 0.14em;
-
-            text-transform: uppercase;
-
-            color: #6E6E73;
-            margin-top: 0.2rem;
-            font-weight: 600;
         }
 
         .sidebar-new-chat {
@@ -1401,48 +1337,42 @@
 
             align-items: center;
 
-            gap: 0.6rem;
+            gap: 0.75rem;
 
             width: 100%;
 
-            padding: 0.58rem 0.85rem 0.58rem 0.6rem;
+            padding: 0.68rem 1.05rem 0.68rem 0.62rem;
 
             border: none;
 
-            border-radius: 14px;
+            border-radius: 9999px;
 
-            background: linear-gradient(180deg, #FFFFFF 0%, #ECECF0 100%);
+            background: #F5F5F7;
 
             color: #0A0A0C;
 
-            font-size: 0.83rem;
+            font-size: 0.98rem;
 
             font-weight: 650;
 
+            letter-spacing: -0.01em;
+
             cursor: pointer;
 
-            box-shadow:
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 
-                0 12px 28px rgba(0, 0, 0, 0.55),
-
-                inset 0 1px 0 rgba(255, 255, 255, 0.9),
-
-                inset 0 0 0 1px rgba(255, 255, 255, 0.55);
-
-            transition: transform 0.18s var(--ease-spring), box-shadow 0.22s ease, filter 0.2s ease;
+            transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .sidebar-new-chat__plus {
 
-            width: 1.55rem;
+            width: 1.95rem;
 
-            height: 1.55rem;
+            height: 1.95rem;
 
-            border-radius: 9px;
+            border-radius: 9999px;
 
             background: #0A0A0C;
-
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.35);
 
             display: flex;
 
@@ -1453,24 +1383,18 @@
             flex-shrink: 0;
         }
 
+        .sidebar-new-chat__plus svg { color: #FFFFFF; width: 1rem; height: 1rem; }
+
         .sidebar-new-chat:hover {
 
-            transform: translateY(-1.5px);
+            background: #FFFFFF;
 
-            box-shadow:
+            transform: translateY(-1px);
 
-                0 16px 32px rgba(0, 0, 0, 0.6),
-
-                inset 0 1px 0 rgba(255, 255, 255, 0.9),
-
-                inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-
-            filter: brightness(1.02);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .sidebar-new-chat__plus svg { color: #FFFFFF; }
-
-        .sidebar-new-chat:active { transform: scale(0.985) translateY(0); }
+        .sidebar-new-chat:active { transform: scale(0.985); }
 
         .sidebar-search {
 
@@ -1478,28 +1402,26 @@
 
             align-items: center;
 
-            gap: 0.55rem;
+            gap: 0.6rem;
 
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.055);
 
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.08);
 
-            border-radius: 12px;
+            border-radius: 9999px;
 
-            padding: 0.5rem 0.75rem;
+            padding: 0.68rem 0.95rem;
 
             color: #8E8E93;
-
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
 
             transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
         .sidebar-search:focus-within {
 
-            border-color: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.2);
 
-            background: rgba(255, 255, 255, 0.075);
+            background: rgba(255, 255, 255, 0.08);
         }
 
         .sidebar-search input {
@@ -1512,7 +1434,7 @@
 
             color: #F5F5F7;
 
-            font-size: 0.8rem;
+            font-size: 0.88rem;
 
             width: 100%;
 
@@ -1525,7 +1447,7 @@
 
             flex: 1 1 auto;
 
-            min-height: 3rem;
+            min-height: 2.5rem;
 
             overflow-y: auto;
 
@@ -1533,22 +1455,17 @@
 
             flex-direction: column;
 
-            gap: 0.32rem;
+            gap: 0.4rem;
 
-            padding-right: 0.1rem;
-
-            margin: 0.15rem -0.1rem 0 0;
-
-            -webkit-mask-image: linear-gradient(180deg, #000 92%, transparent 100%);
-
-            mask-image: linear-gradient(180deg, #000 92%, transparent 100%);
+            margin: 0 -0.15rem;
+            padding-right: 0.15rem;
         }
 
         .sidebar-chats::-webkit-scrollbar { width: 4px; }
 
         .sidebar-chats::-webkit-scrollbar-track { background: transparent; }
 
-        .sidebar-chats::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
+        .sidebar-chats::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 4px; }
 
         .sidebar-empty {
 
@@ -1556,9 +1473,9 @@
 
             color: #636366;
 
-            font-size: 0.78rem;
+            font-size: 0.8rem;
 
-            padding: 1.6rem 0.6rem;
+            padding: 1.8rem 0.6rem;
 
             line-height: 1.55;
         }
@@ -1575,11 +1492,11 @@
 
             width: 100%;
 
-            padding: 0.58rem 0.6rem;
+            padding: 0.62rem 0.55rem;
 
             border: 1px solid transparent;
 
-            border-radius: 13px;
+            border-radius: 12px;
 
             background: transparent;
 
@@ -1589,53 +1506,44 @@
 
             text-align: left;
 
-            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring);
+            transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
         }
 
         .chat-item:hover, .chat-item:focus-visible {
 
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.05) 100%);
-
-            border-color: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.065);
 
             color: #FFFFFF;
-            transform: translateX(2px);
         }
 
         .chat-item--active {
 
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.07) 100%);
-
-            border-color: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.09);
 
             color: #FFFFFF;
-            box-shadow:
-
-                inset 0 1px 0 rgba(255, 255, 255, 0.12),
-
-                0 4px 14px rgba(0, 0, 0, 0.35);
         }
 
-        .chat-item__dot {
+        .chat-item--active::before {
 
-            width: 0.42rem;
+            content: '';
 
-            height: 0.42rem;
+            position: absolute;
+
+            left: -1.25rem;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 3px;
+
+            height: 62%;
 
             border-radius: 9999px;
 
-            background: #3A3A3C;
-
-            flex-shrink: 0;
-
-            transition: background 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .chat-item--active .chat-item__dot {
-
             background: #FFFFFF;
 
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
         }
 
         .chat-item__texts {
@@ -1647,11 +1555,11 @@
 
         .chat-item__title {
 
-            font-size: 0.8rem;
+            font-size: 0.9rem;
 
-            font-weight: 550;
+            font-weight: 600;
 
-            letter-spacing: -0.002em;
+            letter-spacing: -0.005em;
 
             color: inherit;
 
@@ -1661,19 +1569,33 @@
 
             text-overflow: ellipsis;
 
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
         .chat-item__meta {
 
-            font-size: 0.64rem;
+            font-size: 0.68rem;
 
             color: #62626A;
 
-            margin-top: 0.16rem;
-
+            margin-top: 0.18rem;
             letter-spacing: 0.01em;
         }
+
+        .chat-item__chev {
+
+            flex-shrink: 0;
+
+            color: #52525B;
+
+            width: 1rem;
+
+            height: 1rem;
+
+            transition: opacity 0.14s ease;
+        }
+
+        .chat-item:hover .chat-item__chev, .chat-item:focus-within .chat-item__chev { opacity: 0; }
 
         .chat-item__actions {
 
@@ -1681,21 +1603,21 @@
 
             top: 50%;
 
-            right: 0.42rem;
+            right: 0.45rem;
 
             transform: translateY(-50%);
 
             display: flex;
 
-            gap: 0.1rem;
+            gap: 0.12rem;
 
             opacity: 0;
 
             transition: opacity 0.16s ease;
 
-            background: rgba(10, 10, 13, 0.82);
+            background: rgba(10, 10, 12, 0.92);
 
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
 
             backdrop-filter: blur(12px);
 
@@ -1703,7 +1625,7 @@
 
             border-radius: 10px;
 
-            padding: 2px;
+            padding: 3px;
         }
 
         .chat-item:hover .chat-item__actions, .chat-item:focus-within .chat-item__actions { opacity: 1; }
@@ -1746,32 +1668,30 @@
 
         .sidebar-section {
 
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
 
-            background: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.09) 50%, transparent 92%) top / 100% 1px no-repeat;
-
-            padding-top: 0.6rem;
+            padding-top: 0.85rem;
 
             display: flex;
 
             flex-direction: column;
 
-            gap: 0.16rem;
+            gap: 0.18rem;
         }
 
         .sidebar-section__label {
 
             font-size: 0.6rem;
 
-            letter-spacing: 0.16em;
+            letter-spacing: 0.18em;
 
             text-transform: uppercase;
 
-            color: #5E5E63;
-
-            padding: 0 0.6rem 0.42rem;
+            color: #636366;
 
             font-weight: 650;
+
+            padding: 0 0.2rem 0.42rem;
         }
 
         .sidebar-item {
@@ -1780,21 +1700,21 @@
 
             align-items: center;
 
-            gap: 0.6rem;
+            gap: 0.7rem;
 
             width: 100%;
 
-            padding: 0.56rem 0.65rem;
+            padding: 0.58rem 0.25rem;
 
-            border-radius: 12px;
+            border-radius: 10px;
 
             background: transparent;
 
             border: 1px solid transparent;
 
-            color: #D4D4D8;
+            color: #E4E4E7;
 
-            font-size: 0.82rem;
+            font-size: 0.88rem;
 
             text-decoration: none;
 
@@ -1804,36 +1724,66 @@
 
             font-family: inherit;
 
-            transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
         .sidebar-item:hover, .sidebar-item:focus-visible {
 
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.045) 100%);
-
-            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
 
             color: #FFFFFF;
         }
 
         .sidebar-item.is-active {
 
-            background: rgba(255, 255, 255, 0.12);
-
-            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.09);
 
             color: #FFFFFF;
         }
 
-        .sidebar-item svg { color: #8E8E93; flex-shrink: 0; transition: color 0.16s ease; }
+        .sidebar-item svg {
+
+            color: #8E8E93;
+
+            flex-shrink: 0;
+
+            width: 1.05rem;
+
+            height: 1.05rem;
+
+            transition: color 0.15s ease;
+        }
 
         .sidebar-item:hover svg, .sidebar-item.is-active svg { color: #F5F5F7; }
 
-        .sidebar-item__chev { margin-left: auto; color: #5E5E63; }
-
-        .sidebar-item__avatar { width: 26px; height: 26px; border-radius: 9999px; }
-
         .sidebar-item__label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .sidebar-item__chev {
+
+            margin-left: auto;
+
+            color: #52525B;
+
+            width: 1rem;
+
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item__dot {
+
+            width: 0.42rem;
+
+            height: 0.42rem;
+
+            border-radius: 9999px;
+
+            background: #34D399;
+
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+
+            flex-shrink: 0;
+        }
 
         /* ---------- Chip de usuário (header) ---------- */
 
@@ -2058,6 +2008,33 @@
 
         .ext-card__desc { font-size: 0.72rem; color: #8E8E93; margin-top: 0.15rem; line-height: 1.4; }
 
+        .ext-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 0.32rem;
+
+            font-size: 0.66rem;
+
+            font-weight: 650;
+
+            color: #34D399;
+
+            background: rgba(52, 211, 153, 0.12);
+
+            border: 1px solid rgba(52, 211, 153, 0.28);
+
+            padding: 0.22rem 0.6rem;
+
+            border-radius: 9999px;
+
+            white-space: nowrap;
+        }
+
+        .ext-badge[hidden] { display: none; }
+
         .repo-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 16rem; overflow-y: auto; }
 
         .repo-item {
@@ -2271,15 +2248,9 @@
 
             <div class="sidebar-head__brand">
 
-                <span class="sidebar-head__logo"><img src="assets/logo.png" alt="Myno AI" width="22" height="22"></span>
+                <img src="assets/logo.png" alt="Myno AI" width="30" height="30" class="sidebar-head__logo">
 
-                <span class="sidebar-head__name">
-
-                    <span class="sidebar-head__title">Myno AI</span>
-
-                    <span class="sidebar-head__sub">Conversas</span>
-
-                </span>
+                <span class="sidebar-head__title">Myno AI</span>
 
             </div>
 
@@ -2315,9 +2286,11 @@
 
             <a href="/extensions" id="sidebar-ext-github" class="sidebar-item">
 
-                <i data-lucide="plug" class="w-4 h-4 stroke-[1.8]"></i>
+                <i data-lucide="github" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span>GitHub</span>
+                <span class="sidebar-item__label" id="sidebar-github-label">GitHub</span>
+
+                <span id="sidebar-github-dot" class="sidebar-item__dot" hidden title="Conectado"></span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -2333,7 +2306,9 @@
 
                 <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span>Verificar atualização</span>
+                <span class="sidebar-item__label">Verificar atualização</span>
+
+                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
             </button>
 
@@ -2341,7 +2316,9 @@
 
                 <i data-lucide="info" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span>Sobre o Myno AI</span>
+                <span class="sidebar-item__label">Sobre o Myno AI</span>
+
+                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
             </button>
 
@@ -2349,19 +2326,13 @@
 
         <div class="sidebar-section sidebar-section--account">
 
-            <button type="button" id="sidebar-settings-link" class="sidebar-item">
+            <div class="sidebar-section__label">Configurações</div>
+
+            <a href="/settings" id="sidebar-settings-link" class="sidebar-item">
 
                 <i data-lucide="settings" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span>Configurações</span>
-
-            </button>
-
-            <a href="/account" id="sidebar-account-link" class="sidebar-item">
-
-                <span class="user-chip__avatar sidebar-item__avatar" id="sidebar-account-avatar"><i data-lucide="user" class="w-4 h-4"></i></span>
-
-                <span id="sidebar-account-label">Minha conta</span>
+                <span class="sidebar-item__label" id="sidebar-account-label">Minha conta</span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -4220,6 +4191,21 @@ let searchFilter = '';
 
 const LS_CHATS = 'myno.chats';
 const LS_PAT = 'myno.github.pat';
+const LS_LOGIN = 'myno.github.login';
+
+// ---------- Badge de conexão GitHub (sidebar) ----------
+
+function updateSidebarGithubBadge(connected) {
+    const dot = document.getElementById('sidebar-github-dot');
+    if (!dot) return;
+    if (connected === undefined) connected = Boolean(localStorage.getItem(LS_PAT));
+    dot.hidden = !connected;
+    const label = document.getElementById('sidebar-github-label');
+    if (label) {
+        const login = localStorage.getItem(LS_LOGIN);
+        label.textContent = connected && login ? 'GitHub · @' + login : 'GitHub';
+    }
+}
 
 // ---------- Supabase client (lazy) ----------
 
@@ -4505,6 +4491,7 @@ function toggleSidebar() {
 function renderSidebarChats() {
     const list = document.getElementById('sidebar-chats');
     if (!list) return;
+    updateSidebarGithubBadge();
 
     const convos = getConversations().filter((c) => {
         if (!searchFilter) return true;
@@ -4522,11 +4509,11 @@ function renderSidebarChats() {
         const count = Array.isArray(c.messages) ? c.messages.length : 0;
         return `
             <div class="chat-item${active ? ' chat-item--active' : ''}" role="button" tabindex="0" data-id="${escapeHTML(c.id)}" aria-label="Abrir conversa: ${escapeHTML(c.title)}">
-                <span class="chat-item__dot"></span>
                 <div class="chat-item__texts">
                     <div class="chat-item__title">${escapeHTML(c.title)}</div>
                     <div class="chat-item__meta">${count} msg · ${escapeHTML(when)}</div>
                 </div>
+                <i data-lucide="chevron-right" class="chat-item__chev"></i>
                 <div class="chat-item__actions">
                     <button type="button" class="chat-item__iconbtn" data-act="share" title="Compartilhar" aria-label="Compartilhar"><i data-lucide="share-2"></i></button>
                     <button type="button" class="chat-item__iconbtn" data-act="export" title="Exportar .md" aria-label="Exportar .md"><i data-lucide="download"></i></button>
@@ -4706,7 +4693,7 @@ function renderUserChip() {
         const avatarUrl = u.user_metadata && u.user_metadata.avatar_url;
         const initial = String(name).trim().charAt(0).toUpperCase();
         if (chipLabel) chipLabel.textContent = name;
-        if (sidebarLabel) sidebarLabel.textContent = name;
+        if (sidebarLabel) sidebarLabel.textContent = (u.email || name);
         if (avatarUrl) {
             const img = '<img src="' + escapeHTML(avatarUrl) + '" alt="' + escapeHTML(name) + '">';
             if (chipAvatar) chipAvatar.innerHTML = img;
@@ -5027,23 +5014,29 @@ function renderExtensionsPage() {
             <p class="page-subtitle">Conecte serviços ao Myno AI. Extensões são opcionais e funcionam apenas no seu navegador.</p>
 
             <div class="ext-card">
-                <div class="ext-card__icon"><i data-lucide="plug" class="w-6 h-6"></i></div>
+                <div class="ext-card__icon"><i data-lucide="github" class="w-6 h-6"></i></div>
                 <div style="flex: 1; min-width: 0;">
                     <div class="ext-card__name">GitHub</div>
-                    <div class="ext-card__desc" id="ext-github-status"></div>
+                    <div class="ext-card__desc" id="ext-github-status">Não conectado</div>
                 </div>
+                <span id="ext-github-badge" class="ext-badge" hidden><i data-lucide="check" class="w-3 h-3"></i> Conectado</span>
             </div>
 
             <div class="page-card">
                 <h3>Conectar ao GitHub</h3>
-                <p style="margin-bottom: 0.8rem;">Use um Personal Access Token com a permissão <code>repo</code> (leitura). Fica salvo <strong>só neste navegador</strong> — jamais em servidores.</p>
+                <p style="margin-bottom: 0.8rem;">Cole um Personal Access Token (PAT) com a permissão <code>repo</code>. O token fica salvo <strong>só neste navegador</strong> — jamais em servidores.</p>
+                <ol style="margin: 0 0 0.85rem 1.2rem; padding: 0; font-size: 0.78rem; color: #8E8E93; line-height: 1.75;">
+                    <li>Abra <a href="https://github.com/settings/tokens/new?name=Myno+AI&scopes=repo&expires_in=90" target="_blank" rel="noopener noreferrer" style="color: #F5F5F7; text-decoration: underline; text-underline-offset: 3px;">github.com/settings/tokens</a> e gere um novo token com a scope <code>repo</code>.</li>
+                    <li>Cole o token abaixo e clique em <strong>Conectar</strong>.</li>
+                </ol>
                 <div class="field" style="margin-bottom: 0.7rem;">
                     <label for="gh-pat-input">Personal Access Token</label>
-                    <input id="gh-pat-input" type="password" autocomplete="off" placeholder="ghp_…" value="">
+                    <input id="gh-pat-input" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" value="">
                 </div>
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
                     <button type="button" id="gh-connect-btn" class="btn-primary"><i data-lucide="plug" class="w-4 h-4"></i> Conectar</button>
                     <button type="button" id="gh-disconnect-btn" class="btn-ghost" hidden><i data-lucide="unplug" class="w-4 h-4"></i> Desconectar</button>
+                    <span id="gh-conn-hint" style="font-size: 0.7rem; color: #636366;"></span>
                 </div>
                 <p id="gh-error" class="form-error" style="margin-top: 0.7rem; display: none;"></p>
             </div>
@@ -5054,7 +5047,10 @@ function renderExtensionsPage() {
             </div>
 
             <div class="page-card" id="gh-details-card" hidden>
-                <h3 id="gh-details-title">Detalhes</h3>
+                <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem;">
+                    <h3 id="gh-details-title" style="flex: 1; min-width: 0; margin: 0;">Detalhes</h3>
+                    <a id="gh-open-link" href="#" target="_blank" rel="noopener noreferrer" class="back-link" style="padding: 0.32rem 0.6rem; font-size: 0.7rem;"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Abrir no GitHub</a>
+                </div>
                 <div id="gh-details-body"></div>
                 <button type="button" id="gh-ask-btn" class="btn-ghost btn-block" style="margin-top: 0.8rem;"><i data-lucide="message-circle" class="w-4 h-4"></i> Perguntar à Myno sobre este repositório</button>
             </div>
@@ -5063,6 +5059,9 @@ function renderExtensionsPage() {
     lucide.createIcons();
 
     const statusEl = document.getElementById('ext-github-status');
+    const badge = document.getElementById('ext-github-badge');
+    const hint = document.getElementById('gh-conn-hint');
+    const openLink = document.getElementById('gh-open-link');
     const patInput = document.getElementById('gh-pat-input');
     const connectBtn = document.getElementById('gh-connect-btn');
     const disconnectBtn = document.getElementById('gh-disconnect-btn');
@@ -5098,24 +5097,42 @@ function renderExtensionsPage() {
         setTimeout(() => { errorEl.style.display = 'none'; }, 8000);
     }
 
+    function setConnected(connected, login) {
+        if (badge) badge.hidden = !connected;
+        if (hint) hint.textContent = connected && login ? 'Conectado como @' + login : '';
+        updateSidebarGithubBadge(connected);
+    }
+
     async function connectAndLoad(patToUse) {
         errorEl.style.display = 'none';
         setStatus('Conectando…');
         try {
             const user = await githubFetch('/user', patToUse);
+            if (!user || !user.login) throw new Error('resposta vazia da API');
             localStorage.setItem(LS_PAT, patToUse);
+            localStorage.setItem(LS_LOGIN, user.login);
             currentPat = patToUse;
             patInput.value = '';
+            setConnected(true, user.login);
             setStatus('Conectado como <strong>@' + escapeHTML(user.login) + '</strong>');
             disconnectBtn.hidden = false;
             reposCard.hidden = false;
+            detailsCard.hidden = true;
             await loadRepos(user.login);
         } catch (err) {
+            setConnected(false);
             setStatus('Não conectado');
             disconnectBtn.hidden = true;
             reposCard.hidden = true;
             detailsCard.hidden = true;
-            showError('Não foi possível conectar ao GitHub: ' + err.message + '. Verifique o token (permissão de leitura).');
+            const reason = err && err.message ? err.message : '';
+            if (/HTTP 401|HTTP 403|HTTP 404|Invalid/i.test(reason)) {
+                showError('Token inválido ou sem permissão (' + reason + '). Gere um novo token com a scope repo em github.com/settings/tokens.');
+            } else if (/Failed to fetch|NetworkError/i.test(reason)) {
+                showError('Não foi possível alcançar api.github.com. Verifique sua conexão e tente novamente.');
+            } else {
+                showError('Não foi possível conectar ao GitHub: ' + reason + '. Verifique o token (permissão de leitura).');
+            }
         }
     }
 
@@ -5125,8 +5142,10 @@ function renderExtensionsPage() {
             const repos = await githubFetch('/user/repos?sort=updated&per_page=30&type=owner', currentPat);
             if (!repos || repos.length === 0) {
                 reposList.innerHTML = '<div class="sidebar-empty">Você não possui repositórios públicos ou privados com este token.</div>';
+                setStatus('Conectado como <strong>@' + escapeHTML(login) + '</strong> · 0 repositórios');
                 return;
             }
+            setStatus('Conectado como <strong>@' + escapeHTML(login) + '</strong> · ' + repos.length + ' repositório' + (repos.length > 1 ? 's' : ''));
             reposList.innerHTML = repos.map((r) => {
                 const lang = r.language ? ' · ' + escapeHTML(r.language) : '';
                 const stars = r.stargazers_count ? ' ★ ' + r.stargazers_count : '';
@@ -5147,6 +5166,7 @@ function renderExtensionsPage() {
                     showRepoDetails(item.getAttribute('data-full'));
                 });
             });
+
         } catch (err) {
             reposList.innerHTML = '<div class="sidebar-empty">Não foi possível carregar os repositórios.</div>';
         }
@@ -5156,6 +5176,7 @@ function renderExtensionsPage() {
         const [owner, repo] = fullName.split('/');
         detailsCard.hidden = false;
         detailsTitle.textContent = fullName;
+        if (openLink) openLink.href = 'https://github.com/' + owner + '/' + repo;
         detailsBody.innerHTML = '<p>Carregando…</p>';
         try {
             const [readmes, langs, contents, repoInfo] = await Promise.all([
@@ -5176,8 +5197,12 @@ function renderExtensionsPage() {
 
             const updated = repoInfo && repoInfo.updated_at ? new Date(repoInfo.updated_at).toLocaleDateString('pt-BR') : '—';
             const stars = repoInfo ? (repoInfo.stargazers_count || 0) : 0;
+            const isPrivate = repoInfo ? Boolean(repoInfo.private) : null;
+            const defaultBranch = repoInfo && repoInfo.default_branch ? repoInfo.default_branch : '—';
 
             detailsBody.innerHTML = `
+                <div class="kv"><span class="kv__k">Visibilidade</span><span class="kv__v">${isPrivate === null ? '—' : (isPrivate ? 'Privado' : 'Público')}</span></div>
+                <div class="kv"><span class="kv__k">Branch padrao</span><span class="kv__v">${escapeHTML(defaultBranch)}</span></div>
                 <div class="kv"><span class="kv__k">Atualizado</span><span class="kv__v">${escapeHTML(updated)}</span></div>
                 <div class="kv"><span class="kv__k">Linguagens</span><span class="kv__v">${escapeHTML(languages)}</span></div>
                 <div class="kv"><span class="kv__k">Estrelas</span><span class="kv__v">${stars}</span></div>
@@ -5215,8 +5240,10 @@ function renderExtensionsPage() {
 
     disconnectBtn.addEventListener('click', () => {
         localStorage.removeItem(LS_PAT);
+        localStorage.removeItem(LS_LOGIN);
         currentPat = null;
         patInput.value = '';
+        setConnected(false);
         setStatus('Não conectado');
         disconnectBtn.hidden = true;
         reposCard.hidden = true;
@@ -5224,11 +5251,16 @@ function renderExtensionsPage() {
         showToast('GitHub desconectado.');
     });
 
-    // Se já estiver conectado, carrega imediatamente
+    // Se já estiver conectado, mostra badge instantaneamente e revalida
     if (pat) {
-        setStatus('Conectado…');
+        const cachedLogin = localStorage.getItem(LS_LOGIN);
+        setConnected(true, cachedLogin);
+        setStatus(cachedLogin ? 'Conectado como <strong>@' + escapeHTML(cachedLogin) + '</strong>…' : 'Conectado…');
+        disconnectBtn.hidden = false;
+        reposCard.hidden = false;
         connectAndLoad(pat).catch(() => {});
     } else {
+        setConnected(false);
         setStatus('Não conectado');
     }
 }
@@ -5387,17 +5419,7 @@ menuBtn?.addEventListener('click', (e) => {
 document.getElementById('sidebar-update-btn')?.addEventListener('click', () => { closeSidebar(); checkUpdatesNow(); });
 document.getElementById('sidebar-about-btn')?.addEventListener('click', () => { closeSidebar(); showAboutToast(); });
 
-document.getElementById('sidebar-settings-link')?.addEventListener('click', () => go('/settings'));
-
 document.getElementById('sidebar-ext-github')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); go('/extensions'); });
-
-document.getElementById('sidebar-account-link')?.addEventListener('click', (e) => {
-    // Sem sessão -> login (não /account, que mostraria o estado de visitante)
-    e.preventDefault();
-    e.stopPropagation();
-    if (currentSession) go('/account');
-    else go('/login');
-});
 
 document.getElementById('user-chip')?.addEventListener('click', () => {
     if (currentSession) go('/account');
