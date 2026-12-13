@@ -28,6 +28,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
+    <!-- Supabase (Auth + banco de conversas) — chave pública (anon), protegida por RLS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <!-- Google Fonts: Inter e Source Serif 4 (para o visual editorial da referência) -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1027,6 +1031,1031 @@
 
         }
 
+
+        /* ========================================================================
+           SPA: páginas, sidebar e cartões
+        ======================================================================== */
+
+        .page {
+
+            display: flex;
+
+            flex-direction: column;
+
+            flex: 1 1 auto;
+
+            min-height: 0;
+
+            overflow-y: auto;
+
+            scroll-behavior: smooth;
+
+        }
+
+        .page[hidden] {
+
+            display: none;
+
+        }
+
+        .page--chat {
+
+            overflow: hidden;
+
+        }
+
+        .page--chat #chat-container {
+
+            flex: 1 1 auto;
+
+            min-height: 0;
+
+            overflow-y: auto;
+        }
+
+        .page-inner {
+
+            width: 100%;
+
+            max-width: 44rem;
+
+            margin: 0 auto;
+
+            padding: 6.5rem 1rem 2rem;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 1.1rem;
+        }
+
+        .page-title {
+
+            font-family: 'Source Serif 4', Georgia, serif;
+
+            font-size: 1.4rem;
+
+            font-weight: 600;
+
+            color: #FFFFFF;
+
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .page-subtitle {
+
+            color: #8E8E93;
+
+            font-size: 0.85rem;
+
+            line-height: 1.5;
+            margin-top: -0.6rem;
+        }
+
+        .page-card {
+
+            background: #141416;
+
+            border: 1px solid rgba(255, 255, 255, 0.07);
+
+            border-radius: 18px;
+
+            padding: 1.15rem 1.2rem;
+        }
+
+        .page-card + .page-card {
+
+            margin-top: 0;
+        }
+
+        .page-card h3 {
+
+            font-size: 0.9rem;
+
+            font-weight: 600;
+
+            color: #FFFFFF;
+            margin: 0 0 0.45rem;
+            letter-spacing: -0.01em;
+        }
+
+        .page-card p {
+
+            font-size: 0.8rem;
+
+            color: #9A9AA0;
+
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* ---------- Botões genéricos ---------- */
+
+        .btn-primary, .btn-ghost, .btn-danger {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 0.45rem;
+
+            padding: 0.6rem 1.1rem;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.01em;
+
+            cursor: pointer;
+
+            transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+
+        }
+
+        .btn-primary {
+
+            background: #F5F5F7;
+
+            color: #000000;
+        }
+
+        .btn-primary:hover { background: #FFFFFF; }
+
+        .btn-primary:active { transform: scale(0.96); }
+
+        .btn-ghost {
+
+            background: rgba(255, 255, 255, 0.08);
+
+            color: #E4E4E7;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+        .btn-ghost:active { transform: scale(0.96); }
+
+        .btn-danger {
+
+            background: rgba(248, 113, 113, 0.12);
+
+            color: #F87171;
+            border: 1px solid rgba(248, 113, 113, 0.25);
+        }
+
+        .btn-danger:hover { background: rgba(248, 113, 113, 0.2); }
+
+        .btn-block { width: 100%; }
+
+        /* ---------- Sidebar ---------- */
+
+        .sidebar-scrim {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 58;
+
+            background: rgba(0, 0, 0, 0.6);
+
+            backdrop-filter: blur(2px);
+
+            -webkit-backdrop-filter: blur(2px);
+
+            animation: fadeIn 0.25s ease both;
+        }
+
+        .sidebar-scrim[hidden] {
+
+            display: none;
+        }
+
+        .sidebar {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            bottom: 0;
+
+            width: 19rem;
+
+            max-width: 86vw;
+
+            z-index: 60;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.55rem;
+
+            padding: 0.9rem 0.8rem 0.9rem 0.85rem;
+
+            background: rgba(14, 14, 15, 0.96);
+
+            backdrop-filter: blur(24px) saturate(160%);
+
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+
+            transform: translateX(-105%);
+
+            transition: transform 0.32s var(--ease-apple);
+
+        }
+
+        .sidebar.is-open {
+
+            transform: translateX(0);
+        }
+
+        .sidebar[hidden] {
+
+            display: none;
+        }
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; }
+
+            to { opacity: 1; }
+        }
+
+        .sidebar-head {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0.15rem 0.1rem 0.3rem;
+        }
+
+        .sidebar-head__brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.55rem;
+        }
+
+        .sidebar-head__logo {
+
+            width: 2rem;
+
+            height: 2rem;
+
+            border-radius: 10px;
+
+            background: #1C1C1E;
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sidebar-new-chat {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.6rem;
+
+            width: 100%;
+
+            padding: 0.68rem 0.85rem;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: #F5F5F7;
+
+            color: #000000;
+
+            font-size: 0.83rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .sidebar-new-chat:hover { background: #FFFFFF; }
+
+        .sidebar-new-chat:active { transform: scale(0.98); }
+
+        .sidebar-search {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.5rem;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 12px;
+
+            padding: 0.45rem 0.7rem;
+            color: #8E8E93;
+        }
+
+        .sidebar-search input {
+
+            background: transparent;
+
+            border: none;
+
+            outline: none;
+
+            color: #F5F5F7;
+
+            font-size: 0.8rem;
+
+            width: 100%;
+            min-width: 0;
+        }
+
+        .sidebar-search input::placeholder { color: #636366; }
+
+        .sidebar-chats {
+
+            flex: 1 1 auto;
+
+            min-height: 3rem;
+
+            overflow-y: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.3rem;
+
+            padding-right: 0.1rem;
+
+            margin: 0 -0.1rem 0 0;
+        }
+
+        .sidebar-chats::-webkit-scrollbar { width: 4px; }
+
+        .sidebar-chats::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+
+        .sidebar-empty {
+
+            text-align: center;
+
+            color: #636366;
+
+            font-size: 0.78rem;
+
+            padding: 1.4rem 0.6rem;
+
+            line-height: 1.5;
+        }
+
+        .chat-item {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.6rem;
+
+            width: 100%;
+
+            padding: 0.6rem 0.65rem;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background: transparent;
+
+            color: #D4D4D8;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .chat-item:hover, .chat-item:focus-visible {
+
+            background: rgba(255, 255, 255, 0.07);
+
+            color: #FFFFFF;
+        }
+
+        .chat-item--active {
+
+            background: rgba(255, 255, 255, 0.1);
+
+            color: #FFFFFF;
+        }
+
+        .chat-item__dot {
+
+            width: 0.45rem;
+
+            height: 0.45rem;
+
+            border-radius: 9999px;
+
+            background: #3A3A3C;
+
+            flex-shrink: 0;
+        }
+
+        .chat-item--active .chat-item__dot { background: #F5F5F7; }
+
+        .chat-item__texts {
+
+            flex: 1 1 auto;
+
+            min-width: 0;
+        }
+
+        .chat-item__title {
+
+            font-size: 0.8rem;
+
+            font-weight: 550;
+
+            color: inherit;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .chat-item__meta {
+
+            font-size: 0.65rem;
+
+            color: #636366;
+            margin-top: 0.15rem;
+
+        }
+
+        .chat-item__actions {
+
+            position: absolute;
+
+            top: 50%;
+
+            right: 0.45rem;
+
+            transform: translateY(-50%);
+
+            display: flex;
+
+            gap: 0.1rem;
+
+            opacity: 0;
+
+            transition: opacity 0.15s ease;
+            background: rgba(14, 14, 15, 0.9);
+
+            border-radius: 10px;
+            padding: 2px;
+        }
+
+        .chat-item:hover .chat-item__actions, .chat-item:focus-within .chat-item__actions { opacity: 1; }
+
+        .chat-item__iconbtn {
+
+            width: 26px;
+
+            height: 26px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: transparent;
+
+            color: #9A9AA0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+        }
+
+        .chat-item__iconbtn:hover, .chat-item__iconbtn:focus-visible {
+
+            background: rgba(255, 255, 255, 0.12);
+
+            color: #FFFFFF;
+        }
+
+        .chat-item__iconbtn svg { width: 0.85rem; height: 0.85rem; }
+
+        .chat-item__iconbtn--danger:hover { color: #F87171; background: rgba(248, 113, 113, 0.12); }
+
+        .sidebar-section {
+
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+            padding-top: 0.55rem;
+            display: flex;
+
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .sidebar-section__label {
+
+            font-size: 0.62rem;
+
+            letter-spacing: 0.12em;
+
+            text-transform: uppercase;
+
+            color: #636366;
+
+            padding: 0 0.6rem 0.45rem;
+            font-weight: 600;
+        }
+
+        .sidebar-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.6rem;
+
+            width: 100%;
+
+            padding: 0.55rem 0.65rem;
+
+            border-radius: 12px;
+
+            background: transparent;
+
+            border: none;
+
+            color: #D4D4D8;
+
+            font-size: 0.82rem;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            font-family: inherit;
+
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .sidebar-item:hover, .sidebar-item:focus-visible {
+
+            background: rgba(255, 255, 255, 0.07);
+
+            color: #FFFFFF;
+        }
+
+        .sidebar-item svg { color: #9A9AA0; flex-shrink: 0; }
+
+        .sidebar-item:hover svg { color: #E4E4E7; }
+
+        .sidebar-item__chev { margin-left: auto; color: #636366; }
+
+        .sidebar-item__avatar { width: 26px; height: 26px; border-radius: 9999px; }
+
+        .sidebar-item__label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* ---------- Chip de usuário (header) ---------- */
+
+        .user-chip {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.5rem;
+
+            padding: 0.3rem 0.7rem 0.3rem 0.3rem;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 9999px;
+
+            color: #E4E4E7;
+
+            font-size: 0.75rem;
+
+            cursor: pointer;
+
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .user-chip:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.16); }
+
+        .user-chip__avatar {
+
+            width: 1.6rem;
+
+            height: 1.6rem;
+
+            border-radius: 9999px;
+
+            background: #1C1C1E;
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            flex-shrink: 0;
+        }
+
+        .user-chip__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .user-chip__avatar svg { color: #9A9AA0; }
+
+        /* ---------- Formulários (login/conta) ---------- */
+
+        .field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+        .field label { font-size: 0.72rem; color: #8E8E93; font-weight: 550; letter-spacing: 0.02em; }
+
+        .field input, .field textarea, .field select {
+
+            width: 100%;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 12px;
+
+            padding: 0.6rem 0.8rem;
+
+            color: #F5F5F7;
+
+            font-size: 0.85rem;
+
+            outline: none;
+
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .field input:focus, .field textarea:focus, .field select:focus {
+
+            border-color: rgba(255, 255, 255, 0.3);
+
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .field input::placeholder, .field textarea::placeholder { color: #636366; }
+
+        .form-error {
+
+            background: rgba(248, 113, 113, 0.1);
+
+            border: 1px solid rgba(248, 113, 113, 0.25);
+
+            color: #FCA5A5;
+
+            font-size: 0.75rem;
+
+            padding: 0.55rem 0.75rem;
+
+            border-radius: 10px;
+
+            line-height: 1.4;
+        }
+
+        .form-success {
+
+            background: rgba(74, 222, 128, 0.1);
+
+            border: 1px solid rgba(74, 222, 128, 0.25);
+
+            color: #86EFAC;
+
+            font-size: 0.75rem;
+
+            padding: 0.55rem 0.75rem;
+
+            border-radius: 10px;
+
+            line-height: 1.4;
+        }
+
+        .oauth-note {
+
+            display: flex;
+
+            gap: 0.5rem;
+
+            align-items: flex-start;
+
+            font-size: 0.72rem;
+
+            color: #FBBF24;
+
+            background: rgba(251, 191, 36, 0.08);
+
+            border: 1px solid rgba(251, 191, 36, 0.22);
+
+            border-radius: 12px;
+
+            padding: 0.6rem 0.75rem;
+
+            line-height: 1.5;
+        }
+
+        .oauth-note svg { flex-shrink: 0; margin-top: 0.1rem; }
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.7rem;
+
+            color: #636366;
+
+            font-size: 0.68rem;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.12em;
+            font-weight: 600;
+        }
+
+        .divider::before, .divider::after {
+
+            content: '';
+
+            flex: 1;
+
+            height: 1px;
+
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---------- Página de Extensões / GitHub ---------- */
+
+        .ext-card {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.7rem;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+
+            border-radius: 14px;
+        }
+
+        .ext-card__icon {
+
+            width: 2.4rem;
+
+            height: 2.4rem;
+
+            border-radius: 12px;
+
+            background: #F5F5F7;
+
+            color: #000000;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .ext-card__icon svg { width: 1.2rem; height: 1.2rem; }
+
+        .ext-card__name { font-weight: 600; color: #FFFFFF; font-size: 0.85rem; }
+
+        .ext-card__desc { font-size: 0.72rem; color: #8E8E93; margin-top: 0.15rem; line-height: 1.4; }
+
+        .repo-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 16rem; overflow-y: auto; }
+
+        .repo-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.6rem;
+
+            padding: 0.55rem 0.7rem;
+
+            border-radius: 12px;
+
+            border: 1px solid transparent;
+
+            background: rgba(255, 255, 255, 0.04);
+
+            cursor: pointer;
+
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+            color: #E4E4E7;
+            text-align: left;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .repo-item:hover, .repo-item.is-selected {
+
+            border-color: rgba(255, 255, 255, 0.2);
+
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .repo-item__name { font-size: 0.8rem; font-weight: 600; color: #FFFFFF; }
+
+        .repo-item__meta { font-size: 0.68rem; color: #8E8E93; }
+
+        /* ---------- Página compartilhada (somente leitura) ---------- */
+
+        .share-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.7rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .share-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 0.4rem;
+
+            font-size: 0.68rem;
+
+            padding: 0.3rem 0.65rem;
+
+            border-radius: 9999px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            color: #9A9AA0;
+        }
+
+        .share-msg {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.25rem;
+            max-width: 85%;
+        }
+
+        .share-msg--user { align-self: flex-end; align-items: flex-end; }
+
+        .share-msg--assistant { align-self: flex-start; align-items: flex-start; }
+
+        .share-msg__role { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: #636366; font-weight: 600; padding: 0 0.4rem; }
+
+        .share-bubble { padding: 0.65rem 0.9rem; border-radius: 18px; font-size: 0.85rem; line-height: 1.6; }
+
+        .share-msg--user .share-bubble { background: #F5F5F7; color: #000000; border-bottom-right-radius: 6px; }
+
+        .share-msg--assistant .share-bubble { background: #141416; border: 1px solid rgba(255, 255, 255, 0.07); color: #F5F5F7; border-bottom-left-radius: 6px; }
+
+        .share-list { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.5rem 0 1rem; }
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 0.4rem;
+
+            color: #8E8E93;
+
+            font-size: 0.78rem;
+
+            text-decoration: none;
+
+            padding: 0.4rem 0.7rem;
+
+            border-radius: 10px;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.09);
+
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .back-link:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); }
+
+        /* ---------- Perfil / conta ---------- */
+
+        .profile-avatar {
+
+            width: 4.2rem;
+
+            height: 4.2rem;
+
+            border-radius: 9999px;
+
+            object-fit: cover;
+
+            background: #1C1C1E;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .kv {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 0.8rem;
+
+            padding: 0.65rem 0;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.8rem;
+        }
+
+        .kv:last-child { border-bottom: none; }
+
+        .kv__k { color: #8E8E93; }
+
+        .kv__v { color: #F5F5F7; font-weight: 550; text-align: right; word-break: break-all; }
+
+        @media (max-width: 640px) {
+
+            .page-inner { padding: 5.5rem 0.85rem 2rem; gap: 0.9rem; }
+
+            .sidebar { width: 100vw; max-width: 100vw; }
+        }
+
     </style>
 
 </head>
@@ -1035,48 +2064,142 @@
 
 
 
-    <!-- Header Minimalista -->
+        <!-- Header Minimalista (3 traços = sidebar de conversas) -->
 
     <header class="fixed top-0 left-0 right-0 z-30 px-5 sm:px-6 pt-5 pb-3 flex items-center justify-between bg-gradient-to-b from-black via-black/90 to-transparent">
 
         <div class="flex items-center gap-3.5 text-white select-none">
 
-            <button id="menu-btn" type="button" class="chrome-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-dropdown" title="Menu de ações" aria-label="Menu de ações">
-                <i data-lucide="align-left" class="w-5 h-5 stroke-[2]"></i>
+            <button id="menu-btn" type="button" class="chrome-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar" title="Abrir conversas" aria-label="Abrir conversas">
+
+                <i data-lucide="menu" class="w-5 h-5 stroke-[2]"></i>
+
             </button>
 
-            <span class="font-serif text-[19px] font-semibold tracking-tight text-white">Myno AI</span>
+            <a href="/" id="brand-link" class="font-serif text-[19px] font-semibold tracking-tight text-white no-underline">Myno AI</a>
 
         </div>
 
+        <button id="user-chip" type="button" class="user-chip" aria-label="Sua conta">
+
+            <span class="user-chip__avatar" id="user-chip-avatar"><i data-lucide="user" class="w-4 h-4"></i></span>
+
+            <span id="user-chip-label">Visitante</span>
+
+        </button>
+
     </header>
 
-    <!-- Menu de ações (header) -->
+    <!-- Escurecedor do sidebar -->
 
-    <div id="menu-dropdown" role="menu" aria-label="Menu de ações" class="menu-dropdown" hidden>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
 
-        <button type="button" role="menuitem" id="menu-update-btn" class="menu-dropdown__item">
+    <!-- Sidebar: conversas + extensões + conta -->
 
-            <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.8]"></i>
+    <aside id="sidebar" class="sidebar" role="dialog" aria-modal="true" aria-label="Conversas" aria-hidden="true" hidden>
 
-            <span>Verificar atualização</span>
+        <div class="sidebar-head">
+
+            <div class="sidebar-head__brand">
+
+                <span class="sidebar-head__logo"><img src="assets/logo.png" alt="Myno AI" width="22" height="22"></span>
+
+                <span class="font-serif text-[16px] font-semibold tracking-tight text-white">Myno AI</span>
+
+            </div>
+
+            <button id="sidebar-close" type="button" class="chrome-btn" aria-label="Fechar">
+
+                <i data-lucide="x" class="w-5 h-5 stroke-[2]"></i>
+
+            </button>
+
+        </div>
+
+        <button id="sidebar-new-chat-btn" type="button" class="sidebar-new-chat">
+
+            <i data-lucide="plus" class="w-4 h-4 stroke-[2.2]"></i>
+
+            <span>Nova conversa</span>
 
         </button>
 
-        <button type="button" role="menuitem" id="menu-about-btn" class="menu-dropdown__item">
+        <div class="sidebar-search">
 
-            <i data-lucide="info" class="w-4 h-4 stroke-[1.8]"></i>
+            <i data-lucide="search" class="w-4 h-4 stroke-[1.8]"></i>
 
-            <span>Sobre o Myno AI</span>
+            <input id="sidebar-search-input" type="search" placeholder="Buscar conversas…" aria-label="Buscar conversas">
 
-        </button>
+        </div>
 
-    </div>
+        <nav id="sidebar-chats" class="sidebar-chats" aria-label="Minhas conversas"></nav>
 
+        <div class="sidebar-section">
 
+            <div class="sidebar-section__label">Extensões</div>
+
+            <a href="/extensions" id="sidebar-ext-github" class="sidebar-item">
+
+                <i data-lucide="plug" class="w-4 h-4 stroke-[1.8]"></i>
+
+                <span>GitHub</span>
+
+                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
+
+            </a>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-section__label">Geral</div>
+
+            <button type="button" id="sidebar-update-btn" class="sidebar-item">
+
+                <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.8]"></i>
+
+                <span>Verificar atualização</span>
+
+            </button>
+
+            <button type="button" id="sidebar-about-btn" class="sidebar-item">
+
+                <i data-lucide="info" class="w-4 h-4 stroke-[1.8]"></i>
+
+                <span>Sobre o Myno AI</span>
+
+            </button>
+
+        </div>
+
+        <div class="sidebar-section sidebar-section--account">
+
+            <button type="button" id="sidebar-settings-link" class="sidebar-item">
+
+                <i data-lucide="settings" class="w-4 h-4 stroke-[1.8]"></i>
+
+                <span>Configurações</span>
+
+            </button>
+
+            <a href="/account" id="sidebar-account-link" class="sidebar-item">
+
+                <span class="user-chip__avatar sidebar-item__avatar" id="sidebar-account-avatar"><i data-lucide="user" class="w-4 h-4"></i></span>
+
+                <span id="sidebar-account-label">Minha conta</span>
+
+                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
+
+            </a>
+
+        </div>
+
+    </aside>
 
 
     <!-- Área Principal do Chat -->
+
+    <div id="page-chat" class="page page--chat">
 
     <main id="chat-container" class="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 pt-20 pb-6 scroll-smooth">
 
@@ -1253,6 +2376,20 @@
         </div>
 
     </footer>
+
+    </div>
+
+    <!-- Páginas SPA (rotas) -->
+
+    <div id="page-login" class="page" hidden></div>
+
+    <div id="page-settings" class="page" hidden></div>
+
+    <div id="page-account" class="page" hidden></div>
+
+    <div id="page-extensions" class="page" hidden></div>
+
+    <div id="page-share" class="page" hidden></div>
 
 
     <div id="access-menu" role="menu" aria-label="Acesso do aparelho" class="access-menu" hidden>
@@ -2120,6 +3257,8 @@
 
             }
 
+            syncActiveConversationFromDOM();
+
         }
 
 
@@ -2429,6 +3568,8 @@
             await sleep(1100);
 
             appendBotMessage(LOCAL_REPLY, next);
+
+            syncActiveConversationFromDOM();
 
             isGenerating = false;
 
@@ -2789,63 +3930,6 @@
         }
 
 
-        // ---------- Menu de ações do header ----------
-
-        const menuBtn = document.getElementById('menu-btn');
-
-        const menuDropdown = document.getElementById('menu-dropdown');
-
-        function positionMenu() {
-
-            if (!menuBtn || !menuDropdown) return;
-
-            const rect = menuBtn.getBoundingClientRect();
-
-            menuDropdown.style.top = (rect.bottom + 12) + 'px';
-
-            menuDropdown.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - 280)) + 'px';
-
-        }
-
-
-        function closeMenu() {
-
-            if (!menuDropdown || !menuBtn) return;
-
-            menuDropdown.hidden = true;
-
-            menuBtn.setAttribute('aria-expanded', 'false');
-
-        }
-
-
-        function toggleMenu(forceOpen) {
-
-            if (!menuDropdown || !menuBtn) return;
-
-            const shouldOpen = forceOpen !== undefined ? forceOpen : menuDropdown.hidden;
-
-            if (shouldOpen) {
-
-                positionMenu();
-
-                menuDropdown.hidden = false;
-
-                menuBtn.setAttribute('aria-expanded', 'true');
-
-                const first = menuDropdown.querySelector('.menu-dropdown__item');
-
-                if (first) first.focus();
-
-            } else {
-
-                closeMenu();
-
-            }
-
-        }
-
-
         // ---------- Atualização / Sobre ----------
 
         function showAboutToast() {
@@ -2902,56 +3986,18 @@
 
         // ---------- Amarração dos botões ----------
 
-        const newChatBtn = document.getElementById('new-chat-btn');
-
         const permsBtn = document.getElementById('perms-btn');
 
         const exportBtn = document.getElementById('export-btn');
 
         const voiceBtn = document.getElementById('voice-btn');
 
-        const menuUpdateBtn = document.getElementById('menu-update-btn');
-
-        const menuAboutBtn = document.getElementById('menu-about-btn');
-
-
-        if (newChatBtn) newChatBtn.addEventListener('click', () => startNewChat(newChatBtn));
 
         if (permsBtn) permsBtn.addEventListener('click', () => openDevicePermissions());
 
         if (exportBtn) exportBtn.addEventListener('click', () => exportConversation(exportBtn));
 
         if (voiceBtn) voiceBtn.addEventListener('click', () => startVoiceInput(voiceBtn));
-
-        if (menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
-
-        if (menuUpdateBtn) menuUpdateBtn.addEventListener('click', () => { closeMenu(); checkUpdatesNow(); });
-
-        if (menuAboutBtn) menuAboutBtn.addEventListener('click', () => { closeMenu(); showAboutToast(); });
-
-
-        document.addEventListener('click', (e) => {
-
-            if (menuDropdown && !menuDropdown.hidden && !e.target.closest('#menu-dropdown') && !e.target.closest('#menu-btn')) {
-
-                closeMenu();
-
-            }
-
-        });
-
-
-        document.addEventListener('keydown', (e) => {
-
-            if (e.key === 'Escape' && menuDropdown && !menuDropdown.hidden) {
-
-                closeMenu();
-
-                menuBtn.focus();
-
-            }
-
-        });
 
 
         // ---------- Atualização automática (desktop) ----------
@@ -2981,6 +4027,1301 @@
             }).catch(() => {});
 
         }
+
+// ============================================================
+// SPA — router, conversas, sidebar, autenticação, partilha
+// ============================================================
+
+const SUPABASE_URL = 'https://eubsaazmyriornkdgqse.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Go8MjF9cWBozcJe8J8bKrQ_eEQbF60O';
+const SITE_URL = 'https://myno-ai-git-main-veexdevs.vercel.app';
+const isNativeApp = Boolean(window.Native && window.Native.isNative());
+
+let sb = null;
+let currentSession = null;            // sessão Supabase (ou null)
+let currentConversationId = null;     // conversa ativa no DOM
+let sidebarOpen = false;
+let searchFilter = '';
+
+const LS_CHATS = 'myno.chats';
+const LS_PAT = 'myno.github.pat';
+
+// ---------- Supabase client (lazy) ----------
+
+function getSupabase() {
+    if (sb) return sb;
+    if (!window.supabase || !window.supabase.createClient) return null;
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true }
+    });
+    return sb;
+}
+
+// ---------- Store de conversas (cache local + sync nuvem) ----------
+
+function loadLocalChats() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LS_CHATS) || '[]');
+        return Array.isArray(raw) ? raw : [];
+    } catch (_) { return []; }
+}
+
+function persistLocalChats(list) {
+    localStorage.setItem(LS_CHATS, JSON.stringify(list));
+}
+
+function getConversations() {
+    return loadLocalChats();
+}
+
+function getConversation(id) {
+    return getConversations().find((c) => c.id === id) || null;
+}
+
+function generateId() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    return 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10);
+}
+
+function sanitizeTitle(text) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return 'Nova conversa';
+    return clean.length > 48 ? clean.slice(0, 47) + '…' : clean;
+}
+
+function createConversation(firstText) {
+    const now = new Date().toISOString();
+    const convo = { id: generateId(), title: sanitizeTitle(firstText), messages: [], createdAt: now, updatedAt: now };
+    const list = getConversations();
+    list.unshift(convo);
+    persistLocalChats(list);
+    scheduleCloudSync(convo);
+    renderSidebarChats();
+    return convo;
+}
+
+function deleteConversation(id) {
+    const list = getConversations().filter((c) => c.id !== id);
+    persistLocalChats(list);
+    if (currentConversationId === id) {
+        currentConversationId = null;
+        clearChatDOM();
+        const welcome = document.getElementById('welcome-screen');
+        if (welcome) welcome.style.display = '';
+        if (!isNativeApp) { try { window.history.pushState({}, '', '/chat'); } catch (_) {} }
+    }
+    renderSidebarChats();
+    showToast('Conversa apagada.');
+}
+
+function renameConversation(id, title) {
+    const list = getConversations();
+    const c = list.find((x) => x.id === id);
+    if (!c) return;
+    c.title = sanitizeTitle(title);
+    c.updatedAt = new Date().toISOString();
+    persistLocalChats(list);
+    renderSidebarChats();
+    scheduleCloudSync(c);
+}
+
+function scheduleCloudSync(convo) {
+    if (!currentSession || !currentSession.user) return;
+    const client = getSupabase();
+    if (!client) return;
+    const row = {
+        id: convo.id,
+        user_id: currentSession.user.id,
+        title: convo.title,
+        messages: convo.messages || [],
+        updated_at: new Date().toISOString()
+    };
+    client.from('conversations').upsert(row, { onConflict: 'id' })
+        .then((res) => { if (res && res.error) console.warn('sync conversation:', res.error); })
+        .catch(() => {});
+}
+
+async function loadConversationsFromCloud() {
+    if (!currentSession || !currentSession.user) return false;
+    const client = getSupabase();
+    if (!client) return false;
+    try {
+        const { data, error } = await client.from('conversations')
+            .select('id, title, messages, created_at, updated_at')
+            .eq('user_id', currentSession.user.id)
+            .order('updated_at', { ascending: false });
+        if (error) { console.warn('load conversations:', error); return false; }
+        const mapped = (data || []).map((r) => ({
+            id: r.id,
+            title: r.title || 'Nova conversa',
+            messages: Array.isArray(r.messages) ? r.messages : [],
+            createdAt: r.created_at,
+            updatedAt: r.updated_at
+        }));
+        persistLocalChats(mapped);
+        renderSidebarChats();
+        return true;
+    } catch (err) {
+        console.warn('load conversations:', err);
+        return false;
+    }
+}
+
+// ---------- Conversão DOM <-> store ----------
+
+function currentConversationDOMMessages() {
+    const messages = [];
+    document.querySelectorAll('#messages-wrapper [data-role]').forEach((el) => {
+        const role = el.dataset.role;
+        const rawText = el.dataset.rawText || '';
+        if (!rawText.trim()) return;
+        messages.push({ role, text: rawText.trim() });
+    });
+    return messages;
+}
+
+function syncActiveConversationFromDOM() {
+    if (!currentConversationId) return;
+    const convo = getConversation(currentConversationId);
+    if (!convo) return;
+    convo.messages = currentConversationDOMMessages();
+    convo.updatedAt = new Date().toISOString();
+    const list = getConversations().map((c) => (c.id === convo.id ? convo : c));
+    persistLocalChats(list);
+    scheduleCloudSync(convo);
+    renderSidebarChats();
+}
+
+function clearChatDOM() {
+    const wrapper = document.getElementById('messages-wrapper');
+    const welcome = document.getElementById('welcome-screen');
+    if (!wrapper) return;
+    Array.from(wrapper.children).forEach((el) => { if (el !== welcome) el.remove(); });
+    removeTypingIndicator();
+}
+
+function renderConversationIntoDOM(convo) {
+    // Mantém só o welcome; re-renderiza as mensagens a partir do store
+    clearChatDOM();
+
+    const welcome = document.getElementById('welcome-screen');
+    if (!convo || !convo.messages || convo.messages.length === 0) {
+        if (welcome) welcome.style.display = '';
+        return;
+    }
+    if (welcome) welcome.style.display = 'none';
+    for (const m of convo.messages) {
+        if (m.role === 'user') appendUserMessage(m.text);
+        else appendBotMessage(m.text);
+    }
+}
+
+function ensureCurrentConversation() {
+    if (currentConversationId && getConversation(currentConversationId)) return currentConversationId;
+    const convo = createConversation(null);
+    currentConversationId = convo.id;
+    if (!isNativeApp) {
+        try { window.history.pushState({}, '', '/chat/' + convo.id); } catch (_) {}
+    }
+    return convo.id;
+}
+
+// ---------- Router ----------
+
+function parseRoute(p) {
+    const segs = String(p || '/').split('?')[0].split('#')[0].split('/').filter(Boolean);
+    if (!segs.length) return { name: 'chat', id: null };
+    if (segs[0] === 'login') return { name: 'login' };
+    if (segs[0] === 'settings') return { name: 'settings' };
+    if (segs[0] === 'account') return { name: 'account' };
+    if (segs[0] === 'extensions') return { name: 'extensions' };
+    if (segs[0] === 'share' && segs[1]) return { name: 'share', token: segs[1] };
+    if (segs[0] === 'chat') {
+        if (segs[1]) return { name: 'chat', id: segs[1] };
+        return { name: 'chat', id: null };
+    }
+    return { name: 'chat', id: null };
+}
+
+function currentPath() {
+    if (isNativeApp) {
+        const h = window.location.hash.replace(/^#/, '');
+        return h || '/';
+    }
+    return window.location.pathname.replace(/\/+$/, '') || '/';
+}
+
+function navigate(path) {
+    closeSidebar(true);
+    if (isNativeApp) {
+        // No app nativo, roteia via hash
+        window.location.hash = '#' + path;
+    } else {
+        try { window.history.pushState({}, '', path); } catch (_) {}
+        renderRoute();
+    }
+}
+
+function go(path) {
+    navigate(path);
+}
+
+function pages() {
+    return {
+        chat: document.getElementById('page-chat'),
+        login: document.getElementById('page-login'),
+        settings: document.getElementById('page-settings'),
+        account: document.getElementById('page-account'),
+        extensions: document.getElementById('page-extensions'),
+        share: document.getElementById('page-share')
+    };
+}
+
+function showPage(name) {
+    for (const key of ['chat', 'login', 'settings', 'account', 'extensions', 'share']) {
+        const el = pages()[key];
+        if (el) el.hidden = (key !== name);
+    }
+}
+
+// ---------- Sidebar ----------
+
+const sidebar = document.getElementById('sidebar');
+const sidebarScrim = document.getElementById('sidebar-scrim');
+const menuBtn = document.getElementById('menu-btn');
+
+function openSidebar() {
+    if (!sidebar) return;
+    sidebar.hidden = false;
+    sidebarScrim.hidden = false;
+    // force reflow then add is-open for transition
+    void sidebar.offsetWidth;
+    sidebar.classList.add('is-open');
+    sidebarScrim.classList.add('is-open');
+    sidebar.setAttribute('aria-hidden', 'false');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    sidebarOpen = true;
+    renderSidebarChats();
+}
+
+function closeSidebar(instant) {
+    if (!sidebar) return;
+    sidebar.classList.remove('is-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    sidebar.setAttribute('aria-hidden', 'true');
+    sidebarOpen = false;
+    if (instant) {
+        sidebarScrim.hidden = true;
+        sidebarScrim.classList.remove('is-open');
+        sidebar.hidden = true;
+        return;
+    }
+    setTimeout(() => {
+        sidebar.hidden = true;
+        sidebarScrim.hidden = true;
+    }, 320);
+}
+
+function toggleSidebar() {
+    if (sidebarOpen) closeSidebar();
+    else openSidebar();
+}
+
+function renderSidebarChats() {
+    const list = document.getElementById('sidebar-chats');
+    if (!list) return;
+
+    const convos = getConversations().filter((c) => {
+        if (!searchFilter) return true;
+        return String(c.title || '').toLowerCase().includes(searchFilter);
+    });
+
+    if (convos.length === 0) {
+        list.innerHTML = '<div class="sidebar-empty">' + (searchFilter ? 'Nenhum resultado.' : 'Nenhuma conversa ainda.<br>Inicie uma nova.') + '</div>';
+        return;
+    }
+
+    list.innerHTML = convos.map((c) => {
+        const active = c.id === currentConversationId;
+        const when = c.updatedAt ? new Date(c.updatedAt).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }) : '';
+        const count = Array.isArray(c.messages) ? c.messages.length : 0;
+        return `
+            <div class="chat-item${active ? ' chat-item--active' : ''}" role="button" tabindex="0" data-id="${escapeHTML(c.id)}" aria-label="Abrir conversa: ${escapeHTML(c.title)}">
+                <span class="chat-item__dot"></span>
+                <div class="chat-item__texts">
+                    <div class="chat-item__title">${escapeHTML(c.title)}</div>
+                    <div class="chat-item__meta">${count} msg · ${escapeHTML(when)}</div>
+                </div>
+                <div class="chat-item__actions">
+                    <button type="button" class="chat-item__iconbtn" data-act="share" title="Compartilhar" aria-label="Compartilhar"><i data-lucide="share-2"></i></button>
+                    <button type="button" class="chat-item__iconbtn" data-act="export" title="Exportar .md" aria-label="Exportar .md"><i data-lucide="download"></i></button>
+                    <button type="button" class="chat-item__iconbtn" data-act="rename" title="Editar nome" aria-label="Editar nome"><i data-lucide="pencil"></i></button>
+                    <button type="button" class="chat-item__iconbtn chat-item__iconbtn--danger" data-act="delete" title="Apagar" aria-label="Apagar"><i data-lucide="trash-2"></i></button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    lucide.createIcons();
+
+    list.querySelectorAll('.chat-item').forEach((item) => {
+        const id = item.getAttribute('data-id');
+        item.addEventListener('click', (e) => {
+            if (e.target.closest('.chat-item__iconbtn')) return;
+            go('/chat/' + id);
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.target.closest('.chat-item__iconbtn')) go('/chat/' + id);
+        });
+    });
+
+    list.querySelectorAll('.chat-item__iconbtn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.closest('.chat-item').getAttribute('data-id');
+            const act = btn.getAttribute('data-act');
+            if (act === 'share') shareConversation(id, btn);
+            else if (act === 'export') exportConversationData(id, btn);
+            else if (act === 'rename') startRenameConversation(id, btn);
+            else if (act === 'delete') deleteConversation(id);
+        });
+    });
+}
+
+function startRenameConversation(id, btn) {
+    const li = btn.closest('.chat-item');
+    const titleEl = li.querySelector('.chat-item__title');
+    if (!titleEl) return;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = getConversation(id)?.title || '';
+    input.className = 'chat-item__rename-input';
+    input.style.cssText = 'width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;padding:4px 8px;font-size:13px;outline:none;';
+    titleEl.replaceWith(input);
+    input.focus();
+    input.select();
+
+    let done = false;
+    const commit = (save) => {
+        if (done) return;
+        done = true;
+        if (save) renameConversation(id, input.value);
+        else renderSidebarChats();
+    };
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') commit(true);
+        else if (e.key === 'Escape') commit(false);
+    });
+    input.addEventListener('blur', () => commit(true));
+}
+
+// ---------- compartilhar ----------
+
+async function shareConversation(id, btn) {
+    if (!currentSession || !currentSession.user) {
+        showToast('Faça login para compartilhar conversas.', true);
+        go('/login');
+        return;
+    }
+    const convo = getConversation(id);
+    if (!convo) { showToast('Conversa não encontrada.', true); return; }
+    if (!convo.messages || convo.messages.length === 0) {
+        showToast('Conversa vazia — nada para compartilhar.', true);
+        return;
+    }
+    const client = getSupabase();
+    if (!client) { showToast('Serviço indisponível neste aparelho.', true); return; }
+    try {
+        const { data, error } = await client.from('shares').insert({
+            conversation_id: convo.id,
+            user_id: currentSession.user.id,
+            title: convo.title,
+            messages: convo.messages
+        }).select('token').single();
+        if (error) throw error;
+        const link = SITE_URL + '/share/' + data.token;
+        await copyToClipboard(link);
+        showToast('Link copiado: ' + link);
+        if (btn) flashIcon(btn);
+    } catch (err) {
+        console.error('share:', err);
+        showToast('Não foi possível compartilhar — tente novamente.', true);
+    }
+}
+
+// ---------- exportar ----------
+
+function conversationMarkdown(convo) {
+    const lines = ['# ' + convo.title, ''];
+    for (const m of (convo.messages || [])) {
+        lines.push(m.role === 'user' ? '**Você:** ' + m.text : '**Myno AI:** ' + m.text);
+        lines.push('');
+    }
+    return lines.join('\n');
+}
+
+function downloadMarkdown(filename, text) {
+    if (window.Native && window.Native.isNative()) {
+        window.Native.saveFile(filename, text, {
+            title: 'Salvar conversa',
+            filters: [{ name: 'Arquivo Markdown', extensions: ['md'] }]
+        }).catch(() => {
+            const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+        return;
+    }
+    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function exportConversationData(id, btn) {
+    const convo = getConversation(id);
+    if (!convo || !convo.messages || convo.messages.length === 0) {
+        showToast('Conversa vazia — nada para exportar.', true);
+        return;
+    }
+    const safe = sanitizeTitle(convo.title).toLowerCase().replace(/[^a-z0-9çãõâêô-]/gi, '-').slice(0, 40);
+    downloadMarkdown('myno-' + (safe || 'conversa') + '.md', conversationMarkdown(convo));
+    showToast('Conversa exportada.');
+    if (btn) flashIcon(btn);
+}
+
+function exportAllConversations() {
+    const list = getConversations().filter((c) => c.messages && c.messages.length);
+    if (!list.length) { showToast('Nenhuma conversa para exportar.', true); return; }
+    const safe = list.map((c) => conversationMarkdown(c)).join('\n\n---\n\n');
+    downloadMarkdown('myno-conversas.md', '# Myno AI — Todas as conversas\n\n' + safe);
+    showToast('Todas as conversas exportadas (' + list.length + ').');
+}
+
+// ---------- Auth ----------
+
+async function refreshSession() {
+    const client = getSupabase();
+    if (!client) { currentSession = null; renderUserChip(); return; }
+    try {
+        const { data } = await client.auth.getSession();
+        currentSession = data && data.session ? data.session : null;
+    } catch (err) {
+        console.warn('getSession:', err);
+        currentSession = null;
+    }
+    renderUserChip();
+    renderSidebarChats();
+}
+
+function renderUserChip() {
+    const chipLabel = document.getElementById('user-chip-label');
+    const chipAvatar = document.getElementById('user-chip-avatar');
+    const sidebarAvatar = document.getElementById('sidebar-account-avatar');
+    const sidebarLabel = document.getElementById('sidebar-account-label');
+
+    if (currentSession && currentSession.user) {
+        const u = currentSession.user;
+        const name = (u.user_metadata && u.user_metadata.full_name) || u.user_metadata?.name || u.email || 'Usuário';
+        const avatarUrl = u.user_metadata && u.user_metadata.avatar_url;
+        const initial = String(name).trim().charAt(0).toUpperCase();
+        if (chipLabel) chipLabel.textContent = name;
+        if (sidebarLabel) sidebarLabel.textContent = name;
+        if (avatarUrl) {
+            const img = '<img src="' + escapeHTML(avatarUrl) + '" alt="' + escapeHTML(name) + '">';
+            if (chipAvatar) chipAvatar.innerHTML = img;
+            if (sidebarAvatar) sidebarAvatar.innerHTML = img;
+        } else {
+            const html = '<span style="font-size:13px;font-weight:700;color:#F5F5F7">' + escapeHTML(initial) + '</span>';
+            if (chipAvatar) chipAvatar.innerHTML = html;
+            if (sidebarAvatar) sidebarAvatar.innerHTML = html;
+        }
+    } else {
+        if (chipLabel) chipLabel.textContent = 'Visitante';
+        if (sidebarLabel) sidebarLabel.textContent = 'Entrar';
+        const html = '<i data-lucide="user" class="w-4 h-4"></i>';
+        if (chipAvatar) chipAvatar.innerHTML = html;
+        if (sidebarAvatar) sidebarAvatar.innerHTML = html;
+    }
+    lucide.createIcons();
+}
+
+async function signInWithEmail(email, password, isSignUp, errorEl) {
+    const client = getSupabase();
+    if (!client) { showToast('Serviço de login indisponível neste aparelho.', true); return false; }
+    try {
+        if (isSignUp) {
+            const { data, error } = await client.auth.signUp({ email, password });
+            if (error) throw error;
+            if (data && data.session) {
+                currentSession = data.session;
+                await onAuthenticated();
+                return true;
+            }
+            if (errorEl) errorEl.innerHTML = '';
+            showToast('Conta criada! Verifique seu e-mail para confirmar.');
+            return false;
+        } else {
+            const { data, error } = await client.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            currentSession = data.session;
+            await onAuthenticated();
+            return true;
+        }
+    } catch (err) {
+        const message = err && err.message ? err.message : 'Erro de login. Tente novamente.';
+        if (errorEl) errorEl.textContent = message;
+        else showToast(message, true);
+        return false;
+    }
+}
+
+async function signInWithGoogle(errorEl) {
+    const client = getSupabase();
+    if (!client) { return 'Serviço de login indisponível neste aparelho.'; }
+    try {
+        const redirectTo = (isNativeApp ? SITE_URL : window.location.origin) + '/login';
+        const result = await client.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo }
+        });
+        if (result && result.error) return String(result.error.message || result.error);
+        // O fluxo redireciona — não chega aqui
+        return null;
+    } catch (err) {
+        return err && err.message ? String(err.message) : 'Login com Google não disponível.';
+    }
+}
+
+async function onAuthenticated() {
+    renderUserChip();
+    await loadConversationsFromCloud();
+    renderSidebarChats();
+    showToast('Logado com sucesso.');
+    if (currentPath() === '/login') go('/');
+    else renderRoute();
+}
+
+async function signOut() {
+    const client = getSupabase();
+    if (client) { try { await client.auth.signOut(); } catch (_) {} }
+    currentSession = null;
+    renderUserChip();
+    renderSidebarChats();
+    showToast('Sessão encerrada.');
+    go('/login');
+}
+
+// ---------- Página de Login ----------
+
+function renderLoginPage() {
+    const page = document.getElementById('page-login');
+    if (!page) return;
+    page.innerHTML = `
+        <div class="page-inner" style="max-width: 30rem; padding-top: 5.2rem;">
+            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
+            <div style="text-align: center; padding: 0.4rem 0 0.6rem;">
+                <img src="assets/logo.png" alt="Myno AI" width="58" height="58" style="margin: 0 auto 0.6rem; display: block; border-radius: 16px;">
+                <h1 class="page-title" style="margin: 0 0 0.4rem;">Entrar no Myno AI</h1>
+                <p class="page-subtitle" style="margin: 0 auto; max-width: 26rem;">Crie sua conta com Google ou com e-mail para salvar suas conversas e compartilhar com outras pessoas.</p>
+            </div>
+            <div id="login-error" class="form-error" hidden></div>
+            <button type="button" id="login-google-btn" class="btn-ghost btn-block" style="gap: 0.6rem; padding: 0.85rem 1rem; font-size: 0.88rem;">
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.3 0 6.26 1.13 8.6 3L38 7.5c-3.5-3.2-8-5-14-5C9.4 2.5 2.5 8.6 0 17.5l6.6 5.1C8.6 13.3 15.4 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.15-3.1-.42-4.6H24v9.2h12.4c-.5 3.1-2.1 5.7-4.5 7.5l7 5.4c4.4-4.1 6.9-10.2 6.9-17.5z"/><path fill="#FBBC05" d="M8.4 28.2c-.4-1.4-.7-2.8-.7-4.2s.3-2.8.7-4.2L2 16.6C.7 19.7 0 22.6 0 25.5c0 3 .5 5.8 1.4 8.4l6.6-5.7z"/><path fill="#34A853" d="M24 45.5c6.5 0 11.9-2.1 15.8-5.8l-7 5.4c-2.6 1.75-6 2.75-8.8 2.75-8.6 0-15.4-3.8-17-10.7l-6.6 5.1C2.5 39.4 9.4 45.5 24 45.5z"/></svg>
+                Entrar com Google
+            </button>
+            <div class="oauth-note" id="login-oauth-note" hidden>
+                <i data-lucide="triangle-alert" class="w-4 h-4"></i>
+                <span>Login com Google precisa de credenciais OAuth do Google cadastradas no painel do Supabase (Authentication → Sign In / Providers → Google). Até lá, use e-mail e senha abaixo.</span>
+            </div>
+            <div class="divider">ou</div>
+            <form id="login-form" class="page-card" style="display: flex; flex-direction: column; gap: 0.75rem;" novalidate>
+                <div class="field"><label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></div>
+                <div class="field"><label for="login-password">Senha</label><input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required></div>
+                <button id="login-submit" type="submit" class="btn-primary btn-block">Entrar</button>
+                <button id="login-toggle" type="button" class="btn-ghost btn-block" style="padding: 0.55rem 1rem;">Criar conta</button>
+            </form>
+            <div class="divider">também pode</div>
+            <button type="button" id="login-guest-btn" class="btn-ghost btn-block"><i data-lucide="eye" class="w-4 h-4"></i> Continuar como visitante</button>
+            <p class="page-subtitle" style="text-align: center; font-size: 0.7rem;">Visitante: conversas ficam só neste navegador. Sem login, nada é salvo na nuvem nem compartilhado.</p>
+        </div>
+    `;
+    lucide.createIcons();
+
+    const pageError = document.getElementById('login-error');
+    const form = document.getElementById('login-form');
+    const toggle = document.getElementById('login-toggle');
+    const submit = document.getElementById('login-submit');
+    const guestBtn = document.getElementById('login-guest-btn');
+    const googleBtn = document.getElementById('login-google-btn');
+    const oauthNote = document.getElementById('login-oauth-note');
+
+    let signUpMode = false;
+
+    toggle.addEventListener('click', () => {
+        signUpMode = !signUpMode;
+        toggle.textContent = signUpMode ? 'Já tenho conta' : 'Criar conta';
+        submit.textContent = signUpMode ? 'Criar conta' : 'Entrar';
+        document.getElementById('login-password').autocomplete = signUpMode ? 'new-password' : 'current-password';
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        if (!email || !password) {
+            pageError.hidden = false;
+            pageError.textContent = 'Preencha e-mail e senha.';
+            return;
+        }
+        submit.disabled = true;
+        submit.textContent = signUpMode ? 'Criando conta…' : 'Entrando…';
+        pageError.hidden = true;
+        const ok = await signInWithEmail(email, password, signUpMode, pageError);
+        if (!ok && signUpMode) {
+            // Erro já exibido pelo handler ou mensagem de confirmação
+            submit.disabled = false;
+            submit.textContent = 'Criar conta';
+        } else if (!ok) {
+            submit.disabled = false;
+            submit.textContent = 'Entrar';
+        } else {
+            return; // onAuthenticated já navegou
+        }
+    });
+
+    googleBtn.addEventListener('click', async () => {
+        const err = await signInWithGoogle(pageError);
+        if (err) {
+            pageError.hidden = false;
+            pageError.textContent = 'Login com Google: ' + err;
+            oauthNote.hidden = false;
+        }
+    });
+
+    guestBtn.addEventListener('click', () => {
+        go('/');
+    });
+}
+
+// ---------- Pages de Conta / Configurações / Extensões ----------
+
+function renderAccountPage() {
+    const page = document.getElementById('page-account');
+    if (!page) return;
+
+    if (!currentSession || !currentSession.user) {
+        page.innerHTML = `
+            <div class="page-inner" style="max-width: 34rem;">
+                <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
+                <h1 class="page-title">Minha conta</h1>
+                <div class="page-card" style="text-align: center; padding: 2rem 1.4rem;">
+                    <div class="user-chip__avatar" style="width: 4rem; height: 4rem; margin: 0 auto 1rem;"><i data-lucide="user" class="w-9 h-9"></i></div>
+                    <h3 style="margin: 0 0 0.4rem;">Modo visitante</h3>
+                    <p style="margin: 0 0 1.2rem;">Suas conversas ficam apenas neste navegador. Faça login para salvar na nuvem e compartilhar suas conversas.</p>
+                    <button type="button" id="account-login-btn" class="btn-primary btn-block">Entrar / Criar conta</button>
+                </div>
+            </div>
+        `;
+        lucide.createIcons();
+        const btn = document.getElementById('account-login-btn');
+        if (btn) btn.addEventListener('click', () => go('/login'));
+        return;
+    }
+
+    const u = currentSession.user;
+    const name = (u.user_metadata && u.user_metadata.full_name) || u.user_metadata?.name || u.email || 'Usuário';
+    const avatarUrl = u.user_metadata && u.user_metadata.avatar_url;
+    const provider = (u.app_metadata && u.app_metadata.provider) || (u.identities && u.identities[0] && u.identities[0].provider) || 'email';
+    const since = u.created_at ? new Date(u.created_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+
+    page.innerHTML = `
+        <div class="page-inner" style="max-width: 34rem;">
+            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
+            <h1 class="page-title">Minha conta</h1>
+            <div class="page-card" style="display: flex; align-items: center; gap: 1rem;">
+                ${avatarUrl ? '<img class="profile-avatar" src="' + escapeHTML(avatarUrl) + '" alt="' + escapeHTML(name) + '">' : '<div class="profile-avatar" style="display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:#F5F5F7;">' + escapeHTML(String(name).charAt(0).toUpperCase()) + '</div>'}
+                <div>
+                    <div style="font-weight: 650; font-size: 1.05rem; color: #FFFFFF;">${escapeHTML(name)}</div>
+                    <div style="font-size: 0.78rem; color: #8E8E93; margin-top: 0.2rem;">${escapeHTML(u.email || '—')}</div>
+                </div>
+            </div>
+            <div class="page-card">
+                <div class="kv"><span class="kv__k">Provedor</span><span class="kv__v">${escapeHTML(provider)}</span></div>
+                <div class="kv"><span class="kv__k">Membro desde</span><span class="kv__v">${escapeHTML(since)}</span></div>
+                <div class="kv"><span class="kv__k">Conversas salvas</span><span class="kv__v" id="account-chat-count">${getConversations().length}</span></div>
+            </div>
+            <button type="button" id="account-logout-btn" class="btn-danger btn-block"><i data-lucide="log-out" class="w-4 h-4"></i> Sair da conta</button>
+        </div>
+    `;
+    lucide.createIcons();
+    const logout = document.getElementById('account-logout-btn');
+    if (logout) logout.addEventListener('click', () => signOut());
+}
+
+function renderSettingsPage() {
+    const page = document.getElementById('page-settings');
+    if (!page) return;
+
+    const accessLabel = { none: 'Sem Acesso', access: 'Acesso', full: 'Acesso Completo' }[accessLevel] || 'Sem Acesso';
+
+    page.innerHTML = `
+        <div class="page-inner" style="max-width: 34rem;">
+            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
+            <h1 class="page-title">Configurações</h1>
+            <p class="page-subtitle"> preferências locais, acesso ao aparelho e dados.</p>
+
+            <div class="page-card">
+                <h3>Acesso ao aparelho</h3>
+                <p style="margin-bottom: 0.8rem;">Controla o que a Myno AI pode fazer no seu dispositivo.</p>
+                <div style="display: flex; flex-direction: column; gap: 0.45rem;" role="radiogroup" aria-label="Acesso ao aparelho">
+                    ${[['none', 'lock', 'Sem Acesso'], ['access', 'cloud', 'Acesso'], ['full', 'triangle-alert', 'Acesso Completo']].map(([lv, icon, label]) => `
+                        <button type="button" class="sidebar-item settings-access-${lv}" data-level="${lv}" role="radio" aria-checked="${accessLevel === lv ? 'true' : 'false'}" style="border: 1px solid rgba(255,255,255,0.09);">
+                            <i data-lucide="${icon}" class="w-4 h-4"></i>
+                            <span class="sidebar-item__label">${label}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+
+            <div class="page-card">
+                <h3>Conversas e dados</h3>
+                <p style="margin-bottom: 0.8rem;">${getConversations().length} conversa(s) em cache local. ${currentSession ? 'Sincronizadas na nuvem.' : 'Visitante — ficam só neste navegador.'}</p>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" id="settings-export-all" class="btn-ghost"><i data-lucide="download" class="w-4 h-4"></i> Exportar tudo (.md)</button>
+                    <button type="button" id="settings-clear-data" class="btn-danger"><i data-lucide="trash-2" class="w-4 h-4"></i> Apagar dados locais</button>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <h3>Extensões</h3>
+                <p style="margin-bottom: 0.8rem;">Extensões conectadas à Myno AI.</p>
+                <a href="/extensions" class="back-link"><i data-lucide="plug" class="w-4 h-4"></i> GitHub — conectar e usar</a>
+            </div>
+
+            <div class="page-card">
+                <h3>Sobre</h3>
+                <p style="margin-bottom: 0.8rem;">Myno AI v1.0.0 — chat local e privado. Este app nunca envia suas conversas para nenhum servidor externo, exceto para a nuvem da conta (Supabase) se você fizer login.</p>
+                <a class="back-link" href="https://github.com/Veexdevs/Myno-AI" target="_blank" rel="noopener noreferrer"><i data-lucide="github" class="w-4 h-4"></i> Ver repositório</a>
+            </div>
+        </div>
+    `;
+    lucide.createIcons();
+
+    page.querySelectorAll('.settings-access-none, .settings-access-access, .settings-access-full').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const lv = btn.getAttribute('data-level');
+            selectAccessLevel(lv);
+            renderSettingsPage();
+        });
+    });
+
+    const exportAll = document.getElementById('settings-export-all');
+    if (exportAll) exportAll.addEventListener('click', () => exportAllConversations());
+
+    const clearData = document.getElementById('settings-clear-data');
+    if (clearData) clearData.addEventListener('click', () => {
+        if (window.confirm('Apagar todos os dados locais do Myno AI? Conversas na nuvem (se logado) não são apagadas.')) {
+            localStorage.removeItem(LS_CHATS);
+            localStorage.removeItem(LS_PAT);
+            currentConversationId = null;
+            clearChatDOM();
+            renderSidebarChats();
+            renderSettingsPage();
+            showToast('Dados locais apagados. Conversas na nuvem (se logado) não foram removidas — apague na conta.', true);
+        }
+    });
+}
+
+// ---------- Página de Extensões ----------
+
+function renderExtensionsPage() {
+    const page = document.getElementById('page-extensions');
+    if (!page) return;
+
+    const pat = localStorage.getItem(LS_PAT);
+    page.innerHTML = `
+        <div class="page-inner" style="max-width: 36rem;">
+            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
+            <h1 class="page-title">Extensões</h1>
+            <p class="page-subtitle">Conecte serviços ao Myno AI. Extensões são opcionais e funcionam apenas no seu navegador.</p>
+
+            <div class="ext-card">
+                <div class="ext-card__icon"><i data-lucide="plug" class="w-6 h-6"></i></div>
+                <div style="flex: 1; min-width: 0;">
+                    <div class="ext-card__name">GitHub</div>
+                    <div class="ext-card__desc" id="ext-github-status"></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <h3>Conectar ao GitHub</h3>
+                <p style="margin-bottom: 0.8rem;">Use um Personal Access Token com a permissão <code>repo</code> (leitura). Fica salvo <strong>só neste navegador</strong> — jamais em servidores.</p>
+                <div class="field" style="margin-bottom: 0.7rem;">
+                    <label for="gh-pat-input">Personal Access Token</label>
+                    <input id="gh-pat-input" type="password" autocomplete="off" placeholder="ghp_…" value="">
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" id="gh-connect-btn" class="btn-primary"><i data-lucide="plug" class="w-4 h-4"></i> Conectar</button>
+                    <button type="button" id="gh-disconnect-btn" class="btn-ghost" hidden><i data-lucide="unplug" class="w-4 h-4"></i> Desconectar</button>
+                </div>
+                <p id="gh-error" class="form-error" style="margin-top: 0.7rem; display: none;"></p>
+            </div>
+
+            <div class="page-card" id="gh-repos-card" hidden>
+                <h3>Repositórios</h3>
+                <div id="gh-repos-list" class="repo-list"></div>
+            </div>
+
+            <div class="page-card" id="gh-details-card" hidden>
+                <h3 id="gh-details-title">Detalhes</h3>
+                <div id="gh-details-body"></div>
+                <button type="button" id="gh-ask-btn" class="btn-ghost btn-block" style="margin-top: 0.8rem;"><i data-lucide="message-circle" class="w-4 h-4"></i> Perguntar à Myno sobre este repositório</button>
+            </div>
+        </div>
+    `;
+    lucide.createIcons();
+
+    const statusEl = document.getElementById('ext-github-status');
+    const patInput = document.getElementById('gh-pat-input');
+    const connectBtn = document.getElementById('gh-connect-btn');
+    const disconnectBtn = document.getElementById('gh-disconnect-btn');
+    const errorEl = document.getElementById('gh-error');
+    const reposCard = document.getElementById('gh-repos-card');
+    const reposList = document.getElementById('gh-repos-list');
+    const detailsCard = document.getElementById('gh-details-card');
+    const detailsBody = document.getElementById('gh-details-body');
+    const detailsTitle = document.getElementById('gh-details-title');
+    const askBtn = document.getElementById('gh-ask-btn');
+
+    let currentPat = pat;
+
+    async function githubFetch(path, pat) {
+        const res = await fetch('https://api.github.com/' + path, {
+            headers: {
+                Authorization: 'Bearer ' + pat,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+            }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+    }
+
+    function setStatus(text) {
+        statusEl.innerHTML = text;
+    }
+
+    function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = 'block';
+        setTimeout(() => { errorEl.style.display = 'none'; }, 8000);
+    }
+
+    async function connectAndLoad(patToUse) {
+        errorEl.style.display = 'none';
+        setStatus('Conectando…');
+        try {
+            const user = await githubFetch('/user', patToUse);
+            localStorage.setItem(LS_PAT, patToUse);
+            currentPat = patToUse;
+            patInput.value = '';
+            setStatus('Conectado como <strong>@' + escapeHTML(user.login) + '</strong>');
+            disconnectBtn.hidden = false;
+            reposCard.hidden = false;
+            await loadRepos(user.login);
+        } catch (err) {
+            setStatus('Não conectado');
+            disconnectBtn.hidden = true;
+            reposCard.hidden = true;
+            detailsCard.hidden = true;
+            showError('Não foi possível conectar ao GitHub: ' + err.message + '. Verifique o token (permissão de leitura).');
+        }
+    }
+
+    async function loadRepos(login) {
+        reposList.innerHTML = '<div class="sidebar-empty">Carregando repositórios…</div>';
+        try {
+            const repos = await githubFetch('/user/repos?sort=updated&per_page=30&type=owner', currentPat);
+            if (!repos || repos.length === 0) {
+                reposList.innerHTML = '<div class="sidebar-empty">Você não possui repositórios públicos ou privados com este token.</div>';
+                return;
+            }
+            reposList.innerHTML = repos.map((r) => {
+                const lang = r.language ? ' · ' + escapeHTML(r.language) : '';
+                const stars = r.stargazers_count ? ' ★ ' + r.stargazers_count : '';
+                return `<button type="button" class="repo-item" data-full="${escapeHTML(r.full_name)}">
+                    <i data-lucide="folder-git-2" class="w-4 h-4 stroke-[1.8]" style="flex-shrink:0;"></i>
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="repo-item__name">${escapeHTML(r.full_name)}</div>
+                        <div class="repo-item__meta">${escapeHTML(r.description || 'Sem descrição')} · ${lang}${stars}</div>
+                    </div>
+                </button>`;
+            }).join('');
+            lucide.createIcons();
+
+            reposList.querySelectorAll('.repo-item').forEach((item) => {
+                item.addEventListener('click', () => {
+                    reposList.querySelectorAll('.repo-item').forEach((i) => i.classList.remove('is-selected'));
+                    item.classList.add('is-selected');
+                    showRepoDetails(item.getAttribute('data-full'));
+                });
+            });
+        } catch (err) {
+            reposList.innerHTML = '<div class="sidebar-empty">Não foi possível carregar os repositórios.</div>';
+        }
+    }
+
+    async function showRepoDetails(fullName) {
+        const [owner, repo] = fullName.split('/');
+        detailsCard.hidden = false;
+        detailsTitle.textContent = fullName;
+        detailsBody.innerHTML = '<p>Carregando…</p>';
+        try {
+            const [readmes, langs, contents, repoInfo] = await Promise.all([
+                githubFetch('/repos/' + owner + '/' + repo + '/readme', currentPat).catch(() => null),
+                githubFetch('/repos/' + owner + '/' + repo + '/languages', currentPat).catch(() => ({})),
+                githubFetch('/repos/' + owner + '/' + repo + '/contents', currentPat).catch(() => []),
+                githubFetch('/repos/' + owner + '/' + repo, currentPat).catch(() => null)
+            ]);
+
+            let readmeText = '';
+            if (readmes && readmes.content) {
+                try { readmeText = decodeURIComponent(escape(atob(readmes.content.replace(/\n/g, '')))); } catch (_) { readmeText = ''; }
+            }
+            const readmeExcerpt = readmeText ? (readmeText.length > 1200 ? readmeText.slice(0, 1200) + '…' : readmeText) : '(sem README)';
+
+            const topFiles = (Array.isArray(contents) ? contents : []).slice(0, 12).map((f) => f.name).join(', ');
+            const languages = Object.keys(langs || {}).slice(0, 5).join(', ') || '—';
+
+            const updated = repoInfo && repoInfo.updated_at ? new Date(repoInfo.updated_at).toLocaleDateString('pt-BR') : '—';
+            const stars = repoInfo ? (repoInfo.stargazers_count || 0) : 0;
+
+            detailsBody.innerHTML = `
+                <div class="kv"><span class="kv__k">Atualizado</span><span class="kv__v">${escapeHTML(updated)}</span></div>
+                <div class="kv"><span class="kv__k">Linguagens</span><span class="kv__v">${escapeHTML(languages)}</span></div>
+                <div class="kv"><span class="kv__k">Estrelas</span><span class="kv__v">${stars}</span></div>
+                <div class="kv"><span class="kv__k">Arquivos</span><span class="kv__v">${escapeHTML(topFiles)}</span></div>
+                <div style="margin-top: 0.7rem;">
+                    <div class="kv__k" style="margin-bottom: 0.3rem;">README</div>
+                    <div class="prose-myno" style="font-size: 0.72rem; color: #9A9AA0; max-height: 14rem; overflow-y: auto; white-space: pre-wrap;">${escapeHTML(readmeExcerpt)}</div>
+                </div>
+            `;
+        } catch (err) {
+            detailsBody.innerHTML = '<p>Não foi possível carregar o repositório.</p>';
+        }
+        if (askBtn) {
+            askBtn.onclick = () => {
+                const convo = getConversations().find((c) => !c.messages || c.messages.length === 0);
+                if (convo) currentConversationId = convo.id;
+                else ensureCurrentConversation();
+                const repoContext = 'Analise e explique este repositório GitHub: ' + fullName +
+                    '. Linguagens e readme foram carregados da API. Resuma o que ele faz e o que encontraria para melhorar.';
+                userInput.value = repoContext;
+                autoResizeTextarea(userInput);
+                updateSendButtonState();
+                closeSidebar(true);
+                go('/chat/' + currentConversationId);
+                setTimeout(() => { handleSendMessage({ preventDefault() {} }); }, 350);
+            };
+        }
+    }
+
+    connectBtn.addEventListener('click', () => {
+        const pat = (patInput.value || currentPat || '').trim();
+        if (!pat) { showError('Cole um Personal Access Token para continuar.'); return; }
+        connectAndLoad(pat);
+    });
+
+    disconnectBtn.addEventListener('click', () => {
+        localStorage.removeItem(LS_PAT);
+        currentPat = null;
+        patInput.value = '';
+        setStatus('Não conectado');
+        disconnectBtn.hidden = true;
+        reposCard.hidden = true;
+        detailsCard.hidden = true;
+        showToast('GitHub desconectado.');
+    });
+
+    // Se já estiver conectado, carrega imediatamente
+    if (pat) {
+        setStatus('Conectado…');
+        connectAndLoad(pat).catch(() => {});
+    } else {
+        setStatus('Não conectado');
+    }
+}
+
+// ---------- Página de Compartilhamento (somente leitura) ----------
+
+async function renderSharePage(token) {
+    const page = document.getElementById('page-share');
+    if (!page) return;
+    page.innerHTML = `
+        <div class="page-inner" style="max-width: 40rem;">
+            <div class="share-header">
+                <span class="share-badge"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Conversa compartilhada</span>
+                <a href="/" class="back-link" style="margin-left: auto;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Myno AI</a>
+            </div>
+            <div id="share-body"><div class="sidebar-empty">Carregando conversa…</div></div>
+        </div>
+    `;
+    lucide.createIcons();
+
+    const body = document.getElementById('share-body');
+    try {
+        const res = await fetch(SUPABASE_URL + '/functions/v1/get-shared-conversation', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+            body: JSON.stringify({ token })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderShareBody(body, data);
+    } catch (err) {
+        body.innerHTML = `
+            <div style="text-align: center; padding: 3rem 1rem; color: #8E8E93; font-size: 0.85rem;">
+                <i data-lucide="triangle-alert" class="w-8 h-8" style="margin: 0 auto 0.7rem; color: #FBBF24;"></i>
+                <p style="margin: 0;">Esta conversa não existe ou está indisponível.<br>O link pode ter expirado ou estar incorreto.</p>
+            </div>
+        `;
+        lucide.createIcons();
+    }
+}
+
+function renderShareBody(body, data) {
+    const title = (data && data.title) || 'Conversa compartilhada';
+    const messages = (data && Array.isArray(data.messages)) ? data.messages : [];
+    body.innerHTML = `
+        <h1 class="page-title" style="margin: 0 0 0.35rem;">${escapeHTML(title)}</h1>
+        <p class="page-subtitle" style="margin-bottom: 1rem;">${messages.length} mensagem(ns) · Somente leitura</p>
+        <div class="share-list">
+            ${messages.map((m) => `
+                <div class="share-msg share-msg--${m.role === 'user' ? 'user' : 'assistant'}">
+                    <div class="share-msg__role">${m.role === 'user' ? 'Você' : 'Myno AI'}</div>
+                    <div class="share-bubble prose-myno">${m.role === 'user' ? escapeHTML(m.text).replace(/\n/g, '<br>') : marked.parse(String(m.text || ''))}</div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    lucide.createIcons();
+}
+
+// ---------- Renderização de rotas ----------
+
+function renderRoute() {
+    const route = parseRoute(currentPath());
+
+    // Se estiver na página de login com sessão ativa, vai direto ao chat
+    if (route.name === 'login' && currentSession) { go('/'); return; }
+
+    showPage(route.name);
+
+    if (route.name === 'chat') {
+        showChatRoute(route.id);
+    } else if (route.name === 'login') {
+        renderLoginPage();
+    } else if (route.name === 'settings') {
+        renderSettingsPage();
+    } else if (route.name === 'account') {
+        renderAccountPage();
+    } else if (route.name === 'extensions') {
+        renderExtensionsPage();
+    } else if (route.name === 'share') {
+        renderSharePage(route.token);
+    }
+
+    // Atualiza a "estrela" da página ativa no sidebar
+    document.querySelectorAll('.sidebar-item').forEach((el) => el.classList.remove('is-active'));
+    const activeId = route.name === 'settings' ? 'sidebar-settings-link' : route.name === 'account' ? 'sidebar-account-link' : route.name === 'extensions' ? 'sidebar-ext-github' : null;
+    if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el) el.classList.add('is-active');
+    }
+
+    renderUserChip();
+    renderSidebarChats();
+}
+
+function showChatRoute(id) {
+    if (id) {
+        const convo = getConversation(id);
+        if (!convo) {
+            showToast('Conversa não encontrada.', true);
+            go('/chat');
+            return;
+        }
+        currentConversationId = id;
+        renderConversationIntoDOM(convo);
+        return;
+    }
+
+    // Sem id: usa a conversa ativa (se houver) ou tela inicial
+    if (currentConversationId && getConversation(currentConversationId)) {
+        renderConversationIntoDOM(getConversation(currentConversationId));
+        return;
+    }
+
+    currentConversationId = null;
+    clearChatDOM();
+    const welcome = document.getElementById('welcome-screen');
+    if (welcome) welcome.style.display = '';
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    updateSendButtonState();
+}
+
+// ---------- Botões / wiring ----------
+
+function startNewChatFlow() {
+    currentConversationId = null;
+    clearChatDOM();
+    const welcome = document.getElementById('welcome-screen');
+    if (welcome) welcome.style.display = '';
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    updateSendButtonState();
+    userInput.focus({ preventScroll: true });
+    closeSidebar(true);
+    navigate('/chat');
+    showToast('Nova conversa');
+}
+
+// Adapatadas do wiring antigo:
+document.getElementById('new-chat-btn')?.addEventListener('click', () => { startNewChatFlow(); });
+document.getElementById('sidebar-new-chat-btn')?.addEventListener('click', () => { startNewChatFlow(); });
+
+document.getElementById('sidebar-search-input')?.addEventListener('input', (e) => {
+    searchFilter = e.target.value.trim().toLowerCase();
+    renderSidebarChats();
+});
+
+document.getElementById('sidebar-close')?.addEventListener('click', () => closeSidebar());
+
+menuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleSidebar();
+});
+
+document.getElementById('sidebar-update-btn')?.addEventListener('click', () => { closeSidebar(); checkUpdatesNow(); });
+document.getElementById('sidebar-about-btn')?.addEventListener('click', () => { closeSidebar(); showAboutToast(); });
+
+document.getElementById('sidebar-settings-link')?.addEventListener('click', () => go('/settings'));
+
+document.getElementById('sidebar-ext-github')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); go('/extensions'); });
+
+document.getElementById('sidebar-account-link')?.addEventListener('click', (e) => {
+    // Sem sessão -> login (não /account, que mostraria o estado de visitante)
+    e.preventDefault();
+    e.stopPropagation();
+    if (currentSession) go('/account');
+    else go('/login');
+});
+
+document.getElementById('user-chip')?.addEventListener('click', () => {
+    if (currentSession) go('/account');
+    else go('/login');
+});
+
+document.getElementById('brand-link')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    go('/');
+});
+
+// Esc fecha o sidebar
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebarOpen) closeSidebar();
+});
+
+// Escurecedor fecha o sidebar
+document.getElementById('sidebar-scrim')?.addEventListener('click', () => closeSidebar());
+
+window.addEventListener('popstate', renderRoute);
+window.addEventListener('hashchange', renderRoute);
+
+// ---------- Hooks de envio ----------
+
+// Wrapper em volta do envio para garantir conversa + persistir
+function handleSendMessage(e) {
+    e.preventDefault();
+    const rawText = userInput.value.trim();
+    if (!rawText || isGenerating) return;
+    const convoTitle = document.getElementById('messages-wrapper').querySelector('[data-role]') ? null : rawText;
+    ensureCurrentConversation();
+    if (convoTitle && currentConversationId) renameConversation(currentConversationId, rawText);
+
+    isGenerating = true;
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    updateSendButtonState();
+
+    appendUserMessage(rawText);
+    syncActiveConversationFromDOM();
+
+    appendTypingIndicator();
+    setTimeout(() => {
+        appendBotMessage(LOCAL_REPLY);
+        syncActiveConversationFromDOM();
+        isGenerating = false;
+        updateSendButtonState();
+    }, 1100);
+}
+
+// ---------- Navegação SPA para links internos ----------
+
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="/"]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (!href || href === '/') { e.preventDefault(); go('/'); return; }
+    e.preventDefault();
+    go(href);
+});
+
+// Submit também escuta diretamente (compatibilidade com onsubmit/onkeydown)
+document.getElementById('chat-form')?.addEventListener('submit', (e) => handleSendMessage(e));
+
+// ---------- Boot ----------
+
+async function boot() {
+    // Agenda listener de mudanças do tema de menu (compatibilidade)
+    try {
+        const client = getSupabase();
+        if (client) {
+            const { data } = await client.auth.getSession();
+            currentSession = data && data.session ? data.session : null;
+            if (currentSession) await loadConversationsFromCloud();
+        }
+    } catch (_) { currentSession = null; }
+
+    renderUserChip();
+    renderRoute();
+}
+
+boot();
+
+// Re-renderizar na mudança de sessão
+if (typeof window.supabase !== 'undefined') {
+    const _c = getSupabase();
+    if (_c) {
+        _c.auth.onAuthStateChange((_event, session) => {
+            currentSession = session || null;
+            renderUserChip();
+            if (session) {
+                loadConversationsFromCloud().then(() => {
+                    renderRoute();
+                });
+            }
+        });
+    }
+}
+
 
     </script>
 

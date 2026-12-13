@@ -5,16 +5,21 @@ puro, com ícones Lucide e formatação Markdown via Marked.js.
 
 ## Estrutura
 
-- `index.html` — site completo em um único arquivo:
+- `index.html` — site completo em um único arquivo (SPA):
   - Tela inicial com logo (`assets/logo.png`) e "Oque vamos desenvolver?"
+  - Sidebar (3 traços) com conversas (criar/renomear/apagar/exportar/compartilhar),
+    extensões (GitHub), conta, configurações e ações gerais (atualização/sobre).
   - Chat com entrada do usuário (bolha branca) e respostas do assistente
     (bolha cinza com Markdown formatado), indicador de digitação animado
     e auto-scroll suave.
   - Barra de contexto (Acesso / Projeto) e barra inferior de controle.
-  - Sem API de IA externa (o app é 100% local): as respostas da IA são
-    locais/estáticas — nada é enviado a servidores externos. O controle de
-    acesso ao aparelho fica na barra de contexto (Sem Acesso / Acesso /
-    Acesso Completo).
+  - Rotas: `/login`, `/account`, `/settings`, `/extensions`, `/share/:token`
+    (nulls → chat). Rotas internas via history API (nativo: hash).
+  - Sem API de IA externa: as respostas são locais/estáticas. A sincronização
+    de conversas e o compartilhamento passam pelo Supabase (conta opcional);
+    visitantes ficam 100% locais.
+  - O controle de acesso ao aparelho fica na barra de contexto (Sem Acesso /
+    Acesso / Acesso Completo).
 
 ## Rodando
 
@@ -56,6 +61,71 @@ aparelho:
   nativo — o navegador aqui só consegue pedir as do navegador.
 - **Acesso Completo** — a Myno age no aparelho sem perguntar nada; o chip
   ganha ícone de alerta amarelo.
+
+## Conta, conversas e compartilhamento
+
+O Myno AI tem contas, histórico de conversas na nuvem e compartilhamento de
+conversas — tudo opcional, e o modo visitante continua funcionando 100% local.
+
+### Rotas (Vercel / site publicado)
+
+| Rota | Conteúdo |
+|---|---|
+| `/` · `/chat/:id` | Chat principal (mesma que antes, com sidebar) |
+| `/login` | Entrar com Google / e-mail+senha / visitante |
+| `/account` | Minha conta (perfil, provedor, conversas salvas) |
+| `/settings` | Configurações (acesso ao aparelho, exportar tudo, limpar dados) |
+| `/extensions` | Extensões (GitHub) |
+| `/share/:token` | Conversa compartilhada (somente leitura, pública) |
+
+A configuração `vercel.json` faz o rewrite de tudo para `index.html` (SPA).
+Nos apps nativos (file/`tauri://`), as rotas usam hash (`#/login`, `#/chat/:id`).
+
+### Modo visitante (padrão)
+
+Sem login, nada é enviado à nuvem — conversas ficam só no navegador
+(`localStorage`, chave `myno.chats`). Visitantes conseguem **criar, apagar,
+renomear, exportar e retomar** conversas. Compartilhar e sincronizar na nuvem
+exigem conta (o app pede o login quando você tenta).
+
+### Conta (Supabase Auth)
+
+O login roda pelo **Supabase** (projeto `Myno AI` — `eubsaazmyriornkdgqse`):
+
+- **E-mail + senha** — já funciona no deploy (Signup está ativo).
+- **Google OAuth** — precisa de credenciais OAuth no Google Cloud + painel
+  do Supabase (Authentication → Sign In / Providers → Google). Até configurar,
+  o botão "Entrar com Google" mostra o aviso honesto com o motivo.
+- **Modo visitante** — totalmente local (não requer nada).
+
+Conversas de quem está logado **sincronizam na nuvem** (tabela
+`conversations`, RLS: cada usuário só vê as suas). Na primeira visita do usuário,
+a nuvem é carregada como fonte da verdade e guardada como cache local.
+
+### Compartilhar conversas
+
+Cada conversa com conta pode ser compartilhada: a ação "Compartilhar" gera um
+token (UUID) em `shares`, copia `https://…/share/:token` para a área de
+transferência e a rota `/share/:token` mostra a conversa em **somente leitura**
+— sem login, através da Edge Function `get-shared-conversation` (service role,
+sem JWT). O token é o segredo: ele nunca aparece em logs e pode ser revogado
+apagando o token no Supabase.
+
+### Extensões (GitHub)
+
+`/extensions` contém a extensão **GitHub**:
+
+1. Cole um **Personal Access Token** (permissão de leitura: `repo`) — fica só
+   no seu navegador (localStorage, `myno.github.pat`), nunca em servidores
+   nem em commits.
+2. Lista seus repositórios → selecione um → vê detalhes (readme, linguagens,
+   arquivos, estrelas, atualização).
+3. "Perguntar à Myno sobre este repositório" cria uma conversa com o contexto
+   real embutido e envia — a Myno responde com o modelo local (silencia quando a
+   informação não está disponível).
+
+**Limitações honestas:** a Myno continua sem IA externa (respostas locais) e a
+extensão não escreve/commita em repositórios — é leitura + contexto.
 
 ## Apps nativos (Windows / Linux / Android / iOS)
 
