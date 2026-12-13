@@ -2908,6 +2908,236 @@
             font-family: inherit;
         }
 
+
+        /* ---------- Captions (nome IA + modelo) ---------- */
+
+        .msg-caption {
+
+            font-size: 0.62rem;
+
+            font-weight: 650;
+
+            letter-spacing: 0.14em;
+
+            text-transform: uppercase;
+
+            color: #7A7A80;
+
+            padding: 0 0.2rem;
+        }
+
+        .msg-caption--ai { color: #8E8E93; }
+
+        .msg-caption--user { color: #9A9AA0; }
+
+        /* ---------- Chips de modelo ---------- */
+
+        .model-chip {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.38rem;
+
+            padding: 0.36rem 0.68rem;
+
+            border-radius: 9999px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+
+            color: #E4E4E7;
+
+            font-size: 0.74rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+
+            transition: transform 0.18s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, color 0.15s ease;
+        }
+
+        .model-chip:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+
+        .model-chip:active { transform: scale(0.94); }
+
+        .model-chip svg { width: 0.85rem; height: 0.85rem; color: #8E8E93; }
+
+        .model-chip[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+
+        .model-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.65rem;
+
+            width: 100%;
+
+            padding: 0.55rem 0.58rem;
+
+            background: transparent;
+
+            border: 1px solid transparent;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            color: #E4E4E7;
+
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .model-item:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.12); }
+
+        .model-item.is-locked { opacity: 0.42; cursor: not-allowed; }
+
+        .model-item.is-locked:hover { background: transparent; border-color: transparent; }
+
+        .model-item__icon {
+
+            width: 2rem;
+
+            height: 2rem;
+
+            border-radius: 10px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .model-item__icon svg { color: #A1A1AA; width: 1rem; height: 1rem; }
+
+        .model-item.is-locked .model-item__icon svg { color: #52525B; }
+
+        .model-item__texts { flex: 1 1 auto; min-width: 0; }
+
+        .model-item__name { font-size: 0.84rem; font-weight: 650; color: #FFFFFF; display: flex; align-items: center; gap: 0.45rem; }
+
+        .model-item__tag { display: block; font-size: 0.66rem; color: #8E8E93; margin-top: 0.12rem; }
+
+        .model-item.is-locked .model-item__name { color: #A1A1AA; }
+
+        .model-item.is-locked .model-item__tag { color: #52525B; }
+
+        .model-item__check { width: 1rem; height: 1rem; color: #34D399; flex-shrink: 0; }
+
+        .model-item__lock { width: 0.9rem; height: 0.9rem; color: #636366; flex-shrink: 0; }
+
+        @keyframes shakeX {
+
+            0%, 100% { transform: translateX(0); }
+
+            25% { transform: translateX(-3px); }
+
+            75% { transform: translateX(3px); }
+        }
+
+        .shake { animation: shakeX 0.28s ease; }
+
+        /* ---------- Configurações ---------- */
+
+        .settings-section h3 { display: flex; align-items: center; gap: 0.5rem; }
+
+        .settings-section h3 svg { width: 1.05rem; height: 1.05rem; color: #A1A1AA; flex-shrink: 0; }
+
+        .settings-row { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+
+        .settings-row__texts { flex: 1 1 10rem; min-width: 0; display: flex; flex-direction: column; gap: 0.42rem; }
+
+        .settings-radios { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+        .settings-radio {
+
+            flex: 1 1 8.5rem;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.4rem;
+
+            padding: 0.55rem 0.7rem;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+
+            background: #1C1C1E;
+
+            color: #D4D4D8;
+
+            font-size: 0.78rem;
+
+            font-weight: 550;
+
+            cursor: pointer;
+
+            transition: transform 0.18s var(--ease-spring), border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .settings-radio:hover { border-color: rgba(255, 255, 255, 0.28); color: #FFFFFF; transform: translateY(-1px); }
+
+        .settings-radio:active { transform: scale(0.96); }
+
+        .settings-radio.is-active { border-color: #FFFFFF; color: #FFFFFF; background: rgba(255, 255, 255, 0.10); }
+
+        .settings-radio.is-active svg { color: #FFFFFF; }
+
+        .settings-logout { margin-top: 0.35rem; }
+
+        .settings-avatar-btn { flex-shrink: 0; }
+
+        .profile-avatar { cursor: pointer; transition: transform 0.18s var(--ease-spring), box-shadow 0.22s ease; }
+
+        .profile-avatar:hover { transform: scale(1.05); }
+
+        .sidebar-account-avatar {
+
+            width: 2.15rem;
+
+            height: 2.15rem;
+
+            border-radius: 9999px;
+
+            overflow: hidden;
+
+            background: #1C1C1E;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar-account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .sidebar-account-avatar svg { color: #9A9AA0; width: 1rem; height: 1rem; }
+
+        .sidebar-account-avatar span { font-size: 0.9rem; font-weight: 700; color: #F5F5F7; }
+
     </style>
 
 </head>
@@ -2972,7 +3202,7 @@
 
             <span class="sidebar-new-chat__plus"><i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.4]"></i></span>
 
-            <span>Nova conversa</span>
+            <span data-i18n="sidebar.newChat">Nova conversa</span>
 
         </button>
 
@@ -2980,7 +3210,7 @@
 
             <i data-lucide="search" class="w-4 h-4 stroke-[1.8]"></i>
 
-            <input id="sidebar-search-input" type="search" placeholder="Buscar conversas…" aria-label="Buscar conversas">
+            <input id="sidebar-search-input" type="search" placeholder="Buscar conversas…" aria-label="Buscar conversas" data-i18n-placeholder="sidebar.searchPlaceholder">
 
         </div>
 
@@ -2988,13 +3218,13 @@
 
         <div class="sidebar-section">
 
-            <div class="sidebar-section__label">Projeto</div>
+            <div class="sidebar-section__label" data-i18n="sidebar.projects">Projeto</div>
 
             <button type="button" id="sidebar-new-project-btn" class="sidebar-item">
 
                 <i data-lucide="folder-plus" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span class="sidebar-item__label">Criar Projeto</span>
+                <span class="sidebar-item__label" data-i18n="sidebar.newProject">Criar Projeto</span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -3004,11 +3234,11 @@
 
         <div class="sidebar-section">
 
-            <div class="sidebar-section__label">Extensões</div>
+            <div class="sidebar-section__label" data-i18n="sidebar.extensions">Extensões</div>
 
             <a href="/extensions" id="sidebar-ext-github" class="sidebar-item">
 
-                <i data-lucide="github" class="w-4 h-4 stroke-[1.8]"></i>
+                <i data-lucide="git-branch" class="w-4 h-4 stroke-[1.8]"></i>
 
                 <span class="sidebar-item__label" id="sidebar-github-label">GitHub</span>
 
@@ -3022,13 +3252,13 @@
 
         <div class="sidebar-section">
 
-            <div class="sidebar-section__label">Geral</div>
+            <div class="sidebar-section__label" data-i18n="sidebar.general">Geral</div>
 
             <button type="button" id="sidebar-update-btn" class="sidebar-item">
 
                 <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span class="sidebar-item__label">Verificar atualização</span>
+                <span class="sidebar-item__label" data-i18n="sidebar.update">Verificar atualização</span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -3038,7 +3268,7 @@
 
                 <i data-lucide="info" class="w-4 h-4 stroke-[1.8]"></i>
 
-                <span class="sidebar-item__label">Sobre o Myno AI</span>
+                <span class="sidebar-item__label" data-i18n="sidebar.about">Sobre o Myno AI</span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -3048,13 +3278,11 @@
 
         <div class="sidebar-section sidebar-section--account">
 
-            <div class="sidebar-section__label">Configurações</div>
+            <div class="sidebar-section__label" data-i18n="sidebar.settings">Configurações</div>
 
-            <a href="/settings" id="sidebar-settings-link" class="sidebar-item">
+            <a href="/settings" id="sidebar-settings-link" class="sidebar-item" aria-label="Minha conta">
 
-                <i data-lucide="settings" class="w-4 h-4 stroke-[1.8]"></i>
-
-                <span class="sidebar-item__label" id="sidebar-account-label">Minha conta</span>
+                <span class="sidebar-account-avatar" id="sidebar-account-avatar" title="Minha conta"><i data-lucide="user"></i></span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -3097,9 +3325,9 @@
 
                 <!-- Título Serifado Central -->
 
-                <h1 class="font-serif text-[21px] sm:text-2xl font-medium text-white tracking-tight">
+                <h1 class="font-serif text-[21px] sm:text-2xl font-medium text-white tracking-tight" data-i18n="welcome.title">
 
-                    Oque vamos desenvolver?
+                    O que vamos desenvolver?
 
                 </h1>
 
@@ -3155,7 +3383,7 @@
 
                     <button id="ext-active-chip" type="button" class="ext-active-chip" hidden title="GitHub ativo no chat — clique para desativar">
 
-                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
 
                         <span>GitHub</span>
 
@@ -3186,7 +3414,7 @@
 
                         rows="1" 
 
-                        placeholder="Digite uma mensagem ou comando com /..." 
+                        placeholder="Digite uma mensagem ou comando com /..." data-i18n-placeholder="chat.placeholder" 
 
                         class="w-full bg-transparent text-white placeholder-zinc-500 font-serif text-[14.5px] resize-none focus:outline-none max-h-32 leading-relaxed"
 
@@ -3225,8 +3453,9 @@
 
                         <div class="flex items-center gap-3.5">
 
-                            <button id="export-btn" type="button" class="chrome-btn" title="Exportar conversa" aria-label="Exportar conversa">
-                                <i data-lucide="message-circle" class="w-5 h-5 stroke-[1.8]"></i>
+                            <button id="model-btn" type="button" class="model-chip" title="Selecionar modelo" aria-label="Selecionar modelo" aria-haspopup="menu" aria-expanded="false" aria-controls="model-menu">
+                                <span id="model-chip-label">Kairo 1.0</span>
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 stroke-[2]"></i>
                             </button>
 
                             <button id="voice-btn" type="button" class="chrome-btn" title="Entrada por voz" aria-label="Entrada por voz" aria-pressed="false">
@@ -3402,6 +3631,19 @@
     </div>
 
 
+    <!-- Menu: modelos -->
+
+    <div id="model-menu" role="menu" aria-label="Modelos" class="popover-menu" hidden>
+
+        <div class="popover-menu__title" id="model-menu-title">Modelos</div>
+
+        <div class="popover-menu__list" id="model-menu-list" role="list"></div>
+
+        <div class="popover-menu__footer" id="model-menu-note" hidden></div>
+
+    </div>
+
+
     <!-- Menu: projetos -->
 
     <div id="project-menu" role="menu" aria-label="Selecionar projeto" class="popover-menu" hidden>
@@ -3494,7 +3736,7 @@
 
         // ---------- Resposta local ----------
 
-        const LOCAL_REPLY = 'Resposta local — a API de IA foi removida. Interaja com os ícones sob a conversa.';
+        // (LOCAL_REPLY removido — respostas locais usam localReplyFor())
 
 
 
@@ -4409,6 +4651,8 @@
 
                 <div class="flex flex-col items-end gap-1.5 max-w-[82%] sm:max-w-[75%]">
 
+                    <div class="msg-caption msg-caption--user">${escapeHTML(getDisplayName())}</div>
+
                     ${attachNote}
 
                     <div class="user-bubble bg-white text-black px-4 py-2.5 rounded-[22px] rounded-br-[6px] text-sm sm:text-base leading-relaxed">${safeText}</div>
@@ -4417,9 +4661,11 @@
 
                 </div>
 
-                <div class="w-7 h-7 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0 mt-1">
+                <div class="w-7 h-7 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0 mt-1 overflow-hidden">
 
-                    <i data-lucide="user"></i>
+                    ${avatarDataUrl()
+                        ? '<img src="' + escapeHTML(avatarDataUrl()) + '" alt="' + escapeHTML(getDisplayName()) + '" style="width:100%;height:100%;object-fit:cover">'
+                        : '<span style="font-size:11px;font-weight:700;color:#F5F5F7">' + escapeHTML(profileInitial()) + '</span>'}
 
                 </div>
 
@@ -4453,13 +4699,19 @@
 
                 </div>
 
-                <div class="typing-bubble">
+                <div class="flex flex-col items-start gap-1.5 max-w-[82%]">
 
-                    <span class="typing-dot"></span>
+                    <div class="msg-caption msg-caption--ai">${resolveModelCaption()}</div>
 
-                    <span class="typing-dot dot-2"></span>
+                    <div class="typing-bubble">
 
-                    <span class="typing-dot dot-3"></span>
+                        <span class="typing-dot"></span>
+
+                        <span class="typing-dot dot-2"></span>
+
+                        <span class="typing-dot dot-3"></span>
+
+                    </div>
 
                 </div>
 
@@ -4512,6 +4764,8 @@
                 </div>
 
                 <div class="flex-1 max-w-[88%] sm:max-w-[82%]">
+
+                    <div class="msg-caption msg-caption--ai mb-1.5">${resolveModelCaption()}</div>
 
                     <div class="bg-[#141416] border border-white/[0.06] text-apple-light px-4 py-3 rounded-[22px] rounded-bl-[6px] text-sm sm:text-base prose-myno">
 
@@ -4569,7 +4823,7 @@
 
             await sleep(1100);
 
-            appendBotMessage(LOCAL_REPLY, next);
+            appendBotMessage(localReplyFor(currentResolvedModel), next);
 
             syncActiveConversationFromDOM();
 
@@ -4603,6 +4857,8 @@
 
 
 
+            const modelId = resolveModelForMessage(rawText);
+
             appendUserMessage(rawText || '(anexo' + (hasAttachments > 1 ? 's' : '') + ')');
 
             clearAttachments();
@@ -4613,7 +4869,7 @@
 
             await sleep(1100);
 
-            appendBotMessage(LOCAL_REPLY);
+            appendBotMessage(localReplyFor(modelId));
 
 
 
@@ -4986,12 +5242,8 @@
 
         // ---------- Amarração dos botões ----------
 
-        const exportBtn = document.getElementById('export-btn');
-
         const voiceBtn = document.getElementById('voice-btn');
 
-
-        if (exportBtn) exportBtn.addEventListener('click', () => exportConversation(exportBtn));
 
         if (voiceBtn) voiceBtn.addEventListener('click', () => startVoiceInput(voiceBtn));
 
@@ -5539,38 +5791,6 @@ async function refreshSession() {
     renderSidebarChats();
 }
 
-function renderUserChip() {
-    const chipLabel = document.getElementById('user-chip-label');
-    const chipAvatar = document.getElementById('user-chip-avatar');
-    const sidebarAvatar = document.getElementById('sidebar-account-avatar');
-    const sidebarLabel = document.getElementById('sidebar-account-label');
-
-    if (currentSession && currentSession.user) {
-        const u = currentSession.user;
-        const name = (u.user_metadata && u.user_metadata.full_name) || u.user_metadata?.name || u.email || 'Usuário';
-        const avatarUrl = u.user_metadata && u.user_metadata.avatar_url;
-        const initial = String(name).trim().charAt(0).toUpperCase();
-        if (chipLabel) chipLabel.textContent = name;
-        if (sidebarLabel) sidebarLabel.textContent = (u.email || name);
-        if (avatarUrl) {
-            const img = '<img src="' + escapeHTML(avatarUrl) + '" alt="' + escapeHTML(name) + '">';
-            if (chipAvatar) chipAvatar.innerHTML = img;
-            if (sidebarAvatar) sidebarAvatar.innerHTML = img;
-        } else {
-            const html = '<span style="font-size:13px;font-weight:700;color:#F5F5F7">' + escapeHTML(initial) + '</span>';
-            if (chipAvatar) chipAvatar.innerHTML = html;
-            if (sidebarAvatar) sidebarAvatar.innerHTML = html;
-        }
-    } else {
-        if (chipLabel) chipLabel.textContent = 'Visitante';
-        if (sidebarLabel) sidebarLabel.textContent = 'Entrar';
-        const html = '<i data-lucide="user" class="w-4 h-4"></i>';
-        if (chipAvatar) chipAvatar.innerHTML = html;
-        if (sidebarAvatar) sidebarAvatar.innerHTML = html;
-    }
-    lucide.createIcons();
-}
-
 async function signInWithEmail(email, password, isSignUp, errorEl) {
     const client = getSupabase();
     if (!client) { showToast('Serviço de login indisponível neste aparelho.', true); return false; }
@@ -5731,133 +5951,6 @@ function renderLoginPage() {
 
 // ---------- Pages de Conta / Configurações / Extensões ----------
 
-function renderAccountPage() {
-    const page = document.getElementById('page-account');
-    if (!page) return;
-
-    if (!currentSession || !currentSession.user) {
-        page.innerHTML = `
-            <div class="page-inner" style="max-width: 34rem;">
-                <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
-                <h1 class="page-title">Minha conta</h1>
-                <div class="page-card" style="text-align: center; padding: 2rem 1.4rem;">
-                    <div class="user-chip__avatar" style="width: 4rem; height: 4rem; margin: 0 auto 1rem;"><i data-lucide="user" class="w-9 h-9"></i></div>
-                    <h3 style="margin: 0 0 0.4rem;">Modo visitante</h3>
-                    <p style="margin: 0 0 1.2rem;">Suas conversas ficam apenas neste navegador. Faça login para salvar na nuvem e compartilhar suas conversas.</p>
-                    <button type="button" id="account-login-btn" class="btn-primary btn-block">Entrar / Criar conta</button>
-                </div>
-            </div>
-        `;
-        lucide.createIcons();
-        const btn = document.getElementById('account-login-btn');
-        if (btn) btn.addEventListener('click', () => go('/login'));
-        return;
-    }
-
-    const u = currentSession.user;
-    const name = (u.user_metadata && u.user_metadata.full_name) || u.user_metadata?.name || u.email || 'Usuário';
-    const avatarUrl = u.user_metadata && u.user_metadata.avatar_url;
-    const provider = (u.app_metadata && u.app_metadata.provider) || (u.identities && u.identities[0] && u.identities[0].provider) || 'email';
-    const since = u.created_at ? new Date(u.created_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
-
-    page.innerHTML = `
-        <div class="page-inner" style="max-width: 34rem;">
-            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
-            <h1 class="page-title">Minha conta</h1>
-            <div class="page-card" style="display: flex; align-items: center; gap: 1rem;">
-                ${avatarUrl ? '<img class="profile-avatar" src="' + escapeHTML(avatarUrl) + '" alt="' + escapeHTML(name) + '">' : '<div class="profile-avatar" style="display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:#F5F5F7;">' + escapeHTML(String(name).charAt(0).toUpperCase()) + '</div>'}
-                <div>
-                    <div style="font-weight: 650; font-size: 1.05rem; color: #FFFFFF;">${escapeHTML(name)}</div>
-                    <div style="font-size: 0.78rem; color: #8E8E93; margin-top: 0.2rem;">${escapeHTML(u.email || '—')}</div>
-                </div>
-            </div>
-            <div class="page-card">
-                <div class="kv"><span class="kv__k">Provedor</span><span class="kv__v">${escapeHTML(provider)}</span></div>
-                <div class="kv"><span class="kv__k">Membro desde</span><span class="kv__v">${escapeHTML(since)}</span></div>
-                <div class="kv"><span class="kv__k">Conversas salvas</span><span class="kv__v" id="account-chat-count">${getConversations().length}</span></div>
-            </div>
-            <button type="button" id="account-logout-btn" class="btn-danger btn-block"><i data-lucide="log-out" class="w-4 h-4"></i> Sair da conta</button>
-        </div>
-    `;
-    lucide.createIcons();
-    const logout = document.getElementById('account-logout-btn');
-    if (logout) logout.addEventListener('click', () => signOut());
-}
-
-function renderSettingsPage() {
-    const page = document.getElementById('page-settings');
-    if (!page) return;
-
-    const accessLabel = { none: 'Sem Acesso', access: 'Acesso', full: 'Acesso Completo' }[accessLevel] || 'Sem Acesso';
-
-    page.innerHTML = `
-        <div class="page-inner" style="max-width: 34rem;">
-            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar</a>
-            <h1 class="page-title">Configurações</h1>
-            <p class="page-subtitle"> preferências locais, acesso ao aparelho e dados.</p>
-
-            <div class="page-card">
-                <h3>Acesso ao aparelho</h3>
-                <p style="margin-bottom: 0.8rem;">Controla o que a Myno AI pode fazer no seu dispositivo.</p>
-                <div style="display: flex; flex-direction: column; gap: 0.45rem;" role="radiogroup" aria-label="Acesso ao aparelho">
-                    ${[['none', 'lock', 'Sem Acesso'], ['access', 'cloud', 'Acesso'], ['full', 'triangle-alert', 'Acesso Completo']].map(([lv, icon, label]) => `
-                        <button type="button" class="sidebar-item settings-access-${lv}" data-level="${lv}" role="radio" aria-checked="${accessLevel === lv ? 'true' : 'false'}" style="border: 1px solid rgba(255,255,255,0.09);">
-                            <i data-lucide="${icon}" class="w-4 h-4"></i>
-                            <span class="sidebar-item__label">${label}</span>
-                        </button>
-                    `).join('')}
-                </div>
-            </div>
-
-            <div class="page-card">
-                <h3>Conversas e dados</h3>
-                <p style="margin-bottom: 0.8rem;">${getConversations().length} conversa(s) em cache local. ${currentSession ? 'Sincronizadas na nuvem.' : 'Visitante — ficam só neste navegador.'}</p>
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <button type="button" id="settings-export-all" class="btn-ghost"><i data-lucide="download" class="w-4 h-4"></i> Exportar tudo (.md)</button>
-                    <button type="button" id="settings-clear-data" class="btn-danger"><i data-lucide="trash-2" class="w-4 h-4"></i> Apagar dados locais</button>
-                </div>
-            </div>
-
-            <div class="page-card">
-                <h3>Extensões</h3>
-                <p style="margin-bottom: 0.8rem;">Extensões conectadas à Myno AI.</p>
-                <a href="/extensions" class="back-link"><i data-lucide="plug" class="w-4 h-4"></i> GitHub — conectar e usar</a>
-            </div>
-
-            <div class="page-card">
-                <h3>Sobre</h3>
-                <p style="margin-bottom: 0.8rem;">Myno AI v1.0.0 — chat local e privado. Este app nunca envia suas conversas para nenhum servidor externo, exceto para a nuvem da conta (Supabase) se você fizer login.</p>
-                <a class="back-link" href="https://github.com/Veexdevs/Myno-AI" target="_blank" rel="noopener noreferrer"><i data-lucide="github" class="w-4 h-4"></i> Ver repositório</a>
-            </div>
-        </div>
-    `;
-    lucide.createIcons();
-
-    page.querySelectorAll('.settings-access-none, .settings-access-access, .settings-access-full').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const lv = btn.getAttribute('data-level');
-            selectAccessLevel(lv);
-            renderSettingsPage();
-        });
-    });
-
-    const exportAll = document.getElementById('settings-export-all');
-    if (exportAll) exportAll.addEventListener('click', () => exportAllConversations());
-
-    const clearData = document.getElementById('settings-clear-data');
-    if (clearData) clearData.addEventListener('click', () => {
-        if (window.confirm('Apagar todos os dados locais do Myno AI? Conversas na nuvem (se logado) não são apagadas.')) {
-            localStorage.removeItem(LS_CHATS);
-            localStorage.removeItem(LS_PAT);
-            currentConversationId = null;
-            clearChatDOM();
-            renderSidebarChats();
-            renderSettingsPage();
-            showToast('Dados locais apagados. Conversas na nuvem (se logado) não foram removidas — apague na conta.', true);
-        }
-    });
-}
-
 // ---------- Página de Extensões ----------
 
 function renderExtensionsPage() {
@@ -5872,7 +5965,7 @@ function renderExtensionsPage() {
             <p class="page-subtitle">Conecte serviços ao Myno AI. Extensões são opcionais e funcionam apenas no seu navegador.</p>
 
             <div class="ext-card">
-                <div class="ext-card__icon"><i data-lucide="github" class="w-6 h-6"></i></div>
+                <div class="ext-card__icon"><i data-lucide="git-branch" class="w-6 h-6"></i></div>
                 <div style="flex: 1; min-width: 0;">
                     <div class="ext-card__name">GitHub</div>
                     <div class="ext-card__desc" id="ext-github-status">Não conectado</div>
@@ -6195,7 +6288,8 @@ function renderRoute() {
     } else if (route.name === 'settings') {
         renderSettingsPage();
     } else if (route.name === 'account') {
-        renderAccountPage();
+        go('/settings');
+        return;
     } else if (route.name === 'extensions') {
         renderExtensionsPage();
     } else if (route.name === 'share') {
@@ -6204,7 +6298,7 @@ function renderRoute() {
 
     // Atualiza a "estrela" da página ativa no sidebar
     document.querySelectorAll('.sidebar-item').forEach((el) => el.classList.remove('is-active'));
-    const activeId = route.name === 'settings' ? 'sidebar-settings-link' : route.name === 'account' ? 'sidebar-account-link' : route.name === 'extensions' ? 'sidebar-ext-github' : null;
+    const activeId = route.name === 'settings' || route.name === 'account' ? 'sidebar-settings-link' : route.name === 'extensions' ? 'sidebar-ext-github' : null;
     if (activeId) {
         const el = document.getElementById(activeId);
         if (el) el.classList.add('is-active');
@@ -6279,7 +6373,7 @@ document.getElementById('sidebar-about-btn')?.addEventListener('click', () => { 
 document.getElementById('sidebar-ext-github')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); go('/extensions'); });
 
 document.getElementById('user-chip')?.addEventListener('click', () => {
-    if (currentSession) go('/account');
+    if (currentSession) go('/settings');
     else go('/login');
 });
 
@@ -6316,13 +6410,15 @@ function handleSendMessage(e) {
     userInput.style.height = 'auto';
     updateSendButtonState();
 
+    const modelId = resolveModelForMessage(rawText);
+
     appendUserMessage(rawText || '(anexo' + (hasAttachments > 1 ? 's' : '') + ')');
     clearAttachments();
     syncActiveConversationFromDOM();
 
     appendTypingIndicator();
     setTimeout(() => {
-        appendBotMessage(LOCAL_REPLY);
+        appendBotMessage(localReplyFor(modelId));
         syncActiveConversationFromDOM();
         isGenerating = false;
         updateSendButtonState();
@@ -6499,22 +6595,36 @@ const projectChipLabel = document.getElementById('project-chip-label');
 const extActiveChip = document.getElementById('ext-active-chip');
 const filePicker = document.getElementById('file-picker');
 
-let openMenu = null; // 'attach' | 'ext' | 'project' | null
+const modelBtn = document.getElementById('model-btn');
+const modelMenu = document.getElementById('model-menu');
+
+let openMenu = null; // 'attach' | 'ext' | 'project' | 'model' | null
 
 function positionsMenu(menu, trigger, align) {
     if (!menu || !trigger) return;
     const rect = trigger.getBoundingClientRect();
-    const menuWidth = Math.min(17.5 * 16, window.innerWidth - 24);
     const gutter = 12;
-    const maxLeft = window.innerWidth - menuWidth - gutter;
+    const headerSafe = 76; // abaixo do header
+    const spaceAbove = Math.max(120, rect.top - gutter - headerSafe);
+    const spaceBelow = Math.max(120, window.innerHeight - rect.bottom - gutter);
+    const maxHeight = Math.min(380, Math.max(spaceAbove, spaceBelow));
+    menu.style.maxHeight = maxHeight + 'px';
+    if (spaceAbove >= spaceBelow) {
+        menu.style.bottom = (window.innerHeight - rect.top + 10) + 'px';
+        menu.style.top = '';
+    } else {
+        menu.style.top = (rect.bottom + 10) + 'px';
+        menu.style.bottom = '';
+    }
+    const menuWidth = Math.min(17.5 * 16, window.innerWidth - gutter * 2);
     let left = align === 'right' ? rect.left + rect.width - menuWidth : rect.left;
-    left = Math.min(Math.max(gutter, left), Math.max(gutter, maxLeft));
+    left = Math.min(Math.max(gutter, left), Math.max(gutter, window.innerWidth - menuWidth - gutter));
     menu.style.left = left + 'px';
-    menu.style.bottom = (window.innerHeight - rect.top + 10) + 'px';
+    menu.style.width = menuWidth + 'px';
 }
 
 function closeAllMenus(except) {
-    [['attach', attachMenu, attachBtn], ['ext', extMenu, extBtn], ['project', projectMenu, projectChip]].forEach(([key, menu, btn]) => {
+    [['attach', attachMenu, attachBtn], ['ext', extMenu, extBtn], ['project', projectMenu, projectChip], ['model', modelMenu, modelBtn]].forEach(([key, menu, btn]) => {
         if (key === except) return;
         if (menu) {
             menu.hidden = true;
@@ -6528,7 +6638,8 @@ function toggleMenu(key, force) {
     const map = {
         attach: [attachMenu, attachBtn, 'left'],
         ext: [extMenu, extBtn, 'left'],
-        project: [projectMenu, projectChip, 'left']
+        project: [projectMenu, projectChip, 'left'],
+        model: [modelMenu, modelBtn, 'right']
     };
     const entry = map[key];
     if (!entry) return;
@@ -6545,7 +6656,8 @@ function toggleMenu(key, force) {
         openMenu = key;
         if (key === 'project') renderProjects();
         if (key === 'ext') renderExtensions();
-        const first = menu.querySelector('.popover-menu__item, .ext-item, .project-item');
+        if (key === 'model') renderModelMenu();
+        const first = menu.querySelector('.popover-menu__item, .ext-item, .project-item, .model-item');
         first?.focus();
     } else {
         menu.hidden = true;
@@ -6560,7 +6672,7 @@ const EXTENSIONS = [
     {
         id: 'github',
         name: 'GitHub',
-        icon: 'github',
+        icon: 'git-branch',
         description: 'Repositórios e issues da conta conectada',
         statusLabel: 'Não conectado',
         getConnected: () => Boolean(localStorage.getItem(LS_PAT)),
@@ -7027,6 +7139,671 @@ renderExtensions();
 renderProjectChips();
 updateExtIndicator();
 
+
+
+/* ============================================================
+   Configurações, modelos e idioma — Motion Edit v2
+   ============================================================ */
+
+// ---------- Idioma (pt-BR / en) ----------
+
+const LS_LANG = 'myno.lang';
+const LS_PROFILE = 'myno.profile';
+const LS_MODEL = 'myno.model';
+
+const I18N = {
+    pt: {
+        'welcome.title': 'O que vamos desenvolver?',
+        'sidebar.newChat': 'Nova conversa',
+        'sidebar.searchPlaceholder': 'Buscar conversas…',
+        'sidebar.extensions': 'Extensões',
+        'sidebar.projects': 'Projeto',
+        'sidebar.newProject': 'Criar Projeto',
+        'sidebar.general': 'Geral',
+        'sidebar.update': 'Verificar atualização',
+        'sidebar.about': 'Sobre o Myno AI',
+        'sidebar.settings': 'Configurações',
+        'chat.placeholder': 'Digite uma mensagem ou comando com /...',
+        'bar.voice': 'Entrada por voz',
+        'bar.attach': 'Adicionar arquivo',
+        'bar.extensions': 'Extensões',
+        'bar.send': 'Enviar',
+        'chat.noProject': 'Sem Projeto',
+        'models.title': 'Modelos',
+        'models.auto': 'Automático',
+        'models.locked': 'Pago',
+        'models.lockedToast': 'Modelo pago — requer assinatura.',
+        'models.selected': 'Selecionado',
+        'models.toast': 'Modelo: ',
+        'models.tag.halk': 'Flash',
+        'models.tag.kairo': 'Padrão',
+        'models.tag.velora': 'Designer',
+        'models.tag.solace': 'Coder',
+        'models.tag.adaptar': 'Automático',
+        'models.note': 'Halk e Kairo são gratuitos. Velora e Solace ficam pagos com assinatura.',
+        'models.tag.flash': 'Flash',
+        'settings.title': 'Configurações',
+        'settings.subtitle': 'Gerencie conta, extensões, acesso, permissões, idioma e dados.',
+        'settings.account': 'Conta',
+        'settings.avatarTitle': 'Foto de perfil',
+        'settings.changePhoto': 'Alterar foto',
+        'settings.nameField': 'Nome',
+        'settings.saveProfile': 'Salvar',
+        'settings.savedToast': 'Perfil salvo.',
+        'settings.emailLabel': 'E-mail',
+        'settings.extensions': 'Extensões',
+        'settings.extensionsDesc': 'Conecte serviços para use no chat.',
+        'settings.githubStatus': 'GitHub',
+        'settings.githubOpen': 'Abrir painel',
+        'settings.accessTitle': 'Acesso ao aparelho',
+        'settings.accessDesc': 'Define o que o Myno AI pode fazer no seu dispositivo.',
+        'settings.permissionsTitle': 'Permissões de dispositivo',
+        'settings.permissionsDesc': 'Permissões concedidas ao aparelho nesta sessão.',
+        'settings.requestPermissions': 'Pedir permissões',
+        'settings.permissionsLoading': 'Pedindo permissões…',
+        'settings.granted': 'Concedida',
+        'settings.denied': 'Negada',
+        'settings.unsupported': 'Não suportado',
+        'settings.pending': 'Pendente',
+        'settings.permissionsUpdated': 'Permissões atualizadas.',
+        'settings.language': 'Idioma',
+        'settings.languageDesc': 'Escolha o idioma da interface.',
+        'settings.about': 'Sobre',
+        'settings.aboutDesc': 'Myno AI v1.0.0 — chat local e privado. Este app nunca envia suas conversas para nenhum servidor externo, exceto para a nuvem da conta (Supabase) se você fizer login.',
+        'settings.repo': 'Ver repositório',
+        'settings.logout': 'Sair da conta',
+        'settings.logoutGuest': 'Você está em modo visitante — nada a sair.',
+        'settings.logoutToast': 'Sessão encerrada.',
+        'settings.accessNone': 'Sem Acesso',
+        'settings.accessAccess': 'Acesso',
+        'settings.accessFull': 'Acesso Completo'
+    },
+    en: {
+        'welcome.title': 'What shall we build?',
+        'sidebar.newChat': 'New chat',
+        'sidebar.searchPlaceholder': 'Search conversations…',
+        'sidebar.extensions': 'Extensions',
+        'sidebar.projects': 'Project',
+        'sidebar.newProject': 'New project',
+        'sidebar.general': 'General',
+        'sidebar.update': 'Check for updates',
+        'sidebar.about': 'About Myno AI',
+        'sidebar.settings': 'Settings',
+        'chat.placeholder': 'Type a message or command with /...',
+        'bar.voice': 'Voice input',
+        'bar.attach': 'Add file',
+        'bar.extensions': 'Extensions',
+        'bar.send': 'Send',
+        'chat.noProject': 'No project',
+        'models.title': 'Models',
+        'models.auto': 'Auto',
+        'models.locked': 'Paid',
+        'models.lockedToast': 'Paid model — requires a subscription.',
+        'models.selected': 'Selected',
+        'models.toast': 'Model: ',
+        'models.tag.halk': 'Flash',
+        'models.tag.kairo': 'Standard',
+        'models.tag.velora': 'Designer',
+        'models.tag.solace': 'Coder',
+        'models.tag.adaptar': 'Auto',
+        'models.note': 'Halk and Kairo are free. Velora and Solace are paid with a subscription.',
+        'models.tag.flash': 'Flash',
+        'settings.title': 'Settings',
+        'settings.subtitle': 'Manage your account, extensions, access, permissions, language and data.',
+        'settings.account': 'Account',
+        'settings.avatarTitle': 'Profile photo',
+        'settings.changePhoto': 'Change photo',
+        'settings.nameField': 'Name',
+        'settings.saveProfile': 'Save',
+        'settings.savedToast': 'Profile saved.',
+        'settings.emailLabel': 'Email',
+        'settings.extensions': 'Extensions',
+        'settings.extensionsDesc': 'Connect services to use in chat.',
+        'settings.githubStatus': 'GitHub',
+        'settings.githubOpen': 'Open panel',
+        'settings.accessTitle': 'Device access',
+        'settings.accessDesc': 'Defines what the Myno AI can do on your device.',
+        'settings.permissionsTitle': 'Device permissions',
+        'settings.permissionsDesc': 'Permissions granted to the device in this session.',
+        'settings.requestPermissions': 'Request permissions',
+        'settings.permissionsLoading': 'Requesting permissions…',
+        'settings.granted': 'Granted',
+        'settings.denied': 'Denied',
+        'settings.unsupported': 'Not supported',
+        'settings.pending': 'Pending',
+        'settings.permissionsUpdated': 'Permissions updated.',
+        'settings.language': 'Language',
+        'settings.languageDesc': 'Choose your interface language.',
+        'settings.about': 'About',
+        'settings.aboutDesc': 'Myno AI v1.0.0 — local and private chat. This app never sends your conversations to any external server, except to your account cloud (Supabase) if you sign in.',
+        'settings.repo': 'View repository',
+        'settings.logout': 'Sign out',
+        'settings.logoutGuest': 'You are in guest mode — nothing to sign out of.',
+        'settings.logoutToast': 'Session ended.',
+        'settings.accessNone': 'No Access',
+        'settings.accessAccess': 'Access',
+        'settings.accessFull': 'Full Access'
+    }
+};
+
+function currentLang() {
+    return localStorage.getItem(LS_LANG) === 'en' ? 'en' : 'pt';
+}
+
+function t(key, fallback) {
+    const dict = I18N[currentLang()] || I18N.pt;
+    const v = dict[key];
+    if (v !== undefined) return v;
+    const pt = I18N.pt[key];
+    return pt !== undefined ? pt : (fallback !== undefined ? fallback : key);
+}
+
+function applyI18n() {
+    const lang = currentLang();
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+    document.title = t('settings.title', 'Settings');
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const v = t(el.getAttribute('data-i18n'));
+        if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const v = t(el.getAttribute('data-i18n-placeholder'));
+        if (v) el.placeholder = v;
+    });
+}
+
+function setLang(lang) {
+    const next = lang === 'en' ? 'en' : 'pt';
+    localStorage.setItem(LS_LANG, next);
+    applyI18n();
+    renderModelChip();
+    if (!document.getElementById('page-settings').hidden) renderSettingsPage();
+    showToast(t('settings.language', 'Language') + ': ' + (next === 'en' ? 'English' : 'Português (Brasil)'));
+}
+
+// ---------- Perfil (nome + foto) ----------
+
+function loadProfile() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LS_PROFILE) || '{}');
+        return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) { return {}; }
+}
+
+function saveProfile(profile) {
+    localStorage.setItem(LS_PROFILE, JSON.stringify(profile || {}));
+}
+
+function sessionName() {
+    if (currentSession && currentSession.user) {
+        const u = currentSession.user;
+        return (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || u.email || 'Usuário';
+    }
+    return null;
+}
+
+function getDisplayName() {
+    const profileName = String((loadProfile().name || '')).trim();
+    if (profileName) return profileName;
+    const session = sessionName();
+    if (session) return session;
+    return 'Visitante';
+}
+
+function avatarDataUrl() {
+    const url = (loadProfile().avatarUrl || '').trim();
+    return url || null;
+}
+
+function profileInitial() {
+    const name = getDisplayName();
+    return String(name).trim().charAt(0).toUpperCase() || '?';
+}
+
+function renderUserChip() {
+    const chipLabel = document.getElementById('user-chip-label');
+    const chipAvatar = document.getElementById('user-chip-avatar');
+    const sidebarAvatar = document.getElementById('sidebar-account-avatar');
+
+    const name = getDisplayName();
+    const profileImg = avatarDataUrl();
+    const sessionImg = currentSession && currentSession.user ? (currentSession.user.user_metadata && currentSession.user.user_metadata.avatar_url) : null;
+    const src = profileImg || sessionImg || null;
+
+    if (chipLabel) chipLabel.textContent = name;
+
+    const avatarHtml = src
+        ? '<img src="' + escapeHTML(src) + '" alt="' + escapeHTML(name) + '">'
+        : '<span style="font-size:13px;font-weight:700;color:#F5F5F7">' + escapeHTML(profileInitial()) + '</span>';
+
+    if (chipAvatar) chipAvatar.innerHTML = avatarHtml;
+    if (sidebarAvatar) {
+        sidebarAvatar.innerHTML = avatarHtml;
+        sidebarAvatar.title = name;
+    }
+    lucide.createIcons();
+}
+
+// ---------- Modelos ----------
+
+const MODELS = [
+    { id: 'halk', name: 'Halk', version: '1.0', free: true },
+    { id: 'kairo', name: 'Kairo', version: '1.0', free: true },
+    { id: 'velora', name: 'Velora', version: '1.0', free: false },
+    { id: 'solace', name: 'Solace', version: '1.0', free: false },
+    { id: 'adaptar', name: 'Adaptar', version: '1.0', free: true }
+];
+
+const MODEL_ICONS = {
+    halk: 'zap',
+    kairo: 'sparkles',
+    velora: 'palette',
+    solace: 'code-2',
+    adaptar: 'wand-sparkles'
+};
+
+const MODEL_REPLIES = {
+    halk: 'Flash rápido — resposta enxuta da camada Flash para tarefas simples.',
+    kairo: 'Resposta local — a API de IA foi removida. Interaja com os ícones sob a conversa.',
+    velora: 'Designer (em breve — indisponível na sua conta).',
+    solace: 'Coder (em breve — indisponível na sua conta).',
+    adaptar: 'Resposta local — a API de IA foi removida. Interaja com os ícones sob a conversa.'
+};
+
+let selectedModel = localStorage.getItem(LS_MODEL) || 'kairo';
+if (!MODELS.some((m) => m.id === selectedModel)) selectedModel = 'kairo';
+
+let currentResolvedModel = selectedModel === 'adaptar' ? 'kairo' : selectedModel;
+
+function modelById(id) {
+    return MODELS.find((m) => m.id === id) || MODELS.find((m) => m.id === 'kairo');
+}
+
+function isFreeModel(id) {
+    const m = modelById(id);
+    return Boolean(m && m.free);
+}
+
+function renderModelChip() {
+    const label = document.getElementById('model-chip-label');
+    if (!label) return;
+    const m = modelById(selectedModel);
+    label.textContent = m.name + ' ' + m.version;
+    const btn = document.getElementById('model-btn');
+    if (btn) btn.setAttribute('aria-label', t('models.title') + ': ' + m.name);
+}
+
+function renderModelMenu() {
+    const list = document.getElementById('model-menu-list');
+    if (!list) return;
+    const anyLocked = MODELS.some((m) => !m.free);
+    list.innerHTML = MODELS.map((m) => {
+        const unlocked = m.free;
+        const isSelected = selectedModel === m.id;
+        return `
+            <button type="button" class="model-item ${unlocked ? '' : 'is-locked'}" data-model="${m.id}" role="menuitemradio" aria-checked="${isSelected ? 'true' : 'false'}" ${unlocked ? '' : 'aria-disabled="true"'}>
+                <div class="model-item__icon"><i data-lucide="${MODEL_ICONS[m.id] || 'sparkles'}"></i></div>
+                <div class="model-item__texts">
+                    <div class="model-item__name">${escapeHTML(m.name)} ${escapeHTML(m.version)}</div>
+                    <small class="model-item__tag">${escapeHTML(t('models.tag.' + m.id))}</small>
+                </div>
+                ${unlocked
+                    ? (isSelected ? '<i data-lucide="check" class="model-item__check"></i>' : '')
+                    : '<i data-lucide="lock" class="model-item__lock"></i>'}
+            </button>
+        `;
+    }).join('');
+    lucide.createIcons();
+
+    const note = document.getElementById('model-menu-note');
+    if (note) {
+        note.hidden = !anyLocked;
+        note.innerHTML = anyLocked ? `<div class="popover-menu__note">${t('models.note')}</div>` : '';
+    }
+
+    list.querySelectorAll('[data-model]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-model');
+            if (!isFreeModel(id)) {
+                showToast(t('models.lockedToast'), true);
+                btn.classList.add('shake');
+                setTimeout(() => btn.classList.remove('shake'), 320);
+                return;
+            }
+            selectModel(id);
+            toggleMenu('model', false);
+        });
+    });
+}
+
+function selectModel(id) {
+    const m = modelById(id);
+    if (!m) return;
+    selectedModel = m.id;
+    localStorage.setItem(LS_MODEL, m.id);
+    currentResolvedModel = m.id === 'adaptar' ? 'kairo' : m.id;
+    renderModelChip();
+    renderModelMenu();
+    showToast(t('models.toast') + m.name + ' ' + m.version);
+}
+
+function autoPickModel(text) {
+    const raw = String(text || '').toLowerCase();
+    const codeish = /(cod|códig|codigo|script|bug|api|function|react|python|javascript|typescript|sql|git|debug|test|deploy|program)/.test(raw);
+    const short = raw.replace(/\s/g, '').length < 60 && !codeish;
+    return short ? 'halk' : 'kairo';
+}
+
+function resolveModelForMessage(text) {
+    if (selectedModel !== 'adaptar') {
+        currentResolvedModel = selectedModel;
+        return selectedModel;
+    }
+    currentResolvedModel = autoPickModel(text);
+    return currentResolvedModel;
+}
+
+function resolveModelCaption() {
+    const m = modelById(currentResolvedModel);
+    return m.name + ' ' + m.version + ' · Myno AI';
+}
+
+function localReplyFor(modelId) {
+    return MODEL_REPLIES[modelId] || MODEL_REPLIES.kairo;
+}
+
+if (modelBtn) {
+    modelBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu('model');
+    });
+}
+
+document.addEventListener('click', (e) => {
+    if (openMenu === 'model' && !e.target.closest('#model-menu') && !e.target.closest('#model-btn') && !e.target.closest('#model-chip-label')) {
+        toggleMenu('model', false);
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && openMenu === 'model') toggleMenu('model', false);
+});
+
+// ---------- Configurações ----------
+
+let devicePermissionResults = null;
+
+async function requestDevicePermissionsForSettings() {
+    const res = {};
+    try {
+        res.notifications = ('Notification' in window) ? (Notification.permission === 'granted' ? 'granted' : (Notification.permission === 'denied' ? 'denied' : 'pending')) : 'unsupported';
+    } catch (_) { res.notifications = 'denied'; }
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+            const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            s.getTracks().forEach((tr) => tr.stop());
+            res.camera = 'granted';
+            res.microphone = 'granted';
+        } catch (_) {
+            res.camera = 'denied';
+            res.microphone = 'denied';
+        }
+    } else {
+        res.camera = 'unsupported';
+        res.microphone = 'unsupported';
+    }
+
+    if (navigator.geolocation) {
+        await new Promise((resolve) => {
+            navigator.geolocation.getCurrentPosition(
+                () => { res.location = 'granted'; resolve(); },
+                () => { res.location = 'denied'; resolve(); },
+                { timeout: 8000 }
+            );
+        });
+    } else {
+        res.location = 'unsupported';
+    }
+
+    if (navigator.clipboard && navigator.clipboard.read) {
+        try { await navigator.clipboard.read(); res.clipboard = 'granted'; }
+        catch (_) { res.clipboard = 'denied'; }
+    } else {
+        res.clipboard = 'unsupported';
+    }
+
+    return res;
+}
+
+const PERMISSION_ROWS = [
+    { key: 'camera', label: 'Câmera', icon: 'camera' },
+    { key: 'microphone', label: 'Microfone', icon: 'mic' },
+    { key: 'notifications', label: 'Notificações', icon: 'bell' },
+    { key: 'location', label: 'Localização', icon: 'map-pin' },
+    { key: 'clipboard', label: 'Área de transferência', icon: 'clipboard-list' }
+];
+
+function valueLabel(status) {
+    if (status === 'granted') return t('settings.granted');
+    if (status === 'denied') return t('settings.denied');
+    if (status === 'unsupported') return t('settings.unsupported');
+    if (status === 'pending') return t('settings.pending');
+    return '—';
+}
+
+function extensionsCardHTML(pat) {
+    const connected = Boolean(pat);
+    const login = localStorage.getItem(LS_LOGIN);
+    const statusText = connected
+        ? (login ? 'GitHub · @' + login : t('settings.githubStatus') + ' · ' + t('settings.granted'))
+        : (t('settings.githubStatus') + ' — ' + t('settings.denied'));
+    return `
+        <div class="settings-row">
+            <div class="ext-card__icon" style="width: 2.6rem; height: 2.6rem; border-radius: 14px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.10); display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="git-branch" class="w-5 h-5"></i>
+            </div>
+            <div class="settings-row__texts">
+                <div style="font-weight: 650; font-size: 0.92rem; color: #FFFFFF;">${t('settings.githubStatus')}</div>
+                <div style="font-size: 0.74rem; color: ${connected ? '#9A9AA0' : '#9A9AA0'};">${escapeHTML(statusText)}</div>
+            </div>
+            <a href="/extensions" class="btn-ghost" style="flex-shrink: 0;" data-i18n-local="settings.githubOpen"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> ${t('settings.githubOpen')}</a>
+        </div>
+    `;
+}
+
+function renderSettingsPage() {
+    const page = document.getElementById('page-settings');
+    if (!page) return;
+
+    const pat = localStorage.getItem(LS_PAT);
+    const profile = loadProfile();
+    const name = getDisplayName();
+    const avatarUrl = avatarDataUrl();
+    const avatarSession = currentSession && currentSession.user ? (currentSession.user.user_metadata && currentSession.user.user_metadata.avatar_url) : null;
+    const initial = profileInitial();
+    const email = currentSession && currentSession.user ? (currentSession.user.email || null) : null;
+    const since = currentSession && currentSession.user ? (currentSession.user.created_at ? new Date(currentSession.user.created_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : null) : null;
+
+    const avatarHtml = (avatarUrl || avatarSession)
+        ? '<img class="profile-avatar" src="' + escapeHTML(avatarUrl || avatarSession) + '" alt="' + escapeHTML(name) + '">'
+        : '<div class="profile-avatar" style="display:flex;align-items:center;justify-content:center;font-size:1.55rem;font-weight:700;color:#F5F5F7;">' + escapeHTML(initial) + '</div>';
+
+    const permissionRows = PERMISSION_ROWS.map((r) => {
+        const status = devicePermissionResults ? devicePermissionResults[r.key] : null;
+        return `
+            <div class="kv">
+                <span class="kv__k" style="display:flex;align-items:center;gap:0.5rem;"><i data-lucide="${r.icon}" class="w-4 h-4" style="color:#9A9AA0"></i> ${escapeHTML(r.label)}</span>
+                <span class="kv__v" style="color:${status === 'granted' ? '#34D399' : status === 'denied' ? '#F87171' : '#8E8E93'}">${valueLabel(status)}</span>
+            </div>
+        `;
+    }).join('');
+
+    const lang = currentLang();
+
+    page.innerHTML = `
+        <div class="page-inner" style="max-width: 40rem;">
+            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> ${lang === 'en' ? 'Back' : 'Voltar'}</a>
+            <h1 class="page-title">${t('settings.title')}</h1>
+            <p class="page-subtitle">${t('settings.subtitle')}</p>
+
+            <!-- Conta -->
+            <section class="page-card settings-section">
+                <h3><i data-lucide="user-cog"></i> ${t('settings.account')}</h3>
+                <div class="settings-row" style="margin-bottom: 0.85rem;">
+                    ${avatarHtml}
+                    <div class="settings-row__texts">
+                        <div style="font-weight: 650; font-size: 0.96rem; color: #FFFFFF;">${escapeHTML(name)}</div>
+                        <div style="font-size: 0.74rem; color: #8E8E93;">${email ? escapeHTML(email) : (lang === 'en' ? 'Guest session' : 'Sessão de visitante')}</div>
+                        <button type="button" id="settings-avatar-btn" class="btn-ghost settings-avatar-btn" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.75rem; font-size: 0.76rem;">
+                            <i data-lucide="camera" class="w-4 h-4"></i> ${t('settings.changePhoto')}
+                        </button>
+                        <input type="file" id="settings-avatar-picker" accept="image/*" hidden>
+                    </div>
+                </div>
+                <label class="field">
+                    <span style="font-size: 0.72rem; color: #8E8E93; font-weight: 550;">${t('settings.nameField')}</span>
+                    <input id="settings-name-input" type="text" maxlength="60" value="${escapeHTML(name)}" placeholder="${lang === 'en' ? 'Your name' : 'Seu nome'}" style="margin-top: 0.4rem;">
+                </label>
+                <div class="settings-row" style="margin-top: 0.85rem;">
+                    <button type="button" id="settings-save-profile" class="btn-primary" style="flex: 1 1 auto;">${t('settings.saveProfile')}</button>
+                </div>
+                ${since ? `<div class="kv" style="margin-top: 0.85rem;"><span class="kv__k">${lang === 'en' ? 'Member since' : 'Membro desde'}</span><span class="kv__v">${escapeHTML(since)}</span></div>` : ''}
+            </section>
+
+            <!-- Extensões -->
+            <section class="page-card settings-section">
+                <h3><i data-lucide="git-branch"></i> ${t('settings.extensions')}</h3>
+                <p style="margin-bottom: 0.8rem;">${t('settings.extensionsDesc')}</p>
+                ${extensionsCardHTML(pat)}
+            </section>
+
+            <!-- Acesso e Permissões -->
+            <section class="page-card settings-section">
+                <h3><i data-lucide="sliders-horizontal"></i> ${t('settings.accessTitle')}</h3>
+                <p style="margin-bottom: 0.6rem;">${t('settings.accessDesc')}</p>
+                <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.9rem;" role="radiogroup" aria-label="${t('settings.accessTitle')}">
+                    ${[['none', 'lock', t('settings.accessNone')], ['access', 'cloud', t('settings.accessAccess')], ['full', 'triangle-alert', t('settings.accessFull')]].map(([lv, icon, label]) => `
+                        <button type="button" class="sidebar-item settings-access-${lv} ${accessLevel === lv ? 'is-active' : ''}" data-level="${lv}" role="radio" aria-checked="${accessLevel === lv ? 'true' : 'false'}" style="border: 1px solid rgba(255,255,255,0.09);">
+                            <i data-lucide="${icon}" class="w-4 h-4"></i>
+                            <span class="sidebar-item__label">${label}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <h3 style="margin-top: 0.4rem;"><i data-lucide="bell"></i> ${t('settings.permissionsTitle')}</h3>
+                <p style="margin-top: 0.3rem; margin-bottom: 0.55rem;">${t('settings.permissionsDesc')}</p>
+                <div class="settings-grid">
+                    ${permissionRows}
+                </div>
+                <div class="settings-row" style="margin-top: 0.75rem;">
+                    <button type="button" id="settings-permissions-btn" class="btn-ghost" style="flex: 1 1 auto; justify-content: center;"><i data-lucide="bell" class="w-4 h-4"></i> ${t('settings.requestPermissions')}</button>
+                </div>
+            </section>
+
+            <!-- Idioma -->
+            <section class="page-card settings-section">
+                <h3><i data-lucide="languages"></i> ${t('settings.language')}</h3>
+                <p style="margin: 0.3rem 0 0.6rem;">${t('settings.languageDesc')}</p>
+                <div class="settings-radios" role="radiogroup" aria-label="${t('settings.language')}">
+                    <button type="button" class="settings-radio ${lang === 'pt' ? 'is-active' : ''}" role="radio" aria-checked="${lang === 'pt' ? 'true' : 'false'}" data-lang="pt">
+                        <i data-lucide="check" class="w-4 h-4"></i> Português (Brasil)
+                    </button>
+                    <button type="button" class="settings-radio ${lang === 'en' ? 'is-active' : ''}" role="radio" aria-checked="${lang === 'en' ? 'true' : 'false'}" data-lang="en">
+                        <i data-lucide="check" class="w-4 h-4"></i> English
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sobre -->
+            <section class="page-card settings-section">
+                <h3><i data-lucide="info"></i> ${t('settings.about')}</h3>
+                <p style="margin-bottom: 0.6rem;">${t('settings.aboutDesc')}</p>
+                <a class="back-link" href="https://github.com/Veexdevs/Myno-AI" target="_blank" rel="noopener noreferrer"><i data-lucide="git-branch" class="w-4 h-4"></i> ${t('settings.repo')}</a>
+            </section>
+
+            <!-- Sair -->
+            <button type="button" id="settings-logout-btn" class="btn-danger btn-block settings-logout"><i data-lucide="log-out" class="w-4 h-4"></i> ${t('settings.logout')}</button>
+
+        </div>
+    `;
+    lucide.createIcons();
+
+    // Access radios
+    page.querySelectorAll('.settings-access-none, .settings-access-access, .settings-access-full').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            selectAccessLevel(btn.getAttribute('data-level'));
+            renderSettingsPage();
+        });
+    });
+
+    // Profile save + avatar picker
+    const avatarPicker = document.getElementById('settings-avatar-picker');
+    const avatarBtn = document.getElementById('settings-avatar-btn');
+    if (avatarPicker && avatarBtn) {
+        avatarBtn.addEventListener('click', () => avatarPicker.click());
+        avatarPicker.addEventListener('change', () => {
+            const file = avatarPicker.files && avatarPicker.files[0];
+            if (!file || !file.type.startsWith('image/')) { showToast(t('settings.avatarTitle'), true); return; }
+            if (file.size > 3 * 1024 * 1024) { showToast('Imagem grande — escolha uma foto de até 3 MB.', true); avatarPicker.value = ''; return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const p = loadProfile();
+                p.avatarUrl = String(reader.result || '');
+                saveProfile(p);
+                renderUserChip();
+                renderSettingsPage();
+                showToast(t('settings.savedToast'));
+            };
+            reader.readAsDataURL(file);
+            avatarPicker.value = '';
+        });
+    }
+
+    const saveBtn = document.getElementById('settings-save-profile');
+    if (saveBtn) saveBtn.addEventListener('click', () => {
+        const input = document.getElementById('settings-name-input');
+        const p = loadProfile();
+        p.name = String((input && input.value) || '').trim().slice(0, 60);
+        saveProfile(p);
+        renderUserChip();
+        renderSettingsPage();
+        showToast(t('settings.savedToast'));
+    });
+
+    // Permissions
+    const permBtn = document.getElementById('settings-permissions-btn');
+    if (permBtn) permBtn.addEventListener('click', async () => {
+        permBtn.disabled = true;
+        permBtn.innerHTML = '<i data-lucide="bell" class="w-4 h-4"></i> ' + t('settings.permissionsLoading');
+        lucide.createIcons();
+        try {
+            devicePermissionResults = await requestDevicePermissionsForSettings();
+        } catch (_) {
+            devicePermissionResults = {};
+        }
+        renderSettingsPage();
+        showToast(t('settings.permissionsUpdated'));
+    });
+
+    // Language
+    page.querySelectorAll('.settings-radio').forEach((btn) => {
+        btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
+    });
+
+    // Logout
+    const logout = document.getElementById('settings-logout-btn');
+    if (logout) logout.addEventListener('click', () => {
+        if (currentSession) { signOut(); return; }
+        showToast(t('settings.logoutGuest'), true);
+    });
+}
+
+// ---------- Inicialização ----------
+
+applyI18n();
+renderUserChip();
+renderModelChip();
+renderModelMenu();
 
 </script>
 
