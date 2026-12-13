@@ -699,15 +699,7 @@
 
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 
-            animation: accessMenuIn 0.18s ease both;
-
-        }
-
-        @keyframes accessMenuIn {
-
-            from { opacity: 0; transform: translateY(6px); }
-
-            to { opacity: 1; transform: translateY(0); }
+            animation: menuPop 0.24s var(--ease-apple) both;
 
         }
 
@@ -1724,7 +1716,7 @@
 
             font-family: inherit;
 
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: background-color 0.18s ease, color 0.15s ease, transform 0.18s var(--ease-spring);
         }
 
         .sidebar-item:hover, .sidebar-item:focus-visible {
@@ -1732,6 +1724,13 @@
             background: rgba(255, 255, 255, 0.06);
 
             color: #FFFFFF;
+
+            transform: translateX(3px);
+        }
+
+        .sidebar-item:active {
+
+            transform: translateX(1px) scale(0.98);
         }
 
         .sidebar-item.is-active {
@@ -2202,6 +2201,713 @@
             .sidebar { width: 100vw; max-width: 100vw; }
         }
 
+
+        /* ---------- Motion design system (Apple-grade) ---------- */
+
+        @keyframes pageIn {
+
+            0% { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(3px); }
+
+            100% { opacity: 1; transform: none; filter: blur(0); }
+
+        }
+
+        @keyframes menuPop {
+
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); filter: blur(3px); }
+
+            100% { opacity: 1; transform: none; filter: blur(0); }
+
+        }
+
+        @keyframes rowIn {
+
+            0% { opacity: 0; transform: translateY(8px) scale(0.98); filter: blur(1px); }
+
+            100% { opacity: 1; transform: none; filter: blur(0); }
+
+        }
+
+        @keyframes chipPop {
+
+            0% { opacity: 0; transform: scale(0.86); filter: blur(2px); }
+
+            100% { opacity: 1; transform: none; filter: blur(0); }
+
+        }
+
+        @keyframes senderPulse {
+
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.32); }
+
+            60% { box-shadow: 0 0 0 11px rgba(255, 255, 255, 0); }
+
+        }
+
+        .page--anim { animation: pageIn 0.42s var(--ease-apple) both; }
+
+        #send-btn:not(:disabled) { animation: senderPulse 2.6s ease-in-out infinite; }
+
+        #send-btn:not(:disabled):active { transform: scale(0.82); }
+
+        .anim-chip { animation: chipPop 0.26s var(--ease-spring) both; }
+
+        /* micro-interactions no botões e chips */
+
+        .btn-primary, .btn-ghost, .btn-danger, .back-link, .chrome-btn, .access-btn, .user-chip {
+
+            transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.15s ease, box-shadow 0.22s ease;
+        }
+
+        .btn-primary:hover:not(:disabled), .btn-ghost:hover, .btn-danger:hover,
+
+        .back-link:hover, .chrome-btn:hover, .access-btn:hover, .user-chip:hover {
+
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active, .btn-ghost:active, .btn-danger:active,
+
+        .back-link:active, .chrome-btn:active, .access-btn:active, .user-chip:active {
+
+            transform: scale(0.94);
+        }
+
+        .icon-btn { transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, color 0.15s ease; }
+
+        .icon-btn:hover { transform: scale(1.14); }
+
+        .icon-btn:active { transform: scale(0.9); }
+
+        #send-btn, .chrome-btn { -webkit-tap-highlight-color: transparent; }
+
+        :focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 2px; border-radius: 8px; }
+
+        /* Toast com blur Apple */
+
+        .toast { filter: blur(6px); transition: opacity 0.26s ease, transform 0.34s var(--ease-apple), filter 0.3s ease; }
+
+        .toast--visible { filter: blur(0); }
+
+        /* Itens da conversa entram suaves */
+
+        .chat-item { transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring); }
+
+        .chat-item:hover { transform: translateX(2px); }
+
+        /* Papas das caixas de menu */
+
+        .popover-menu, .access-menu { animation: menuPop 0.24s var(--ease-apple) both; }
+
+        .popover-menu__item, .project-item, .ext-item, .access-menu__item { animation: rowIn 0.28s var(--ease-apple) both; }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+
+                animation-duration: 0.01ms !important;
+
+                animation-iteration-count: 1 !important;
+
+                transition-duration: 0.01ms !important;
+
+                scroll-behavior: auto !important;
+
+            }
+        }
+
+        /* ---------- Popover de menu/menu circular ---------- */
+
+        .popover-menu {
+
+            position: fixed;
+
+            z-index: 45;
+
+            width: min(20rem, calc(100vw - 2.5rem));
+
+            max-height: 22rem;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background: #1D1D1F;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 18px;
+
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+
+            overflow-y: auto;
+
+            padding: 0.45rem;
+        }
+
+        .popover-menu[hidden] { display: none; }
+
+        .popover-menu__title {
+
+            font-size: 0.64rem;
+
+            font-weight: 650;
+
+            letter-spacing: 0.14em;
+
+            text-transform: uppercase;
+
+            color: #636366;
+
+            padding: 0.42rem 0.58rem 0.34rem;
+        }
+
+        .popover-menu__list { display: flex; flex-direction: column; gap: 0.08rem; }
+
+        .popover-menu__item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.65rem;
+
+            width: 100%;
+
+            padding: 0.55rem 0.58rem;
+
+            background: transparent;
+
+            border: 1px solid transparent;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            color: #E4E4E7;
+
+            font-size: 0.85rem;
+
+            transition: background-color 0.16s ease, color 0.15s ease, border-color 0.16s ease;
+        }
+
+        .popover-menu__item:hover, .popover-menu__item:focus-visible,
+
+        .popover-menu__item--active {
+
+            background: rgba(255, 255, 255, 0.09);
+
+            border-color: rgba(255, 255, 255, 0.14);
+
+            color: #FFFFFF;
+        }
+
+        .popover-menu__item svg { color: #A1A1AA; width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+
+        .popover-menu__item:hover svg, .popover-menu__item--active svg { color: #FFFFFF; }
+
+        .popover-menu__item small { display: block; font-size: 0.68rem; color: #8E8E93; margin-top: 0.1rem; }
+
+        .popover-menu__item--active small { color: #A1A1AA; }
+
+        .popover-menu__footer {
+
+            margin-top: 0.4rem;
+
+            padding-top: 0.4rem;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .popover-menu__note {
+
+            font-size: 0.64rem;
+
+            color: #636366;
+
+            line-height: 1.45;
+
+            padding: 0.35rem 0.55rem 0.2rem;
+        }
+
+        /* Anexos: chips dentro do formulário */
+
+        .attachment-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+        .attachment-chips[hidden] { display: none; }
+
+        .attachment-chip {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.45rem;
+
+            padding: 0.38rem 0.58rem 0.38rem 0.5rem;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 12px;
+
+            max-width: 14rem;
+
+            animation: chipPop 0.26s var(--ease-spring) both;
+        }
+
+        .attachment-chip__icon { width: 1.05rem; height: 1.05rem; color: #A1A1AA; flex-shrink: 0; }
+
+        .attachment-chip__name { font-size: 0.74rem; color: #E4E4E7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 8.5rem; }
+
+        .attachment-chip__size { font-size: 0.62rem; color: #636366; white-space: nowrap; }
+
+        .attachment-chip__remove {
+
+            flex-shrink: 0;
+
+            width: 1.15rem;
+
+            height: 1.15rem;
+
+            border-radius: 9999px;
+
+            background: transparent;
+
+            border: none;
+
+            color: #8E8E93;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 0;
+
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .attachment-chip__remove:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
+
+        /* Indicador do plug ativo (extensões) */
+
+        .ext-btn-wrap { position: relative; display: inline-flex; }
+
+        .ext-indicator {
+
+            position: absolute;
+
+            top: 1px;
+
+            right: 1px;
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 9999px;
+
+            background: #34D399;
+
+            box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+        }
+
+        .ext-indicator[hidden] { display: none; }
+
+        .ext-active-chip {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 0.38rem;
+
+            padding: 0.24rem 0.62rem;
+
+            border-radius: 9999px;
+
+            background: rgba(52, 211, 153, 0.12);
+
+            border: 1px solid rgba(52, 211, 153, 0.3);
+
+            color: #34D399;
+
+            font-size: 0.68rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background-color 0.15s ease, transform 0.18s var(--ease-spring);
+        }
+
+        .ext-active-chip:hover { background: rgba(52, 211, 153, 0.2); transform: translateY(-1px); }
+
+        .ext-active-chip svg { width: 0.78rem; height: 0.78rem; }
+
+        .ext-active-chip[hidden] { display: none; }
+
+        /* Itens de projeto */
+
+        .project-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.55rem;
+
+            width: 100%;
+
+            padding: 0.5rem 0.6rem;
+
+            background: transparent;
+
+            border: 1px solid transparent;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            color: #E4E4E7;
+
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.18s var(--ease-spring);
+        }
+
+        .project-item:hover, .project-item:focus-visible {
+
+            background: rgba(255, 255, 255, 0.07);
+
+            transform: translateX(2px);
+        }
+
+        .project-item.is-active {
+
+            background: rgba(255, 255, 255, 0.1);
+
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .project-item__pin {
+
+            flex-shrink: 0;
+
+            background: transparent;
+
+            border: none;
+
+            cursor: pointer;
+
+            padding: 0.16rem;
+
+            color: #636366;
+
+            border-radius: 6px;
+
+            display: flex;
+
+            align-items: center;
+
+            transition: color 0.15s ease, transform 0.18s var(--ease-spring);
+        }
+
+        .project-item__pin:hover { color: #FFFFFF; transform: scale(1.12); }
+
+        .project-item__pin.is-pinned { color: #FBBF24; }
+
+        .project-item__pin.is-pinned svg { fill: currentColor; }
+
+        .project-item__pin svg { width: 0.95rem; height: 0.95rem; }
+
+        .project-item__texts { flex: 1 1 auto; min-width: 0; }
+
+        .project-item__name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .project-item__meta { font-size: 0.64rem; color: #636366; margin-top: 0.14rem; }
+
+        .project-item__actions {
+
+            display: none;
+
+            gap: 0.08rem;
+
+            flex-shrink: 0;
+        }
+
+        .project-item:hover .project-item__actions,
+
+        .project-item:focus-within .project-item__actions { display: flex; }
+
+        .project-item__iconbtn {
+
+            width: 24px;
+
+            height: 24px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: transparent;
+
+            color: #9A9AA0;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 0;
+
+            transition: background-color 0.15s ease, color 0.15s ease, transform 0.18s var(--ease-spring);
+        }
+
+        .project-item__iconbtn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; transform: scale(1.08); }
+
+        .project-item__iconbtn svg { width: 0.85rem; height: 0.85rem; }
+
+        .project-item__iconbtn--danger:hover { color: #F87171; background: rgba(248, 113, 113, 0.14); }
+
+        .project-item__rename {
+
+            width: 100%;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 8px;
+
+            color: #FFFFFF;
+
+            padding: 4px 8px;
+
+            font-size: 13px;
+
+            outline: none;
+        }
+
+        .project-new-row {
+
+            display: flex;
+
+            gap: 0.4rem;
+
+            padding: 0.25rem 0.15rem 0.35rem;
+        }
+
+        .project-new-row input {
+
+            flex: 1 1 auto;
+
+            min-width: 0;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.14);
+
+            border-radius: 10px;
+
+            padding: 0.42rem 0.6rem;
+
+            color: #FFFFFF;
+
+            font-size: 0.8rem;
+
+            outline: none;
+        }
+
+        .project-new-row button {
+
+            flex-shrink: 0;
+
+            background: #F5F5F7;
+
+            border: none;
+
+            border-radius: 10px;
+
+            color: #0A0A0C;
+
+            font-size: 0.76rem;
+
+            font-weight: 650;
+
+            padding: 0.4rem 0.75rem;
+
+            cursor: pointer;
+
+            transition: transform 0.18s var(--ease-spring), background-color 0.15s ease;
+        }
+
+        .project-new-row button:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+        .project-new-row button:active { transform: scale(0.96); }
+
+        .ext-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.65rem;
+
+            width: 100%;
+
+            padding: 0.6rem 0.58rem;
+
+            background: transparent;
+
+            border: 1px solid transparent;
+
+            border-radius: 12px;
+            color: #E4E4E7;
+            font-size: 0.85rem;
+        }
+
+        .ext-item__icon {
+
+            width: 2rem;
+
+            height: 2rem;
+
+            border-radius: 10px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .ext-item__icon svg { color: #A1A1AA; width: 1rem; height: 1rem; }
+
+        .ext-item__texts { flex: 1 1 auto; min-width: 0; }
+
+        .ext-item__name { font-size: 0.84rem; font-weight: 600; color: #FFFFFF; display: flex; align-items: center; gap: 0.4rem; }
+
+        .ext-item__status { font-size: 0.66rem; color: #636366; margin: 0.18rem 0 0; }
+
+        .ext-item__status.is-on { color: #34D399; }
+
+        .ext-toggle {
+
+            flex-shrink: 0;
+
+            width: 2.8rem;
+
+            height: 1.5rem;
+
+            border-radius: 9999px;
+
+            border: none;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            cursor: pointer;
+
+            position: relative;
+
+            transition: background-color 0.22s ease;
+        }
+
+        .ext-toggle::after {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0.2rem;
+
+            left: 0.2rem;
+
+            width: 1.1rem;
+
+            height: 1.1rem;
+
+            border-radius: 9999px;
+
+            background: #FFFFFF;
+
+            transition: transform 0.26s var(--ease-spring);
+        }
+
+        .ext-toggle[aria-checked="true"] { background: #34D399; }
+
+        .ext-toggle[aria-checked="true"]::after { transform: translateX(1.3rem); }
+
+        .ext-toggle[aria-checked="true"]::after { background: #0A0A0C; }
+
+        .ext-item__open {
+
+            flex-shrink: 0;
+
+            background: transparent;
+
+            border: none;
+
+            color: #8E8E93;
+
+            padding: 0.3rem;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ext-item__open:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+
+        .ext-item__open svg { width: 0.9rem; height: 0.9rem; }
+
+        .access-btn--project-on { background: rgba(255, 255, 255, 0.09); color: #FFFFFF; border-radius: 10px; }
+
+        .project-chip--on { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+
+        .access-menu__item--active strong,
+
+        .popover-menu__item--active strong { color: #FFFFFF; }
+
+        /* Afinidade de input de projeto */
+
+        .project-name-input {
+
+            background: transparent;
+
+            border: none;
+
+            outline: none;
+
+            color: inherit;
+
+            width: 100%;
+
+            font-family: inherit;
+        }
+
     </style>
 
 </head>
@@ -2279,6 +2985,22 @@
         </div>
 
         <nav id="sidebar-chats" class="sidebar-chats" aria-label="Minhas conversas"></nav>
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-section__label">Projeto</div>
+
+            <button type="button" id="sidebar-new-project-btn" class="sidebar-item">
+
+                <i data-lucide="folder-plus" class="w-4 h-4 stroke-[1.8]"></i>
+
+                <span class="sidebar-item__label">Criar Projeto</span>
+
+                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
+
+            </button>
+
+        </div>
 
         <div class="sidebar-section">
 
@@ -2363,7 +3085,11 @@
 
                 <div id="myno-logo-container" class="mb-6 flex items-center justify-center">
 
-                    <img id="myno-logo-fallback" src="assets/logo.png" alt="Myno AI" width="68" height="96">
+                    <div style="width: 104px; height: 104px; border-radius: 32px; background: #000000; border: 1px solid rgba(255,255,255,0.10); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 40px rgba(0,0,0,0.6);">
+
+                        <img id="myno-logo-fallback" src="assets/logo.png" alt="Myno AI" width="52" height="74">
+
+                    </div>
 
                 </div>
 
@@ -2391,7 +3117,7 @@
 
     <footer class="relative z-20 px-4 sm:px-6 pb-5 pt-2 bg-gradient-to-t from-black via-black to-transparent">
 
-        <div class="max-w-2xl mx-auto">
+        <div class="max-w-2xl mx-auto relative">
 
 
 
@@ -2403,7 +3129,7 @@
 
                 <!-- Barra de Contexto Visual -->
 
-                <div class="px-4 py-2.5 flex items-center gap-4 text-[13px] font-serif text-zinc-200 select-none">
+                <div class="px-4 py-2.5 flex items-center gap-3 text-[13px] font-serif text-zinc-200 select-none flex-wrap">
 
                     <button id="access-btn" type="button" class="access-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="access-menu" aria-label="Acesso do aparelho">
 
@@ -2417,15 +3143,25 @@
 
 
 
-                    <div class="flex items-center gap-1.5">
+                    <button id="project-chip" type="button" class="access-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="project-menu" aria-label="Selecionar projeto" title="Selecionar projeto">
 
                         <i data-lucide="archive" class="w-4 h-4 text-zinc-300 stroke-[1.8]"></i>
 
-                        <span>Sem Projeto</span>
+                        <span id="project-chip-label">Sem Projeto</span>
 
                         <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-zinc-400 stroke-[2]"></i>
 
-                    </div>
+                    </button>
+
+                    <button id="ext-active-chip" type="button" class="ext-active-chip" hidden title="GitHub ativo no chat — clique para desativar">
+
+                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+
+                        <span>GitHub</span>
+
+                        <i data-lucide="check" class="w-3 h-3"></i>
+
+                    </button>
 
                 </div>
 
@@ -2435,6 +3171,11 @@
 
                 <form id="chat-form" onsubmit="handleSendMessage(event)" class="bg-[#232326] rounded-[24px] p-3.5 flex flex-col gap-3 border-t border-white/[0.05]">
 
+
+
+                    <!-- Chips de anexos (documentos, fotos, vídeos) -->
+
+                    <div id="attachment-chips" class="attachment-chips" hidden></div>
 
 
                     <!-- Campo de Mensagem -->
@@ -2465,13 +3206,16 @@
 
                         <div class="flex items-center gap-3.5 pl-0.5 text-zinc-300">
 
-                            <button id="new-chat-btn" type="button" class="chrome-btn" title="Nova conversa" aria-label="Nova conversa">
+                            <button id="attach-btn" type="button" class="chrome-btn" title="Adicionar arquivo" aria-label="Adicionar arquivo" aria-haspopup="menu" aria-expanded="false" aria-controls="attach-menu">
                                 <i data-lucide="plus" class="w-5 h-5 stroke-[1.9]"></i>
                             </button>
 
-                            <button id="perms-btn" type="button" class="chrome-btn" title="Permissões do aparelho" aria-label="Permissões do aparelho">
-                                <i data-lucide="cable" class="w-5 h-5 stroke-[1.8]"></i>
-                            </button>
+                            <span id="ext-btn-wrap" class="ext-btn-wrap">
+                                <button id="ext-btn" type="button" class="chrome-btn" title="Extensões" aria-label="Extensões" aria-haspopup="menu" aria-expanded="false" aria-controls="ext-menu">
+                                    <i data-lucide="plug" class="w-5 h-5 stroke-[1.8]"></i>
+                                </button>
+                                <span id="ext-btn-dot" class="ext-indicator" hidden></span>
+                            </span>
 
                         </div>
 
@@ -2585,9 +3329,112 @@
     </div>
 
 
+    <!-- Arquivo: pickers (documentos, fotos, vídeos) -->
+
+    <input type="file" id="file-picker" hidden multiple
+           accept="*/*"
+           aria-hidden="true" aria-label="Selecionar arquivo" />
+
+
+    <!-- Menu: anexos -->
+
+    <div id="attach-menu" role="menu" aria-label="Adicionar arquivos" class="popover-menu" hidden>
+
+        <div class="popover-menu__title">Adicionar arquivos</div>
+
+        <div class="popover-menu__list">
+
+            <button type="button" role="menuitem" class="popover-menu__item" data-attach="documents">
+
+                <i data-lucide="file-text"></i>
+
+                <span><strong>Documentos</strong><small>PDF, DOC, TXT, CSV</small></span>
+
+            </button>
+
+            <button type="button" role="menuitem" class="popover-menu__item" data-attach="images">
+
+                <i data-lucide="image"></i>
+
+                <span><strong>Fotos</strong><small>JPG, PNG, GIF, WEBP</small></span>
+
+            </button>
+
+            <button type="button" role="menuitem" class="popover-menu__item" data-attach="videos">
+
+                <i data-lucide="film"></i>
+
+                <span><strong>Vídeos</strong><small>MP4, MOV, WEBM</small></span>
+
+            </button>
+
+            <button type="button" role="menuitem" class="popover-menu__item" data-attach="audio">
+
+                <i data-lucide="music"></i>
+
+                <span><strong>Áudios</strong><small>MP3, WAV, OGG</small></span>
+
+            </button>
+
+            <button type="button" role="menuitem" class="popover-menu__item" data-attach="files">
+
+                <i data-lucide="folder-open"></i>
+
+                <span><strong>Todos os arquivos</strong><small>Qualquer tipo</small></span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Menu: extensões (ativar no chat) -->
+
+    <div id="ext-menu" role="menu" aria-label="Extensões" class="popover-menu" hidden>
+
+        <div class="popover-menu__title">Extensões — ativar no chat</div>
+
+        <div class="popover-menu__list" id="ext-menu-list"></div>
+
+        <div class="popover-menu__footer" id="ext-menu-note" hidden></div>
+
+    </div>
+
+
+    <!-- Menu: projetos -->
+
+    <div id="project-menu" role="menu" aria-label="Selecionar projeto" class="popover-menu" hidden>
+
+        <div class="popover-menu__title">Projetos</div>
+
+        <div class="project-new-row">
+
+            <input type="text" id="project-new-name" class="project-new-row__input" placeholder="Novo projeto..." aria-label="Nome do projeto" />
+
+            <button type="button" id="project-new-btn">Criar</button>
+
+        </div>
+
+        <div class="popover-menu__list" id="project-menu-list" role="list"></div>
+
+        <div class="popover-menu__footer" id="project-menu-empty" hidden>
+
+            <div class="popover-menu__note">Nenhum projeto criado ainda. Crie o primeiro acima ou use a barra lateral.</div>
+
+        </div>
+
+    </div>
+
+
     <script src="assets/native.js"></script>
 
     <script>
+
+        // Estado de anexos (compartilhado desde o início)
+
+        let pendingAttachments = [];
+
 
         // Inicializar ícones Lucide
 
@@ -3475,7 +4322,9 @@
 
             const hasText = userInput.value.trim().length > 0;
 
-            sendBtn.disabled = !hasText || isGenerating;
+            const hasAttachments = (typeof pendingAttachments !== 'undefined' && pendingAttachments && pendingAttachments.length) || 0;
+
+            sendBtn.disabled = (!hasText && !hasAttachments) || isGenerating;
 
         }
 
@@ -3546,14 +4395,21 @@
             msgDiv.dataset.rawText = text;
 
 
-
             const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
 
+            const attachments = (typeof pendingAttachments !== 'undefined' && pendingAttachments) ? pendingAttachments : [];
 
+            const attachNote = attachments.length
+
+                ? `<div style="display:flex;flex-direction:column;gap:0.28rem;padding:0.4rem 0.55rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:#D4D4D8;font-size:0.72rem;">${attachments.slice(0, 4).map((att) => `<div style="display:flex;align-items:center;gap:0.4rem;"><i data-lucide="${attachmentIcon(att)}" style="width:0.85rem;height:0.85rem;color:#A1A1AA;flex-shrink:0;"></i><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9.5rem;" title="${escapeHTML(att.name)}">${escapeHTML(att.name)}</span></div>`).join('')}${attachments.length > 4 ? `<div style="color:#8E8E93;font-size:0.66rem;">+${attachments.length - 4} outros anexos</div>` : ''}</div>`
+
+                : '';
 
             msgDiv.innerHTML = `
 
                 <div class="flex flex-col items-end gap-1.5 max-w-[82%] sm:max-w-[75%]">
+
+                    ${attachNote}
 
                     <div class="user-bubble bg-white text-black px-4 py-2.5 rounded-[22px] rounded-br-[6px] text-sm sm:text-base leading-relaxed">${safeText}</div>
 
@@ -3591,7 +4447,7 @@
 
             typingDiv.innerHTML = `
 
-                <div class="w-7 h-7 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                <div class="w-7 h-7 rounded-full bg-black border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
 
                     <img src="assets/logo.png" alt="Myno AI" class="w-4 h-4 object-contain">
 
@@ -3649,7 +4505,7 @@
 
             msgDiv.innerHTML = `
 
-                <div class="w-7 h-7 rounded-full bg-[#141416] border border-white/10 flex items-center justify-center shrink-0 mt-1">
+                <div class="w-7 h-7 rounded-full bg-black border border-white/10 flex items-center justify-center shrink-0 mt-1">
 
                     <img src="assets/logo.png" alt="Myno AI" class="w-4 h-4 object-contain">
 
@@ -3731,7 +4587,9 @@
 
             const rawText = userInput.value.trim();
 
-            if (!rawText || isGenerating) return;
+            const hasAttachments = (typeof pendingAttachments !== 'undefined' && pendingAttachments) ? pendingAttachments.length : 0;
+
+            if ((!rawText && !hasAttachments) || isGenerating) return;
 
 
 
@@ -3745,7 +4603,9 @@
 
 
 
-            appendUserMessage(rawText);
+            appendUserMessage(rawText || '(anexo' + (hasAttachments > 1 ? 's' : '') + ')');
+
+            clearAttachments();
 
             appendTypingIndicator();
 
@@ -3785,7 +4645,7 @@
 
         document.addEventListener('click', (e) => {
 
-            if (!accessMenu.hidden && !e.target.closest('#access-menu') && !e.target.closest('#access-btn') && !e.target.closest('#perms-btn')) {
+            if (!accessMenu.hidden && !e.target.closest('#access-menu') && !e.target.closest('#access-btn')) {
 
                 closeAccessMenu();
 
@@ -3840,13 +4700,7 @@
         }
 
 
-        // ---------- Permissões do aparelho (atalho para o chip de acesso) ----------
-
-        function openDevicePermissions() {
-
-            toggleAccessMenu();
-
-        }
+        // ---------- Permissões do aparelho (chip de acesso) ----------
 
 
         // ---------- Exportar conversa ----------
@@ -4132,14 +4986,10 @@
 
         // ---------- Amarração dos botões ----------
 
-        const permsBtn = document.getElementById('perms-btn');
-
         const exportBtn = document.getElementById('export-btn');
 
         const voiceBtn = document.getElementById('voice-btn');
 
-
-        if (permsBtn) permsBtn.addEventListener('click', () => openDevicePermissions());
 
         if (exportBtn) exportBtn.addEventListener('click', () => exportConversation(exportBtn));
 
@@ -4441,7 +5291,15 @@ function pages() {
 function showPage(name) {
     for (const key of ['chat', 'login', 'settings', 'account', 'extensions', 'share']) {
         const el = pages()[key];
-        if (el) el.hidden = (key !== name);
+        if (!el) continue;
+        const isActive = key === name;
+        const wasHidden = el.hidden;
+        el.hidden = !isActive;
+        if (isActive && wasHidden) {
+            el.classList.remove('page--anim');
+            void el.offsetWidth;
+            el.classList.add('page--anim');
+        }
     }
 }
 
@@ -5401,7 +6259,6 @@ function startNewChatFlow() {
 }
 
 // Adapatadas do wiring antigo:
-document.getElementById('new-chat-btn')?.addEventListener('click', () => { startNewChatFlow(); });
 document.getElementById('sidebar-new-chat-btn')?.addEventListener('click', () => { startNewChatFlow(); });
 
 document.getElementById('sidebar-search-input')?.addEventListener('input', (e) => {
@@ -5448,17 +6305,19 @@ window.addEventListener('hashchange', renderRoute);
 function handleSendMessage(e) {
     e.preventDefault();
     const rawText = userInput.value.trim();
-    if (!rawText || isGenerating) return;
-    const convoTitle = document.getElementById('messages-wrapper').querySelector('[data-role]') ? null : rawText;
+    const hasAttachments = (typeof pendingAttachments !== 'undefined' && pendingAttachments) ? pendingAttachments.length : 0;
+    if ((!rawText && !hasAttachments) || isGenerating) return;
+    const convoTitle = document.getElementById('messages-wrapper').querySelector('[data-role]') ? null : (rawText || 'Anexos');
     ensureCurrentConversation();
-    if (convoTitle && currentConversationId) renameConversation(currentConversationId, rawText);
+    if (convoTitle && currentConversationId) renameConversation(currentConversationId, rawText || 'Anexos');
 
     isGenerating = true;
     userInput.value = '';
     userInput.style.height = 'auto';
     updateSendButtonState();
 
-    appendUserMessage(rawText);
+    appendUserMessage(rawText || '(anexo' + (hasAttachments > 1 ? 's' : '') + ')');
+    clearAttachments();
     syncActiveConversationFromDOM();
 
     appendTypingIndicator();
@@ -5520,7 +6379,656 @@ if (typeof window.supabase !== 'undefined') {
 }
 
 
-    </script>
+    // ============================================================
+// Anexos, extensões e projetos — Motion Edit
+// ============================================================
+
+const LS_PROJECTS = 'myno.projects';
+const LS_ACTIVE_PROJECT = 'myno.project.activeId';
+const LS_EXT_ACTIVE = 'myno.ext.active';
+
+// ---------- Anexos (documentos, fotos, vídeos, qualquer arquivo) ----------
+
+const ATTACH_CATEGORIES = [
+    { id: 'documents', label: 'Documentos', accept: '.pdf,.doc,.docx,.txt,.md,.csv,.xls,.xlsx,.ppt,.pptx,.html,.rtf,.odt' },
+    { id: 'images', label: 'Fotos', accept: 'image/*' },
+    { id: 'videos', label: 'Vídeos', accept: 'video/*' },
+    { id: 'audio', label: 'Áudios', accept: 'audio/*' },
+    { id: 'files', label: 'Todos os arquivos', accept: '*/*' }
+];
+
+function attachmentIcon(file) {
+    const t = (file.type || '').toLowerCase();
+    if (t.startsWith('image/')) return 'image';
+    if (t.startsWith('video/')) return 'film';
+    if (t.startsWith('audio/')) return 'music';
+    if (t.startsWith('application/pdf') || /\.(doc|docx|odt|txt|md|rtf)$/i.test(file.name || '')) return 'file-text';
+    return 'file';
+}
+
+function attachmentLabel(file) {
+    const t = (file.type || '').toLowerCase();
+    if (t.startsWith('image/')) return 'Foto';
+    if (t.startsWith('video/')) return 'Vídeo';
+    if (t.startsWith('audio/')) return 'Áudio';
+    return 'Arquivo';
+}
+
+function formatFileSize(bytes) {
+    if (!bytes && bytes !== 0) return '';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function renderAttachments() {
+    const wrap = document.getElementById('attachment-chips');
+    if (!wrap) return;
+    if (!pendingAttachments.length) {
+        wrap.innerHTML = '';
+        wrap.hidden = true;
+        return;
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = pendingAttachments.map((att) => `
+        <div class="attachment-chip" data-attachment-id="${att.id}">
+            <i data-lucide="${attachmentIcon(att)}" class="attachment-chip__icon"></i>
+            <span class="attachment-chip__name" title="${escapeHTML(att.name)}">${escapeHTML(att.name)}</span>
+            <span class="attachment-chip__size">${formatFileSize(att.size)}</span>
+            <button type="button" class="attachment-chip__remove" data-remove="${att.id}" title="Remover anexo" aria-label="Remover ${escapeHTML(att.name)}">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    `).join('');
+    lucide.createIcons();
+
+    wrap.querySelectorAll('[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-remove');
+            pendingAttachments = pendingAttachments.filter((a) => a.id !== id);
+            renderAttachments();
+            updateSendButtonState();
+        });
+    });
+    updateSendButtonState();
+}
+
+function addFilesToAttachments(fileList) {
+    const files = Array.from(fileList || []).slice(0, 12);
+    files.forEach((file) => {
+        pendingAttachments.push({
+            id: generateId(),
+            name: file.name || 'arquivo',
+            size: file.size || 0,
+            type: file.type || '',
+            lastModified: file.lastModified || Date.now()
+        });
+    });
+    renderAttachments();
+    if (files.length) {
+        showToast(files.length === 1 ? '1 anexo adicionado' : files.length + ' anexos adicionados');
+    }
+}
+
+function clearAttachments() {
+    pendingAttachments = [];
+    renderAttachments();
+}
+
+function attachmentSummary() {
+    if (!pendingAttachments.length) return '';
+    const total = pendingAttachments.length;
+    const byCat = {};
+    pendingAttachments.forEach((att) => {
+        const label = attachmentLabel(att);
+        byCat[label] = (byCat[label] || 0) + 1;
+    });
+    return Object.entries(byCat).map(([label, n]) => n + ' ' + label.toLowerCase() + (n > 1 ? 's' : '')).join(', ') + ' · ' + formatFileSize(pendingAttachments.reduce((a, b) => a + b.size, 0));
+}
+
+// ---------- Ponteiros de estado dos menus ----------
+
+const attachMenu = document.getElementById('attach-menu');
+const extMenu = document.getElementById('ext-menu');
+const projectMenu = document.getElementById('project-menu');
+
+const attachBtn = document.getElementById('attach-btn');
+const extBtn = document.getElementById('ext-btn');
+const projectChip = document.getElementById('project-chip');
+const projectChipLabel = document.getElementById('project-chip-label');
+const extActiveChip = document.getElementById('ext-active-chip');
+const filePicker = document.getElementById('file-picker');
+
+let openMenu = null; // 'attach' | 'ext' | 'project' | null
+
+function positionsMenu(menu, trigger, align) {
+    if (!menu || !trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const menuWidth = Math.min(17.5 * 16, window.innerWidth - 24);
+    const gutter = 12;
+    const maxLeft = window.innerWidth - menuWidth - gutter;
+    let left = align === 'right' ? rect.left + rect.width - menuWidth : rect.left;
+    left = Math.min(Math.max(gutter, left), Math.max(gutter, maxLeft));
+    menu.style.left = left + 'px';
+    menu.style.bottom = (window.innerHeight - rect.top + 10) + 'px';
+}
+
+function closeAllMenus(except) {
+    [['attach', attachMenu, attachBtn], ['ext', extMenu, extBtn], ['project', projectMenu, projectChip]].forEach(([key, menu, btn]) => {
+        if (key === except) return;
+        if (menu) {
+            menu.hidden = true;
+        }
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+    openMenu = null;
+}
+
+function toggleMenu(key, force) {
+    const map = {
+        attach: [attachMenu, attachBtn, 'left'],
+        ext: [extMenu, extBtn, 'left'],
+        project: [projectMenu, projectChip, 'left']
+    };
+    const entry = map[key];
+    if (!entry) return;
+    const [menu, btn, align] = entry;
+    if (!menu) return;
+    const isOpen = !menu.hidden;
+    const shouldOpen = force !== undefined ? force : !isOpen;
+    closeAllMenus(shouldOpen ? key : undefined);
+    if (shouldOpen) {
+        positionsMenu(menu, btn, align);
+        menu.hidden = false;
+        menu.setAttribute('role', 'menu');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        openMenu = key;
+        if (key === 'project') renderProjects();
+        if (key === 'ext') renderExtensions();
+        const first = menu.querySelector('.popover-menu__item, .ext-item, .project-item');
+        first?.focus();
+    } else {
+        menu.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        openMenu = null;
+    }
+}
+
+// ---------- Extensões: lista ativa no chat ----------
+
+const EXTENSIONS = [
+    {
+        id: 'github',
+        name: 'GitHub',
+        icon: 'github',
+        description: 'Repositórios e issues da conta conectada',
+        statusLabel: 'Não conectado',
+        getConnected: () => Boolean(localStorage.getItem(LS_PAT)),
+        openLabel: 'Abrir painel'
+    }
+];
+
+function getActiveExtensions() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LS_EXT_ACTIVE) || '[]');
+        return Array.isArray(raw) ? raw : [];
+    } catch (_) { return []; }
+}
+
+function setActiveExtensions(ids) {
+    localStorage.setItem(LS_EXT_ACTIVE, JSON.stringify(ids));
+    renderExtensions();
+    updateExtIndicator();
+}
+
+function isExtensionActive(id) {
+    return getActiveExtensions().includes(id);
+}
+
+function toggleExtension(id, force) {
+    const active = getActiveExtensions();
+    const shouldOn = force !== undefined ? force : !active.includes(id);
+    const next = shouldOn ? Array.from(new Set([...active, id])) : active.filter((x) => x !== id);
+    setActiveExtensions(next);
+    showToast(shouldOn ? 'GitHub ativo no chat' : 'GitHub desativado no chat');
+}
+
+function updateExtIndicator() {
+    const active = getActiveExtensions();
+    const dot = document.getElementById('ext-btn-dot');
+    if (dot) dot.hidden = !active.length;
+    if (extActiveChip) {
+        const githubActive = active.includes('github');
+        extActiveChip.hidden = !githubActive;
+        extActiveChip.querySelector('span').textContent = 'GitHub';
+    }
+}
+
+function renderExtensions() {
+    if (!extMenu) return;
+    const list = document.getElementById('ext-menu-list');
+    if (!list) return;
+    const active = getActiveExtensions();
+    list.innerHTML = EXTENSIONS.map((ext) => {
+        const isOn = active.includes(ext.id);
+        const connected = ext.getConnected();
+        return `
+            <div class="ext-item" data-ext-id="${ext.id}">
+                <div class="ext-item__icon"><i data-lucide="${ext.icon}"></i></div>
+                <div class="ext-item__texts">
+                    <div class="ext-item__name">${ext.name}</div>
+                    <p class="ext-item__status ${connected ? 'is-on' : ''}">${connected ? (isOn ? 'Conectado e ativo no chat' : 'Conectado — clique para ativar') : 'Não conectado — abra a página de extensões'}</p>
+                </div>
+                <button type="button" class="ext-toggle" role="switch" aria-checked="${isOn ? 'true' : 'false'}" data-toggle-ext="${ext.id}" aria-label="Ativar ${ext.name} no chat"></button>
+                <button type="button" class="ext-item__open" data-open-ext="${ext.id}" title="Abrir ${ext.name}" aria-label="Abrir ${ext.name}"><i data-lucide="arrow-up-right"></i></button>
+            </div>
+        `;
+    }).join('');
+    lucide.createIcons();
+
+    list.querySelectorAll('[data-toggle-ext]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-ext');
+            const connected = id === 'github' ? Boolean(localStorage.getItem(LS_PAT)) : true;
+            if (!connected) {
+                showToast('Conecte o GitHub primeiro na página de extensões.', true);
+                return;
+            }
+            toggleExtension(id);
+        });
+    });
+
+    list.querySelectorAll('[data-open-ext]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            toggleMenu('ext', false);
+            go('/extensions');
+        });
+    });
+
+    updateExtIndicator();
+}
+
+// ---------- Projetos: lista, edição, exportação, duplicação, fixação ----------
+
+function getProjects() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]');
+        return Array.isArray(raw) ? raw : [];
+    } catch (_) { return []; }
+}
+
+function persistProjects(list) {
+    localStorage.setItem(LS_PROJECTS, JSON.stringify(list));
+    renderProjectChips();
+}
+
+function getActiveProjectId() {
+    return localStorage.getItem(LS_ACTIVE_PROJECT) || null;
+}
+
+function setActiveProjectId(id) {
+    if (id) localStorage.setItem(LS_ACTIVE_PROJECT, id);
+    else localStorage.removeItem(LS_ACTIVE_PROJECT);
+    renderProjectChips();
+}
+
+function getProject(id) {
+    return getProjects().find((p) => p.id === id) || null;
+}
+
+function renderProjectChips() {
+    const id = getActiveProjectId();
+    const project = id ? getProject(id) : null;
+    if (projectChipLabel) {
+        projectChipLabel.textContent = project ? project.name : 'Sem Projeto';
+    }
+    if (projectChip) {
+        projectChip.classList.toggle('access-btn--project-on', Boolean(project));
+        projectChip.classList.toggle('project-chip--on', Boolean(project));
+        projectChip.setAttribute('aria-label', project ? 'Projeto: ' + project.name : 'Selecionar projeto');
+        projectChip.title = project ? 'Projeto: ' + project.name : 'Sem Projeto';
+    }
+    renderProjects();
+}
+
+function sortedProjects() {
+    const list = getProjects().slice();
+    return list.sort((a, b) => {
+        if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+        return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+    });
+}
+
+function renderProjects() {
+    if (!projectMenu) return;
+    const list = document.getElementById('project-menu-list');
+    const empty = document.getElementById('project-menu-empty');
+    if (!list) return;
+    const activeId = getActiveProjectId();
+    const projects = sortedProjects();
+    const normalizedActiveId = projects.some((p) => p.id === activeId) ? activeId : null;
+
+    let html = '';
+    html += `
+        <button type="button" class="project-item ${!normalizedActiveId ? 'is-active' : ''}" data-select="" title="Sem projeto">
+            <i data-lucide="archive" class="w-4 h-4 text-zinc-400"></i>
+            <div class="project-item__texts">
+                <div class="project-item__name">Sem Projeto</div>
+                <div class="project-item__meta">Chat sem projeto</div>
+            </div>
+        </button>
+    `;
+
+    projects.forEach((p) => {
+        const isActive = p.id === normalizedActiveId;
+        html += `
+            <div class="project-item ${isActive ? 'is-active' : ''}" data-project-id="${p.id}">
+                <button type="button" class="project-item__pin ${p.pinned ? 'is-pinned' : ''}" data-pin="${p.id}" title="${p.pinned ? 'Desafixar' : 'Fixar'}" aria-label="${p.pinned ? 'Desafixar' : 'Fixar'} ${escapeHTML(p.name)}" aria-pressed="${p.pinned ? 'true' : 'false'}">
+                    <i data-lucide="pin" class="w-4 h-4"></i>
+                </button>
+                <button type="button" class="project-item__select" data-select="${p.id}" title="Selecionar ${escapeHTML(p.name)}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 0.55rem; min-width: 0; background: transparent; border: none; text-align: left; color: inherit; cursor: pointer; padding: 0;">
+                    <div class="project-item__texts">
+                        <div class="project-item__name">${escapeHTML(p.name)}</div>
+                        <div class="project-item__meta">${p.pinned ? 'Fixado' : 'Projeto'} · ${new Date(p.createdAt).toLocaleDateString('pt-BR')}</div>
+                    </div>
+                </button>
+                <div class="project-item__actions">
+                    <button type="button" class="project-item__iconbtn" data-rename="${p.id}" title="Editar nome" aria-label="Editar ${escapeHTML(p.name)}"><i data-lucide="pencil"></i></button>
+                    <button type="button" class="project-item__iconbtn" data-export="${p.id}" title="Exportar" aria-label="Exportar ${escapeHTML(p.name)}"><i data-lucide="download"></i></button>
+                    <button type="button" class="project-item__iconbtn" data-duplicate="${p.id}" title="Duplicar" aria-label="Duplicar ${escapeHTML(p.name)}"><i data-lucide="copy"></i></button>
+                    <button type="button" class="project-item__iconbtn project-item__iconbtn--danger" data-delete="${p.id}" title="Apagar" aria-label="Apagar ${escapeHTML(p.name)}"><i data-lucide="trash-2"></i></button>
+                </div>
+            </div>
+        `;
+    });
+
+    list.innerHTML = html;
+    lucide.createIcons();
+
+    if (empty) empty.hidden = projects.length > 0;
+
+    // Trocar projeto (clique fora dele ou no item inteiro)
+    list.querySelectorAll('[data-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-select');
+            setActiveProjectId(id || null);
+            toggleMenu('project', false);
+            if (id) showToast('Projeto selecionado: ' + (getProject(id)?.name || ''));
+            else showToast('Projeto removido');
+        });
+    });
+
+    // Fixar / desfixar
+    list.querySelectorAll('[data-pin]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-pin');
+            const projects2 = getProjects();
+            const proj = projects2.find((p) => p.id === id);
+            if (!proj) return;
+            proj.pinned = !proj.pinned;
+            proj.updatedAt = new Date().toISOString();
+            persistProjects(projects2);
+            showToast(proj.pinned ? 'Projeto fixado' : 'Projeto desfixado');
+            renderProjects();
+        });
+    });
+
+    // Editar
+    list.querySelectorAll('[data-rename]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-rename');
+            const item = btn.closest('.project-item');
+            const proj = getProject(id);
+            if (!item || !proj) return;
+            const nameEl = item.querySelector('.project-item__name');
+            const original = nameEl ? nameEl.innerHTML : '';
+            if (!nameEl) return;
+            nameEl.innerHTML = `<input type="text" class="project-item__rename" value="${escapeHTML(proj.name)}" aria-label="Nome do projeto" />`;
+            const input = nameEl.querySelector('input');
+            input.focus();
+            input.select();
+            const commit = () => {
+                const newName = input.value.trim();
+                if (!newName) {
+                    nameEl.innerHTML = original;
+                    renderProjects();
+                    return;
+                }
+                const projects2 = getProjects();
+                const proj2 = projects2.find((p) => p.id === id);
+                if (proj2) {
+                    proj2.name = newName;
+                    proj2.updatedAt = new Date().toISOString();
+                    persistProjects(projects2);
+                }
+                showToast('Projeto renomeado');
+                renderProjects();
+            };
+            input.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter') { ev.preventDefault(); commit(); }
+                if (ev.key === 'Escape') { renderProjects(); }
+            });
+            input.addEventListener('blur', () => commit());
+        });
+    });
+
+    // Exportar (JSON)
+    list.querySelectorAll('[data-export]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-export');
+            const proj = getProject(id);
+            if (!proj) return;
+            const payload = {
+                app: 'Myno AI',
+                type: 'projeto',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                project: {
+                    id: proj.id,
+                    name: proj.name,
+                    createdAt: proj.createdAt,
+                    updatedAt: proj.updatedAt || proj.createdAt,
+                    pinned: Boolean(proj.pinned)
+                }
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'myno-projeto-' + (proj.name || 'projeto').replace(/[^\w\-. ]+/g, '_').slice(0, 60) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast('Projeto exportado como JSON');
+        });
+    });
+
+    // Duplicar
+    list.querySelectorAll('[data-duplicate]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-duplicate');
+            const proj = getProject(id);
+            if (!proj) return;
+            const now = new Date().toISOString();
+            const projects2 = getProjects();
+            const copy = {
+                id: generateId(),
+                name: (proj.name || 'Projeto') + ' (cópia)',
+                createdAt: now,
+                updatedAt: now,
+                pinned: false
+            };
+            projects2.unshift(copy);
+            persistProjects(projects2);
+            showToast('Projeto duplicado: ' + copy.name);
+            renderProjects();
+        });
+    });
+
+    // Apagar
+    list.querySelectorAll('[data-delete]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-delete');
+            const proj = getProject(id);
+            if (!proj) return;
+            const confirmed = window.confirm('Apagar o projeto "' + proj.name + '"? Esta ação não pode ser desfeita.');
+            if (!confirmed) return;
+            const projects2 = getProjects().filter((p) => p.id !== id);
+            persistProjects(projects2);
+            if (getActiveProjectId() === id) setActiveProjectId(null);
+            showToast('Projeto apagado');
+            renderProjects();
+        });
+    });
+}
+
+function createProject(name) {
+    const clean = String(name || '').trim();
+    if (!clean) {
+        showToast('Digite um nome para o projeto', true);
+        return null;
+    }
+    const now = new Date().toISOString();
+    const projects = getProjects();
+    const project = { id: generateId(), name: clean, createdAt: now, updatedAt: now, pinned: false };
+    projects.unshift(project);
+    persistProjects(projects);
+    setActiveProjectId(project.id);
+    showToast('Projeto criado: ' + clean);
+    renderProjects();
+    return project;
+}
+
+// ---------- Ligação dos botões do chat ----------
+
+function attachMenuItemClick(e) {
+    const item = e.target.closest('[data-attach]');
+    if (!item) return;
+    const type = item.getAttribute('data-attach');
+    const def = ATTACH_CATEGORIES.find((c) => c.id === type);
+    toggleMenu('attach', false);
+    if (!filePicker) return;
+    filePicker.accept = def ? def.accept : '*/*';
+    filePicker.click();
+}
+
+function clearAttachmentDraftOnSend() {
+    if (pendingAttachments.length) {
+        showToast('Enviando ' + pendingAttachments.length + ' anexo(s)');
+    }
+}
+
+if (filePicker) {
+    filePicker.addEventListener('change', () => {
+        addFilesToAttachments(filePicker.files);
+        filePicker.value = '';
+    });
+}
+
+if (attachBtn) {
+    attachBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu('attach');
+    });
+}
+
+if (attachMenu) {
+    attachMenu.addEventListener('click', attachMenuItemClick);
+}
+
+if (extBtn) {
+    extBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu('ext');
+    });
+}
+
+if (projectChip) {
+    projectChip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu('project');
+    });
+}
+
+const projectNewBtn = document.getElementById('project-new-btn');
+const projectNewName = document.getElementById('project-new-name');
+
+if (projectNewBtn) {
+    projectNewBtn.addEventListener('click', () => {
+        createProject(projectNewName ? projectNewName.value : '');
+        if (projectNewName) projectNewName.value = '';
+    });
+}
+
+if (projectNewName) {
+    projectNewName.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const value = projectNewName.value;
+            createProject(value);
+            projectNewName.value = '';
+        }
+        if (e.key === 'Escape') toggleMenu('project', false);
+    });
+}
+
+// Sidebar: criar projeto
+const sidebarNewProjectBtn = document.getElementById('sidebar-new-project-btn');
+if (sidebarNewProjectBtn) {
+    sidebarNewProjectBtn.addEventListener('click', () => {
+        go('/');
+        setTimeout(() => {
+            toggleMenu('project', true);
+            setTimeout(() => {
+                if (projectNewName) { projectNewName.focus(); }
+            }, 120);
+        }, 80);
+    });
+}
+
+// Extensão: chip ativo de GitHub no chat
+if (extActiveChip) {
+    extActiveChip.addEventListener('click', () => {
+        toggleExtension('github', false);
+    });
+}
+
+// Menus de fora / Escape
+document.addEventListener('click', (e) => {
+    if (openMenu === 'attach' && !e.target.closest('#attach-menu') && !e.target.closest('#attach-btn')) {
+        toggleMenu('attach', false);
+    }
+    if (openMenu === 'ext' && !e.target.closest('#ext-menu') && !e.target.closest('#ext-btn') && !e.target.closest('#ext-btn-wrap') && !e.target.closest('#ext-active-chip')) {
+        toggleMenu('ext', false);
+    }
+    if (openMenu === 'project' && !e.target.closest('#project-menu') && !e.target.closest('#project-chip')) {
+        toggleMenu('project', false);
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        if (openMenu === 'attach') toggleMenu('attach', false);
+        if (openMenu === 'ext') toggleMenu('ext', false);
+        if (openMenu === 'project') toggleMenu('project', false);
+    }
+});
+
+// ---------- Inicialização ----------
+
+renderAttachments();
+renderExtensions();
+renderProjectChips();
+updateExtIndicator();
+
+
+</script>
 
 </body>
 
