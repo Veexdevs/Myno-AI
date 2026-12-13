@@ -1,0 +1,169 @@
+name: Build
+
+# Compilação manual dos instaladores (SEM publicar release):
+# EXE (Windows) · APK (Android) · IPA (iOS), como artefatos do workflow.
+# Para gerar a release pública assinada, use .github/workflows/release.yml (tag v*).
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Qual plataforma compilar'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - exe
+          - apk
+          - ipa
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows-exe:
+    name: EXE (Windows)
+    if: ${{ inputs.platform == 'all' || inputs.platform == 'exe' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build NSIS installer (unsigned)
+        shell: bash
+        run: npx tauri build --bundles nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: myno-ai-windows-exe
+          path: |
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  android-apk:
+    name: APK (Android)
+    if: ${{ inputs.platform == 'all' || inputs.platform == 'apk' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Initialize Android project
+        run: npx tauri android init
+
+      - name: Patch runtime permissions into AndroidManifest.xml
+        run: node scripts/patch-android-manifest.mjs
+
+      - name: Build APK
+        run: npx tauri android build --apk
+
+      - name: Find APK(s)
+        id: apk
+        run: |
+          set -e
+          APK=$(find src-tauri/gen/android -name '*.apk' | sort)
+          if [ -z "$APK" ]; then echo "No APK found"; exit 1; fi
+          echo "path<<EOF_APK" >> "$GITHUB_OUTPUT"
+          echo "$APK" >> "$GITHUB_OUTPUT"
+          echo "EOF_APK" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK(s)
+        uses: actions/upload-artifact@v4
+        with:
+          name: myno-ai-apk
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30
+
+  ios-ipa:
+    name: IPA (iOS)
+    if: ${{ inputs.platform == 'all' || inputs.platform == 'ipa' }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install CocoaPods
+        run: sudo gem install cocoapods
+
+      - name: Initialize iOS project
+        run: npx tauri ios init
+
+      - name: Build unsigned IPA (no Apple certificates)
+        run: npx tauri ios build --ci --no-sign
+
+      - name: Find IPA(s)
+        id: ipa
+        run: |
+          set -e
+          IPA=$(find src-tauri/gen/apple -name '*.ipa' | sort)
+          if [ -z "$IPA" ]; then echo "No IPA found"; exit 1; fi
+          echo "path<<EOF_IPA" >> "$GITHUB_OUTPUT"
+          echo "$IPA" >> "$GITHUB_OUTPUT"
+          echo "EOF_IPA" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA(s)
+        uses: actions/upload-artifact@v4
+        with:
+          name: myno-ai-unsigned-ipa
+          path: ${{ steps.ipa.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30

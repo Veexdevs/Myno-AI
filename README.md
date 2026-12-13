@@ -134,6 +134,23 @@ A arquitetura de permissões segue o padrão dos apps nativos de controle:
   `NSMicrophoneUsageDescription`, `NSLocationWhenInUseUsageDescription` e
   `NSLocalNetworkUsageDescription` (mergeado pelo Tauri com o Info.plist padrão).
 
+### Build manual (sem publicar release)
+
+Para compilar os instaladores **sem criar release pública**, use o workflow
+`Build` (`.github/workflows/build.yml`) — dispare manualmente em Actions →
+Build → Run workflow, escolhendo a plataforma (`all` / `exe` / `apk` / `ipa`):
+
+| Artefato | Job | Path esperado |
+|---|---|---|
+| EXE (Windows, NSIS **unsigned**) | `windows-exe` | `src-tauri/target/release/bundle/nsis/*-setup.exe` |
+| APK (Android) | `android-apk` | `src-tauri/gen/android/**/*.apk` |
+| IPA (iOS, **unsigned**) | `ios-ipa` | `src-tauri/gen/apple/**/*.ipa` |
+
+Os artefatos ficam no workflow como *Artifacts* (retention 30 dias).
+**Nota:** o EXE é gerado **unsigned** (sem `TAURI_SIGNING_PRIVATE_KEY`), porque
+o build manual não publica artefatos de atualização — para instaladores
+assinados com `latest.json` (auto-update), use o workflow de Release com tag `v*`.
+
 ### Detalhes de implementação
 
 - As funções de chat (copiar, compartilhar, salvar/baixar, falar, notificar,
