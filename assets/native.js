@@ -25,7 +25,10 @@
   async function requestPermission() {
     try {
       if (tauri && tauri.notification && typeof tauri.notification.requestPermission === 'function') {
-        return await tauri.notification.requestPermission();
+        var tauriPerm = await tauri.notification.requestPermission();
+        if (typeof tauriPerm === 'string') return tauriPerm;
+        if (tauriPerm && tauriPerm.granted != null) return tauriPerm.granted ? 'granted' : 'denied';
+        return 'granted';
       }
       if ('Notification' in window) return await Notification.requestPermission();
     } catch (_) { /* segue para fallback web */ }
@@ -35,7 +38,11 @@
   async function notify(title, body) {
     try {
       if (tauri && tauri.notification && typeof tauri.notification.sendNotification === 'function') {
-        var n = tauri.notification.sendNotification(title);
+        // API v2 espera um objeto: { title, body, icon, ... }
+        var n = tauri.notification.sendNotification({
+          title: String(title),
+          body: body ? String(body) : ''
+        });
         return n !== false;
       }
       if ('Notification' in window && Notification.permission === 'granted') {

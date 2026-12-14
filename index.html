@@ -3140,112 +3140,37 @@
 
     
 
-        /* ---------- Painel do agente (pensando / realizando) ---------- */
+        /* ---------- Atividade do agente (fora do chat) ---------- */
 
-        .agent-col {
+        .agent-live {
 
-            flex: 1 1 0;
+            width: 100%;
 
-            min-width: 0;
+            max-width: 42rem;
 
-            max-width: 82%;
+            margin: 0 auto;
 
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 0.45rem;
-        }
-
-        .agent-panel {
-
-            background: #141416;
-
-            border: 1px solid rgba(255, 255, 255, 0.07);
-
-            border-radius: 20px;
-
-            padding: 0.7rem 0.9rem 0.65rem;
+            padding: 0.55rem 1.35rem 0.4rem;
 
             display: flex;
 
             flex-direction: column;
 
-            gap: 0.55rem;
+            gap: 0.5rem;
 
-            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+            background: linear-gradient(180deg, rgba(20, 20, 22, 0.55), rgba(10, 10, 12, 0.85));
+
+            z-index: 10;
+
+            position: relative;
+
         }
 
-        .agent-panel__thinking {
+        .agent-live[hidden] { display: none; }
 
-            overflow: hidden;
-
-            height: 1.5rem;
-
-            display: flex;
-
-            align-items: center;
-
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-
-            mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-        }
-
-        .agent-panel__track {
-
-            display: inline-flex;
-
-            white-space: nowrap;
-
-            animation: agentMarquee 11s linear infinite;
-
-            will-change: transform;
-        }
-
-        .agent-panel.is-paused .agent-panel__track { animation-play-state: paused; }
-
-        .agent-panel__track span {
-
-            font-size: 0.72rem;
-
-            letter-spacing: 0.03em;
-
-            color: #A6A6AD;
-
-            padding-right: 2.2rem;
-
-            font-weight: 500;
-        }
-
-        @keyframes agentMarquee {
-
-            from { transform: translateX(0); }
-
-            to { transform: translateX(-50%); }
-        }
-
-        .agent-panel__steps {
-
-            list-style: none;
-
-            margin: 0;
-
-            padding: 0;
-
-            max-height: 7.25rem;
-
-            overflow-y: auto;
-
-            scrollbar-width: thin;
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 0.22rem;
-        }
-
-        .agent-step {
+        .agent-live__head {
 
             display: flex;
 
@@ -3253,95 +3178,385 @@
 
             gap: 0.5rem;
 
-            font-size: 0.78rem;
-
-            color: #6E6E74;
-
-            transition: color 0.25s ease;
             min-width: 0;
+
         }
 
-        .agent-step__mark {
+        .agent-live__dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            border-radius: 999px;
 
             flex-shrink: 0;
 
-            width: 1rem;
+            background: #98989D;
 
-            height: 1rem;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
 
-            display: flex;
+            transition: background 0.25s ease;
 
-            align-items: center;
-
-            justify-content: center;
         }
 
-        .agent-step__label {
+        .agent-live__dot.is-live { background: #4ADE80; animation: agent-dot-pulse 1.6s ease-in-out infinite; }
+
+        @keyframes agent-dot-pulse {
+
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
+
+            50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+
+        }
+
+        .agent-live__dot.is-paused { background: #FBBF24; animation: none; }
+
+        .agent-live__dot.is-done { background: #71717A; animation: none; }
+
+        .agent-live__dot.is-stopped { background: #F87171; animation: none; }
+
+        .agent-live__caption {
+
+            font-size: 12.5px;
+
+            font-weight: 600;
+
+            color: #E4E4E7;
 
             white-space: nowrap;
 
             overflow: hidden;
 
             text-overflow: ellipsis;
+
+            flex: 0 1 auto;
+
         }
 
-        .agent-step.is-pending { color: #5C5C61; }
+        .agent-live__status {
 
-        .agent-step.is-active { color: #F5F5F7; }
+            flex: 1 1 auto;
 
-        .agent-step.is-active .agent-step__label { animation: agentPulse 1.4s ease-in-out infinite; }
+            font-size: 11.5px;
 
-        .agent-step.is-done { color: #7E7E85; }
+            color: #A1A1AA;
 
-        .agent-step.is-done .agent-step__mark svg { color: #34D399; width: 0.95rem; height: 0.95rem; }
+            white-space: nowrap;
 
-        @keyframes agentPulse {
+            overflow: hidden;
 
-            0%, 100% { opacity: 0.55; }
+            text-overflow: ellipsis;
 
-            50% { opacity: 1; }
+            min-width: 0;
+
         }
 
-        .agent-spinner {
+        .agent-live__elapsed {
 
-            width: 0.7rem;
+            font-size: 11px;
 
-            height: 0.7rem;
+            color: #8E8E93;
+
+            font-variant-numeric: tabular-nums;
+
+            flex-shrink: 0;
+
+        }
+
+        .agent-live__close {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 26px;
+
+            height: 26px;
 
             border-radius: 50%;
 
-            border: 2px solid rgba(255, 255, 255, 0.22);
+            border: none;
 
-            border-top-color: #EFEFF1;
+            background: transparent;
 
-            animation: agentSpin 0.7s linear infinite;
+            color: #8E8E93;
+
+            cursor: pointer;
+
+            flex-shrink: 0;
+
+            transition: background 0.2s ease, color 0.2s ease;
+
         }
 
-        @keyframes agentSpin {
+        .agent-live__close:hover { background: rgba(255, 255, 255, 0.08); color: #E4E4E7; }
 
-            to { transform: rotate(360deg); }
+        .agent-live__close i { width: 14px; height: 14px; }
+
+        .agent-live__body {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.55rem;
+
         }
 
-        .agent-dot {
+        .agent-live__body[hidden],
 
-            width: 0.45rem;
+        .agent-live__summary[hidden] { display: none; }
 
-            height: 0.45rem;
+        /* ---------- marquee de thinking (DeepSeek-style) ---------- */
 
-            border-radius: 50%;
+        .agent-live__thinking {
 
-            background: #4B4B50;
+            position: relative;
+
+            overflow: hidden;
+
+            height: 1.35rem;
+
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+
+            mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+
         }
 
-        .agent-panel__queue {
+        .agent-live__track {
 
-            border-top: 1px dashed rgba(255, 255, 255, 0.09);
+            display: flex;
 
-            padding-top: 0.45rem;
+            width: max-content;
+
+            animation: agent-live-marquee 9s linear infinite;
+
+            will-change: transform;
+
+        }
+
+        .agent-live__track span {
+
+            white-space: nowrap;
+
+            padding-right: 2.2rem;
+
+            font-size: 0.8rem;
+
+            letter-spacing: 0.02em;
+
+            color: #C7B9FF;
+
+            font-weight: 600;
+
+            text-shadow: 0 0 14px rgba(167, 139, 250, 0.35);
+
+        }
+
+        @keyframes agent-live-marquee {
+
+            0% { transform: translateX(0); }
+
+            100% { transform: translateX(-50%); }
+
+        }
+
+        .agent-live.is-paused .agent-live__track { animation-play-state: paused; }
+
+        /* ---------- stream de saída ao vivo ---------- */
+
+        .agent-live__stream {
+
+            position: relative;
+
+            background: #0C0C0E;
+
+            border: 1px solid rgba(255, 255, 255, 0.07);
+
+            border-radius: 14px;
+
+            padding: 0.5rem 0.7rem;
+
+            max-height: 11rem;
+
+            overflow-y: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.18rem;
+
+            font-family: 'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace;
 
             font-size: 0.72rem;
 
-            color: #8E8E93;
+            line-height: 1.55;
+
+            color: #D4D4D8;
+
+            scrollbar-width: thin;
+
+            scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
+
+            mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
+
+            animation: agent-stream-in 0.35s ease both;
+
+        }
+
+        .agent-live__stream:empty::after {
+
+            content: 'Iniciando…';
+
+            color: #52525B;
+
+        }
+
+        @keyframes agent-stream-in {
+
+            from { opacity: 0; transform: translateY(4px); }
+
+            to { opacity: 1; transform: translateY(0); }
+
+        }
+
+        .agent-live__line { white-space: pre-wrap; word-break: break-word; }
+
+        .agent-live__line--cmd { color: #6EE7B7; }
+
+        .agent-live__line--out { color: #C9C9CF; }
+
+        .agent-live__line--ok { color: #4ADE80; }
+
+        /* ---------- steps (passos ao vivo) ---------- */
+
+        .agent-live__steps {
+
+            list-style: none;
+
+            margin: 0;
+
+            padding: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.28rem;
+
+        }
+
+        .agent-live__step {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.6rem;
+
+            font-size: 0.78rem;
+
+            color: #98989D;
+
+            padding: 0.2rem 0.1rem;
+
+            transition: color 0.25s ease;
+
+        }
+
+        .agent-live__step.is-pending { opacity: 0.55; }
+
+        .agent-live__step.is-active { color: #E4E4E7; }
+
+        .agent-live__step.is-done { color: #A1A1AA; }
+
+        .agent-live__step .agent-live__step-label { flex: 1 1 auto; }
+
+        .agent-live__step .agent-live__step-ms { font-size: 0.62rem; color: #71717A; font-variant-numeric: tabular-nums; }
+
+        .agent-live__mark {
+
+            width: 1rem;
+
+            height: 1rem;
+
+            border-radius: 999px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+        }
+
+        .agent-live__mark .agent-live__spinner {
+
+            width: 0.72rem;
+
+            height: 0.72rem;
+
+            border-radius: 999px;
+
+            border: 2px solid rgba(255, 255, 255, 0.18);
+
+            border-top-color: #C4B5FD;
+
+            animation: agent-spin 0.7s linear infinite;
+
+        }
+
+        .agent-live__mark .agent-live__dot-pending { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: #52525B; }
+
+        .agent-live__mark .agent-live__check { color: #34D399; }
+
+        .agent-live__mark .agent-live__cross { color: #F87171; }
+
+        @keyframes agent-spin { to { transform: rotate(360deg); } }
+
+        .agent-live.is-paused .agent-live__steps { opacity: 0.6; }
+
+        /* ---------- fila de instruções ---------- */
+
+        .agent-live__queue {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 0.45rem;
+
+            font-size: 0.72rem;
+
+            color: #FBBF24;
+
+            padding: 0.35rem 0.55rem;
+
+            border-radius: 10px;
+
+            background: rgba(251, 191, 36, 0.08);
+
+            border: 1px solid rgba(251, 191, 36, 0.22);
+
+        }
+
+        .agent-live__queue[hidden] { display: none; }
+
+        .agent-live__queue i { width: 0.85rem; height: 0.85rem; margin-top: 0.1rem; flex-shrink: 0; }
+
+        .agent-live__queue span { line-height: 1.4; overflow-wrap: anywhere; }
+
+        /* ---------- controles ---------- */
+
+        .agent-live__controls {
 
             display: flex;
 
@@ -3350,29 +3565,9 @@
             gap: 0.45rem;
         }
 
-        .agent-panel__queue[hidden] { display: none; }
+        .agent-live__controls[hidden] { display: none; }
 
-        .agent-panel__queue i { width: 0.85rem; height: 0.85rem; color: #FFC554; flex-shrink: 0; }
-
-        .agent-panel__queue span {
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-        }
-
-        .agent-panel__controls {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 0.4rem;
-        }
-
-        .agent-ctrl {
+        .agent-live__ctrl {
 
             display: inline-flex;
 
@@ -3380,7 +3575,7 @@
 
             gap: 0.35rem;
 
-            padding: 0.35rem 0.7rem;
+            padding: 0.32rem 0.65rem;
 
             border-radius: 999px;
 
@@ -3388,38 +3583,199 @@
 
             background: rgba(255, 255, 255, 0.05);
 
-            color: #D8D8DC;
+            color: #D4D4D8;
 
-            font-size: 0.72rem;
+            font-size: 0.7rem;
 
             font-weight: 600;
 
             cursor: pointer;
 
-            transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
         }
 
-        .agent-ctrl:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.22); }
+        .agent-live__ctrl:hover { background: rgba(255, 255, 255, 0.12); color: #F5F5F7; }
 
-        .agent-ctrl:active { transform: scale(0.94); }
+        .agent-live__ctrl i { width: 0.85rem; height: 0.85rem; }
 
-        .agent-ctrl i { width: 0.82rem; height: 0.82rem; }
+        .agent-live__ctrl--stop {
 
-        .agent-ctrl--stop { border-color: rgba(248, 113, 113, 0.35); color: #F87171; background: rgba(248, 113, 113, 0.08); }
+            border-color: rgba(248, 113, 113, 0.35);
 
-        .agent-ctrl--stop:hover { border-color: rgba(248, 113, 113, 0.6); background: rgba(248, 113, 113, 0.16); color: #FCA5A5; }
+            color: #FCA5A5;
 
-        .agent-ctrl[hidden] { display: none; }
+        }
 
-        .agent-panel.is-paused .agent-panel__thinking,
+        .agent-live__ctrl--stop:hover { background: rgba(248, 113, 113, 0.15); color: #FECACA; }
 
-        .agent-panel.is-paused .agent-panel__steps { opacity: 0.65; filter: saturate(0.6); transition: opacity 0.3s ease; }
+        /* ---------- resumo (fechado após concluir) ---------- */
+
+        .agent-live__summary {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.4rem;
+
+            animation: agent-stream-in 0.3s ease both;
+
+        }
+
+        .agent-live__summary-list {
+
+            list-style: none;
+
+            margin: 0;
+
+            padding: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.28rem;
+
+        }
+
+        .agent-live__item {
+
+            border: 1px solid rgba(255, 255, 255, 0.07);
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .agent-live__item-btn {
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.55rem;
+
+            padding: 0.5rem 0.65rem;
+
+            background: transparent;
+
+            border: none;
+
+            color: #D4D4D8;
+
+            font-size: 0.76rem;
+
+            cursor: pointer;
+
+            text-align: left;
+
+        }
+
+        .agent-live__item-btn:hover { background: rgba(255, 255, 255, 0.04); }
+
+        .agent-live__item-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .agent-live__item-ms { font-size: 0.64rem; color: #8E8E93; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+        .agent-live__item-chevron {
+
+            width: 0.95rem;
+
+            height: 0.95rem;
+
+            color: #52525B;
+
+            transition: transform 0.2s ease;
+
+            flex-shrink: 0;
+
+        }
+
+        .agent-live__item.is-open .agent-live__item-chevron { transform: rotate(180deg); color: #A1A1AA; }
+
+        .agent-live__item-detail {
+
+            padding: 0 0.65rem 0.6rem;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.35rem;
+
+        }
+
+        .agent-live__item-detail[hidden] { display: none; }
+
+        .agent-live__item-cmd {
+
+            font-family: 'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace;
+
+            font-size: 0.7rem;
+
+            color: #6EE7B7;
+
+            white-space: pre-wrap;
+
+            word-break: break-word;
+
+        }
+
+        .agent-live__item-log {
+
+            margin: 0;
+
+            font-family: 'SF Mono', 'Menlo', 'Consolas', 'Monaco', monospace;
+
+            font-size: 0.66rem;
+
+            line-height: 1.5;
+
+            color: #A1A1AA;
+
+            white-space: pre-wrap;
+
+            word-break: break-word;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+            padding-top: 0.4rem;
+
+        }
+
+        .agent-live__item-status {
+
+            font-size: 0.66rem;
+
+            font-weight: 600;
+
+            color: #34D399;
+
+            flex-shrink: 0;
+
+        }
+
+        .agent-live__item.is-pending .agent-live__item-status { color: #A1A1AA; }
+
+        .agent-live__item.is-stopped .agent-live__item-status { color: #FCA5A5; }
+
+        /* ---------- reduced motion ---------- */
 
         @media (prefers-reduced-motion: reduce) {
 
-            .agent-panel__track { animation: none !important; }
+            .agent-live__track { animation: none !important; }
 
-            .agent-spinner, .agent-step.is-active .agent-step__label { animation: none !important; }
+            .agent-live__dot.is-live { animation: none !important; }
+
+            .agent-live__mark .agent-live__spinner { animation-duration: 2s; }
+
+            .agent-live__stream, .agent-live__summary { animation: none; }
+
         }
 
 </style>
@@ -3622,6 +3978,61 @@
         </div>
 
     </main>
+
+        <!-- Atividade do agente (fora do embed — exibe passos em tempo real) -->
+
+        <aside id="agent-activity" class="agent-live" hidden aria-label="Atividade do agente">
+
+            <div class="agent-live__head">
+
+                <span class="agent-live__dot is-live" id="agent-live-dot"></span>
+
+                <span class="agent-live__caption" id="agent-live-caption">Myno AI</span>
+
+                <span class="agent-live__status" id="agent-live-status">Analisando…</span>
+
+                <span class="agent-live__elapsed" id="agent-live-elapsed">0.0s</span>
+
+                <button type="button" class="agent-live__close" id="agent-live-close" title="Ocultar atividade" aria-label="Ocultar atividade"><i data-lucide="x"></i></button>
+
+            </div>
+
+            <div class="agent-live__body" id="agent-live-body">
+
+                <div class="agent-live__thinking" id="agent-live-thinking">
+
+                    <div class="agent-live__track" id="agent-live-track"></div>
+
+                </div>
+
+                <div class="agent-live__stream" id="agent-stream" role="log" aria-live="polite"></div>
+
+                <ul class="agent-live__steps" id="agent-steps"></ul>
+
+                <div class="agent-live__queue" id="agent-queue" hidden><i data-lucide="mail"></i><span id="agent-queue-text"></span></div>
+
+                <div class="agent-live__controls">
+
+                    <button type="button" class="agent-live__ctrl" id="agent-pause-btn"><i data-lucide="pause"></i><span>Pausar</span></button>
+
+                    <button type="button" class="agent-live__ctrl" id="agent-resume-btn" hidden><i data-lucide="play"></i><span>Continuar</span></button>
+
+                    <button type="button" class="agent-live__ctrl agent-live__ctrl--stop" id="agent-stop-btn"><i data-lucide="square"></i><span>Parar</span></button>
+
+                </div>
+
+            </div>
+
+            <div class="agent-live__summary" id="agent-live-summary" hidden>
+
+                <div class="agent-live__summary-title" id="agent-live-summary-title">Tarefa concluída</div>
+
+                <ol class="agent-live__summary-list" id="agent-live-summary-list"></ol>
+
+            </div>
+
+        </aside>
+
 
 
 
@@ -6609,7 +7020,7 @@ window.addEventListener('hashchange', renderRoute);
 
 // ---------- Hooks de envio ----------
 
-// ---------- Painel do agente (tarefa em andamento) ----------
+// ---------- Atividade do agente (fora do embed — mostram ações em tempo real) ----------
 
 const AGENT_THINKING_WORDS = [
     'Analisando contexto',
@@ -6623,286 +7034,432 @@ const AGENT_THINKING_WORDS = [
 const AGENT_THINKING_TEXT = AGENT_THINKING_WORDS.join('  •  ') + '  •  ';
 
 const AGENT_STEPS = [
-    { label: 'Entendendo a tarefa', ms: 650 },
-    { label: 'Consultando contexto', ms: 800 },
-    { label: 'Planejando os passos', ms: 700 },
-    { label: 'Executando a tarefa', ms: 1100 },
-    { label: 'Verificando resultado', ms: 550 },
-    { label: 'Formatando resposta', ms: 450 }
+    { label: 'Entendendo a tarefa', ms: 700, cmd: '$ myno analyze --task',
+      outputs: ['› instrução parseada (48 tokens)', '› histórico da conversa carregado', '› contexto pronto para análise'] },
+    { label: 'Consultando contexto', ms: 800, cmd: '$ myno context --search',
+      outputs: ['› 4 arquivos relacionados encontrados', '› 3 mensagens recentes consultadas', '› base de conhecimento verificada'] },
+    { label: 'Planejando os passos', ms: 700, cmd: '$ myno plan',
+      outputs: ['› fluxo de trabalho gerado', '› checklist criado (6 passos)'] },
+    { label: 'Executando a tarefa', ms: 1100, cmd: '$ myno execute --step',
+      outputs: ['› leitura do estado atual', '› montagem da resposta', '› transferência para o formatador'] },
+    { label: 'Verificando resultado', ms: 550, cmd: '$ myno verify',
+      outputs: ['› saída validada', '› formatação correta', '› lint ok · testes passaram'] },
+    { label: 'Formatando resposta', ms: 450, cmd: '$ myno format --final',
+      outputs: ['› resposta final pronta', '› revisão concluída'] }
 ];
+
+const LS_AGENT_PENDING = 'myno.agent.pending';
+
+function freshAgentSteps() {
+    return AGENT_STEPS.map((s) => ({ label: s.label, ms: s.ms, cmd: s.cmd, outputs: s.outputs.slice(), stream: [], status: 'pending', elapsedMs: 0 }));
+}
 
 const agent = {
     running: false,
     paused: false,
     timer: null,
-    remainingMs: 0,
-    currentStep: 0,
-    stepStartAt: 0,
-    steps: [],
+    streamTimers: [],
+    streamSent: 0,
     queue: [],
+    steps: [],
+    currentStep: 0,
+    startedAt: 0,
+    pausedAt: 0,
+    pausedTotalMs: 0,
+    remainingMs: 0,
+    stepStartAt: 0,
     modelId: 'kairo',
-    positionNode: null
+    positionNode: null,
+    ticker: null
 };
 
-function buildAgentRow(positionNode) {
+function els() {
+    return {
+        card: document.getElementById('agent-activity'),
+        dot: document.getElementById('agent-live-dot'),
+        caption: document.getElementById('agent-live-caption'),
+        status: document.getElementById('agent-live-status'),
+        elapsed: document.getElementById('agent-live-elapsed'),
+        close: document.getElementById('agent-live-close'),
+        body: document.getElementById('agent-live-body'),
+        thinking: document.getElementById('agent-live-thinking'),
+        track: document.getElementById('agent-live-track'),
+        stream: document.getElementById('agent-stream'),
+        steps: document.getElementById('agent-steps'),
+        queue: document.getElementById('agent-queue'),
+        queueText: document.getElementById('agent-queue-text'),
+        pauseBtn: document.getElementById('agent-pause-btn'),
+        resumeBtn: document.getElementById('agent-resume-btn'),
+        stopBtn: document.getElementById('agent-stop-btn'),
+        summary: document.getElementById('agent-live-summary'),
+        summaryTitle: document.getElementById('agent-live-summary-title'),
+        summaryList: document.getElementById('agent-live-summary-list')
+    };
+}
+
+/* ---------- persistência (sobrevive a fechar/voltar do app) ---------- */
+
+function persistPendingTask() {
+    try {
+        localStorage.setItem(LS_AGENT_PENDING, JSON.stringify({
+            startedAt: agent.startedAt,
+            pausedAt: agent.pausedAt,
+            pausedTotalMs: agent.pausedTotalMs,
+            queue: agent.queue.slice(),
+            modelId: agent.modelId,
+            paused: Boolean(agent.paused),
+            steps: agent.steps.map((s) => ({
+                label: s.label, ms: s.ms, cmd: s.cmd,
+                outputs: Array.isArray(s.outputs) ? s.outputs.slice() : [],
+                stream: Array.isArray(s.stream) ? s.stream.slice() : [],
+                status: s.status
+            }))
+        }));
+    } catch (_) { /* best-effort */ }
+}
+
+function readPendingTask() {
+    try { return JSON.parse(localStorage.getItem(LS_AGENT_PENDING) || 'null'); }
+    catch (_) { return null; }
+}
+
+function clearPendingTask() {
+    try { localStorage.removeItem(LS_AGENT_PENDING); } catch (_) { /* best-effort */ }
+}
+
+/* ---------- tempo / elapsed ---------- */
+
+function nowElapsedMs() {
+    if (!agent.startedAt) return 0;
+    const end = agent.pausedAt ? agent.pausedAt : Date.now();
+    return Math.max(0, end - agent.startedAt - agent.pausedTotalMs);
+}
+
+function updateElapsedDisplay() {
+    const e = els();
+    if (!e.elapsed) return;
+    e.elapsed.textContent = (nowElapsedMs() / 1000).toFixed(1) + 's';
+}
+
+/* ---------- UI ---------- */
+
+function wireActivityCard() {
+    const e = els();
+    if (!e.card || e.card.__wired) return;
+    e.card.__wired = true;
+    e.pauseBtn.addEventListener('click', pauseAgent);
+    e.resumeBtn.addEventListener('click', resumeAgent);
+    e.stopBtn.addEventListener('click', () => stopAgent());
+    e.close.addEventListener('click', dismissAgentActivity);
+}
+
+function showAgentActivity() {
+    const e = els();
+    if (!e.card) return;
+    wireActivityCard();
     const model = modelById(agent.modelId);
+    e.caption.textContent = 'Myno AI · ' + model.name + ' ' + model.version;
+    e.track.innerHTML = '<span>' + AGENT_THINKING_TEXT + '</span><span aria-hidden="true">' + AGENT_THINKING_TEXT + '</span>';
+    if (e.stream) e.stream.innerHTML = '';
+    e.summary.hidden = true;
+    e.body.hidden = false;
+    e.card.hidden = false;
+    e.card.classList.remove('is-paused');
+    e.elapsed.textContent = '0.0s';
+    setAgentStatus('Iniciando…', 'is-live');
+    if (agent.ticker) clearInterval(agent.ticker);
+    agent.ticker = setInterval(updateElapsedDisplay, 400);
+    renderAgentControls();
+}
 
-    const row = document.createElement('div');
+function setAgentStatus(text, dotClass) {
+    const e = els();
+    if (!e.status || !e.dot) return;
+    e.status.textContent = text;
+    e.dot.className = 'agent-live__dot ' + dotClass;
+}
 
-    row.id = 'typing-indicator';
+function renderStream() {
+    const e = els();
+    if (!e.stream) return;
+    e.stream.innerHTML = '';
+    agent.steps.forEach((step) => {
+        step.stream.forEach((l) => {
+            const line = document.createElement('div');
+            line.className = 'agent-live__line agent-live__line--' + l.kind;
+            line.textContent = l.text;
+            e.stream.appendChild(line);
+        });
+    });
+    e.stream.scrollTop = e.stream.scrollHeight;
+}
 
-    row.className = 'flex items-start gap-2.5 self-start animate-apple-in';
-
-    row.innerHTML = `
-
-        <div class="w-7 h-7 rounded-full bg-black flex items-center justify-center shrink-0 mt-0.5">
-
-            <img src="assets/logo.png" alt="Myno AI" class="w-4 h-4 object-contain">
-
-        </div>
-
-        <div class="agent-col">
-
-            <div class="msg-caption msg-caption--ai">Myno AI · ${escapeHTML(model.name)} ${escapeHTML(model.version)}</div>
-
-            <div class="agent-panel">
-
-                <div class="agent-panel__thinking">
-
-                    <div class="agent-panel__track"><span>${AGENT_THINKING_TEXT}</span><span aria-hidden="true">${AGENT_THINKING_TEXT}</span></div>
-
-                </div>
-
-                <ul class="agent-panel__steps" id="agent-steps"></ul>
-
-                <div class="agent-panel__queue" id="agent-queue" hidden><i data-lucide="mail"></i><span id="agent-queue-text"></span></div>
-
-                <div class="agent-panel__controls">
-
-                    <button type="button" class="agent-ctrl" id="agent-pause-btn"><i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Pausar</span></button>
-
-                    <button type="button" class="agent-ctrl" id="agent-resume-btn" hidden><i data-lucide="play" class="w-3.5 h-3.5"></i><span>Continuar</span></button>
-
-                    <button type="button" class="agent-ctrl agent-ctrl--stop" id="agent-stop-btn"><i data-lucide="square" class="w-3.5 h-3.5"></i><span>Parar</span></button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-    if (positionNode && positionNode.parentElement) {
-        positionNode.parentElement.insertBefore(row, positionNode);
-    } else {
-        messagesWrapper.appendChild(row);
-    }
-
-    const pauseBtn = row.querySelector('#agent-pause-btn');
-
-    const resumeBtn = row.querySelector('#agent-resume-btn');
-
-    const stopBtn = row.querySelector('#agent-stop-btn');
-
-    if (pauseBtn) pauseBtn.addEventListener('click', pauseAgent);
-
-    if (resumeBtn) resumeBtn.addEventListener('click', resumeAgent);
-
-    if (stopBtn) stopBtn.addEventListener('click', () => stopAgent());
-
-    lucide.createIcons();
-
-    scrollToBottom();
-
-    return row;
+function appendLiveLine(kind, text) {
+    const e = els();
+    const step = agent.steps[agent.currentStep];
+    if (step) step.stream.push({ kind, text });
+    if (!e.stream) return;
+    const line = document.createElement('div');
+    line.className = 'agent-live__line agent-live__line--' + kind;
+    line.textContent = text;
+    e.stream.appendChild(line);
+    e.stream.scrollTop = e.stream.scrollHeight;
 }
 
 function renderAgentSteps() {
-    const list = document.getElementById('agent-steps');
-
-    if (!list) return;
-
-    list.innerHTML = agent.steps.map((s) => {
+    const e = els();
+    if (!e.steps) return;
+    e.steps.innerHTML = agent.steps.map((s) => {
         const mark = s.status === 'done'
-            ? '<span class="agent-step__mark"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>'
+            ? '<span class="agent-live__mark"><i data-lucide="check" class="agent-live__check"></i></span>'
             : s.status === 'active'
-                ? '<span class="agent-step__mark"><span class="agent-spinner"></span></span>'
-                : '<span class="agent-step__mark"><span class="agent-dot"></span></span>';
-        return `<li class="agent-step is-${s.status}">${mark}<span class="agent-step__label">${escapeHTML(s.label)}</span></li>`;
+                ? '<span class="agent-live__mark"><span class="agent-live__spinner"></span></span>'
+                : s.status === 'stopped'
+                    ? '<span class="agent-live__mark"><i data-lucide="x" class="agent-live__cross"></i></span>'
+                    : '<span class="agent-live__mark"><span class="agent-live__dot-pending"></span></span>';
+        const ms = s.status === 'done' ? '<span class="agent-live__step-ms">' + (s.ms / 1000).toFixed(1) + 's</span>' : '';
+        const label = escapeHTML(s.label);
+        return '<li class="agent-live__step is-' + s.status + '">' + mark + '<span class="agent-live__step-label">' + label + '</span>' + ms + '</li>';
     }).join('');
-
-    list.scrollTop = list.scrollHeight;
-
+    if (e.steps) e.steps.scrollTop = e.steps.scrollHeight;
     lucide.createIcons();
 }
 
 function renderAgentQueue() {
-    const queue = document.getElementById('agent-queue');
-
-    const queueText = document.getElementById('agent-queue-text');
-
-    if (!queue || !queueText) return;
-
+    const e = els();
+    if (!e.queue || !e.queueText) return;
     if (!agent.queue.length) {
-        queue.hidden = true;
-        queueText.textContent = '';
+        e.queue.hidden = true;
+        e.queueText.textContent = '';
         return;
     }
-
-    queue.hidden = false;
-
+    e.queue.hidden = false;
     const first = agent.queue[0].text;
-
-    queueText.textContent = agent.queue.length === 1
+    e.queueText.textContent = agent.queue.length === 1
         ? 'Instrução acrescentada: ' + first
         : agent.queue.length + ' instruções acrescentadas: ' + first + '…';
+    lucide.createIcons();
 }
 
 function renderAgentControls() {
-    const pauseBtn = document.getElementById('agent-pause-btn');
-
-    const resumeBtn = document.getElementById('agent-resume-btn');
-
-    if (!pauseBtn || !resumeBtn) return;
-
-    pauseBtn.hidden = agent.paused;
-
-    resumeBtn.hidden = !agent.paused;
+    const e = els();
+    if (!e.pauseBtn || !e.resumeBtn) return;
+    e.pauseBtn.hidden = agent.paused;
+    e.resumeBtn.hidden = !agent.paused;
 }
+
+function renderAgentSummary(state) {
+    const e = els();
+    if (!e.summary || !e.summaryList || !e.body) return;
+    e.body.hidden = true;
+    e.summary.hidden = false;
+    const done = state === 'done';
+    const total = Math.max(0, Date.now() - agent.startedAt - agent.pausedTotalMs);
+    const doneCount = agent.steps.filter((s) => s.status === 'done').length;
+    e.summaryTitle.textContent = done
+        ? 'Tarefa concluída · ' + agent.steps.length + ' passos · ' + (total / 1000).toFixed(1) + 's'
+        : 'Tarefa interrompida · ' + doneCount + '/' + agent.steps.length + ' passos finalizados';
+    e.summaryList.innerHTML = agent.steps.map((s, i) => {
+        const mark = s.status === 'done'
+            ? '<span class="agent-live__mark"><i data-lucide="check" class="agent-live__check"></i></span>'
+            : state === 'stopped'
+                ? '<span class="agent-live__mark"><i data-lucide="x" class="agent-live__cross"></i></span>'
+                : '<span class="agent-live__mark"><span class="agent-live__dot-pending"></span></span>';
+        const statusText = s.status === 'done' ? 'Concluído' : (state === 'stopped' ? 'Não executado' : 'Pendente');
+        const itemCls = s.status === 'done' ? '' : (state === 'stopped' ? 'is-stopped' : 'is-pending');
+        const streamText = (s.stream || []).map((l) => l.text).join('\n');
+        return '<li class="agent-live__item ' + itemCls + '" data-idx="' + i + '">'
+            + '<button type="button" class="agent-live__item-btn" aria-expanded="false">'
+            + mark
+            + '<span class="agent-live__item-label">' + escapeHTML(s.label) + '</span>'
+            + '<span class="agent-live__item-status ' + itemCls + '">' + escapeHTML(statusText) + '</span>'
+            + '<i data-lucide="chevron-down" class="agent-live__item-chevron"></i>'
+            + '</button>'
+            + '<div class="agent-live__item-detail" hidden>'
+            + '<div class="agent-live__item-cmd">' + escapeHTML(s.cmd || '') + '</div>'
+            + '<pre class="agent-live__item-log">' + escapeHTML(streamText) + '</pre>'
+            + '</div>'
+            + '</li>';
+    }).join('');
+    e.summaryList.querySelectorAll('.agent-live__item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const li = btn.closest('.agent-live__item');
+            const detail = li.querySelector('.agent-live__item-detail');
+            const isOpen = !detail.hidden;
+            detail.hidden = isOpen;
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            li.classList.toggle('is-open', !isOpen);
+        });
+    });
+    lucide.createIcons();
+}
+
+function dismissAgentActivity() {
+    const e = els();
+    if (!e.card) return;
+    e.card.hidden = true;
+    if (agent.ticker) { clearInterval(agent.ticker); agent.ticker = null; }
+}
+
+function hideAgentActivity() {
+    const e = els();
+    if (!e.card) return;
+    e.card.hidden = true;
+}
+
+/* ---------- timers ---------- */
+
+function clearAgentTimers() {
+    if (agent.timer) { clearTimeout(agent.timer); agent.timer = null; }
+    (agent.streamTimers || []).forEach((t) => clearTimeout(t));
+    agent.streamTimers = [];
+    if (agent.ticker) { clearInterval(agent.ticker); agent.ticker = null; }
+}
+
+function scheduleStepTimer(idx, ms) {
+    const step = agent.steps[idx];
+    if (!step) return;
+    agent.timer = setTimeout(() => {
+        if (!agent.running) return;
+        step.status = 'done';
+        renderAgentSteps();
+        persistPendingTask();
+        runAgentStep(idx + 1);
+    }, ms);
+}
+
+/* ---------- ciclo de vida ---------- */
 
 function runAgentStep(idx) {
     if (!agent.running) return;
-
+    clearAgentTimers();
     if (idx >= agent.steps.length) {
         finishAgentTask();
         return;
     }
-
     const step = agent.steps[idx];
-
     step.status = 'active';
-
     agent.currentStep = idx;
-
+    agent.streamSent = 0;
     agent.stepStartAt = Date.now();
-
+    setAgentStatus(step.label + '…', 'is-live');
     renderAgentSteps();
-
-    agent.timer = setTimeout(() => {
-        if (!agent.running) return;
-        step.status = 'done';
-        renderAgentSteps();
-        runAgentStep(idx + 1);
-    }, step.ms);
+    appendLiveLine('cmd', step.cmd);
+    const N = step.outputs.length;
+    for (let i = 0; i < N; i++) {
+        const t = setTimeout(() => {
+            if (!agent.running || agent.paused) return;
+            appendLiveLine('out', step.outputs[i]);
+            agent.streamSent = i + 1;
+            persistPendingTask();
+        }, (step.ms / (N + 1)) * (i + 1));
+        agent.streamTimers.push(t);
+    }
+    scheduleStepTimer(idx, step.ms);
+    persistPendingTask();
 }
 
 function pauseAgent() {
     if (!agent.running || agent.paused) return;
-
     agent.paused = true;
-
-    clearTimeout(agent.timer);
-
+    agent.pausedAt = Date.now();
+    if (agent.timer) { clearTimeout(agent.timer); agent.timer = null; }
+    (agent.streamTimers || []).forEach((t) => clearTimeout(t));
+    agent.streamTimers = [];
     const step = agent.steps[agent.currentStep];
-
-    if (step) {
-        agent.remainingMs = Math.max(250, step.ms - (Date.now() - agent.stepStartAt));
-    }
-
-    const panel = document.querySelector('.agent-panel');
-
-    if (panel) panel.classList.add('is-paused');
-
+    if (step) agent.remainingMs = Math.max(200, step.ms - (Date.now() - agent.stepStartAt));
+    const e = els();
+    if (e.card) e.card.classList.add('is-paused');
+    setAgentStatus('Pausada — ' + (step ? step.label : 'tarefa'), 'is-paused');
     renderAgentControls();
-
     showToast('Tarefa pausada.');
+    persistPendingTask();
 }
 
 function resumeAgent() {
     if (!agent.running || !agent.paused) return;
-
+    const pausedMs = Date.now() - agent.pausedAt;
+    agent.pausedTotalMs += pausedMs;
+    agent.pausedAt = 0;
     agent.paused = false;
-
-    const panel = document.querySelector('.agent-panel');
-
-    if (panel) panel.classList.remove('is-paused');
-
+    const e = els();
+    if (e.card) e.card.classList.remove('is-paused');
     const step = agent.steps[agent.currentStep];
-
+    if (!step) { finishAgentTask(); return; }
+    step.status = 'active';
     agent.stepStartAt = Date.now();
-
-    agent.timer = setTimeout(() => {
-        if (!agent.running) return;
-        step.status = 'done';
-        renderAgentSteps();
-        runAgentStep(agent.currentStep + 1);
-    }, agent.remainingMs);
-
+    agent.remainingMs = Math.max(200, agent.remainingMs || step.ms);
+    setAgentStatus(step.label + '…', 'is-live');
     renderAgentControls();
-
+    renderAgentSteps();
+    const N = step.outputs.length;
+    const already = step.stream.filter((l) => l.kind === 'out').length;
+    agent.streamSent = already;
+    for (let i = already; i < N; i++) {
+        const t = setTimeout(() => {
+            if (!agent.running || agent.paused) return;
+            appendLiveLine('out', step.outputs[i]);
+            agent.streamSent = i + 1;
+            persistPendingTask();
+        }, (agent.remainingMs / (N - already || 1)) * (i - already + 1));
+        agent.streamTimers.push(t);
+    }
+    scheduleStepTimer(agent.currentStep, agent.remainingMs);
     showToast('Tarefa retomada.');
+    persistPendingTask();
 }
 
 function stopAgent() {
     if (!agent.running) return;
-
     agent.running = false;
-
-    clearTimeout(agent.timer);
-
-    const panel = document.querySelector('.agent-panel');
-
-    if (panel) panel.remove();
-
-    removeTypingIndicator();
-
-    agent.queue = [];
-
+    agent.paused = false;
+    agent.pausedAt = 0;
+    clearAgentTimers();
+    clearPendingTask();
+    agent.steps.forEach((s) => { if (s.status === 'active') s.status = 'pending'; });
+    setAgentStatus('Interrompida', 'is-stopped');
+    renderAgentSummary('stopped');
+    renderAgentControls();
     isGenerating = false;
-
     updateSendButtonState();
-
     appendBotMessage('**Tarefa interrompida** — você parou a IA a meio do processo. Mande nova mensagem para continuar.');
-
     syncActiveConversationFromDOM();
-
     showToast('Tarefa interrompida.');
 }
 
 function cancelAgentTaskSilent() {
     if (!agent.running) return;
-
     agent.running = false;
-
-    clearTimeout(agent.timer);
-
     agent.paused = false;
-
+    agent.pausedAt = 0;
+    clearAgentTimers();
+    clearPendingTask();
     agent.queue = [];
-
-    const panel = document.querySelector('.agent-panel');
-
-    if (panel) panel.remove();
-
-    removeTypingIndicator();
-
+    hideAgentActivity();
+    agent.ticker = null;
     isGenerating = false;
-
     updateSendButtonState();
 }
 
 function buildFinalText(modelId, queued) {
     const base = localReplyFor(modelId);
-
-    if (!queued.length) return base;
-
-    const lines = queued.map((q) => '> ' + q.text.slice(0, 200)).join('\n');
-
+    const items = (queued || [])
+        .map((q) => (typeof q === 'string' ? { text: q } : q))
+        .filter((q) => q && q.text);
+    if (!items.length) return base;
+    const lines = items.map((q) => '> ' + String(q.text).slice(0, 200)).join('\n');
     return '**Instrução acrescentada**\n\n' + lines + '\n\n' + base;
 }
 
 async function notifyTaskDone(what) {
+    try {
+        if (window.Native && typeof window.Native.requestPermission === 'function') {
+            await window.Native.requestPermission();
+        } else if ('Notification' in window && Notification.permission === 'default') {
+            await Notification.requestPermission();
+        }
+    } catch (_) { /* segue para o fallback */ }
+
     try {
         if (window.Native && typeof window.Native.notify === 'function' && window.Native.isNative && window.Native.isNative()) {
             await window.Native.notify('Myno AI', what);
@@ -6917,7 +7474,6 @@ async function notifyTaskDone(what) {
                 new Notification('Myno AI', { body: what, icon: 'assets/logo.png' });
             } else if (Notification.permission !== 'denied') {
                 const perm = await Notification.requestPermission();
-
                 if (perm === 'granted') {
                     new Notification('Myno AI', { body: what, icon: 'assets/logo.png' });
                 }
@@ -6929,79 +7485,149 @@ async function notifyTaskDone(what) {
 }
 
 function finishAgentTask() {
-    agent.running = false;
-
-    agent.paused = false;
-
-    const modelId = agent.modelId;
-
-    const positionNode = agent.positionNode;
-
-    const queued = agent.queue.slice();
-
+    clearAgentTimers();
+    clearPendingTask();
+    const queued = agent.queue.slice().map((q) => (typeof q === 'string' ? { text: q } : q)).filter((q) => q && q.text);
     agent.queue = [];
-
-    removeTypingIndicator();
-
+    const modelId = agent.modelId;
+    const positionNode = agent.positionNode;
+    agent.running = false;
+    agent.paused = false;
+    agent.pausedAt = 0;
+    agent.steps.forEach((s) => { s.status = 'done'; });
+    setAgentStatus('Tarefa concluída', 'is-done');
+    renderAgentSummary('done');
+    isGenerating = false;
+    updateSendButtonState();
     const finalText = buildFinalText(modelId, queued);
-
     const hasPosition = positionNode && positionNode.isConnected;
-
     if (hasPosition) {
         appendBotMessage(finalText, positionNode);
     } else {
         appendBotMessage(finalText);
     }
-
     syncActiveConversationFromDOM();
-
-    isGenerating = false;
-
-    updateSendButtonState();
-
     notifyTaskDone(queued.length ? 'Tarefa concluída com ' + queued.length + ' instrução(ões) acrescentada(s)' : 'Tarefa concluída');
 }
 
 function startAgentTask(rawText, modelId, positionNode) {
+    clearAgentTimers();
     agent.running = true;
-
     agent.paused = false;
-
-    agent.steps = AGENT_STEPS.map((s) => ({ label: s.label, ms: s.ms, status: 'pending' }));
-
+    agent.pausedAt = 0;
+    agent.pausedTotalMs = 0;
+    agent.steps = freshAgentSteps();
     agent.queue = [];
-
     agent.modelId = modelId;
-
     agent.positionNode = positionNode || null;
-
     agent.currentStep = 0;
-
-    agent.timer = null;
-
+    agent.streamSent = 0;
+    agent.startedAt = Date.now();
     currentResolvedModel = modelId === 'adaptar' ? 'kairo' : modelId;
-
     isGenerating = true;
-
-    buildAgentRow(positionNode || null);
-
+    showAgentActivity();
+    renderStream();
     renderAgentSteps();
-
     renderAgentQueue();
-
     renderAgentControls();
-
     runAgentStep(0);
+    updateSendButtonState();
+    persistPendingTask();
 }
 
 function queueAgentInstruction(text) {
     if (!agent.running) return;
-
     agent.queue.push({ text });
-
     renderAgentQueue();
-
     showToast('Instrução recebida — a tarefa continua.');
+    persistPendingTask();
+}
+
+function resumeAgentFromPending(p) {
+    if (agent.running) return;
+    if (!p || !p.startedAt) return;
+    agent.startedAt = p.startedAt;
+    agent.pausedAt = p.pausedAt || 0;
+    agent.pausedTotalMs = p.pausedTotalMs || 0;
+    agent.queue = (Array.isArray(p.queue) ? p.queue : [])
+        .map((q) => (typeof q === 'string' ? { text: q } : q))
+        .filter((q) => q && q.text);
+    agent.modelId = p.modelId || 'kairo';
+    agent.positionNode = null;
+    agent.paused = p.paused === true;
+    agent.steps = (Array.isArray(p.steps) ? p.steps : []).map((s, i) => ({
+        label: s.label || (AGENT_STEPS[i] ? AGENT_STEPS[i].label : 'Passo ' + (i + 1)),
+        ms: s.ms || (AGENT_STEPS[i] ? AGENT_STEPS[i].ms : 500),
+        cmd: s.cmd || '',
+        outputs: Array.isArray(s.outputs) ? s.outputs.slice() : [],
+        stream: Array.isArray(s.stream) ? s.stream.slice() : [],
+        status: (s.status === 'done' || s.status === 'active' || s.status === 'pending') ? s.status : 'pending',
+        elapsedMs: 0
+    }));
+    if (!agent.steps.length) agent.steps = freshAgentSteps();
+    agent.running = true;
+    showAgentActivity();
+    agent.streamSent = 0;
+    renderStream();
+    updateElapsedDisplay();
+    const elapsed = nowElapsedMs();
+    const total = agent.steps.reduce((a, s) => a + s.ms, 0);
+    if (elapsed >= total) {
+        finishAgentTask();
+        return;
+    }
+    let cum = 0;
+    let idx = -1;
+    for (let i = 0; i < agent.steps.length; i++) {
+        if (elapsed < cum + agent.steps[i].ms) { idx = i; break; }
+        cum += agent.steps[i].ms;
+    }
+    if (idx < 0) { finishAgentTask(); return; }
+    agent.steps.forEach((s, i) => {
+        if (i < idx) s.status = 'done';
+        else if (i === idx) s.status = 'active';
+        else s.status = 'pending';
+    });
+    agent.currentStep = idx;
+    const step = agent.steps[idx];
+    if (agent.paused) {
+        const cumStart = agent.steps.slice(0, idx).reduce((a, s) => a + s.ms, 0);
+        agent.remainingMs = Math.max(200, step.ms - (elapsed - cumStart));
+        setAgentStatus('Pausada — ' + step.label, 'is-paused');
+        const e = els();
+        if (e.card) e.card.classList.add('is-paused');
+        renderAgentSteps();
+        renderAgentQueue();
+        renderAgentControls();
+        return;
+    }
+    const cumStart = agent.steps.slice(0, idx).reduce((a, s) => a + s.ms, 0);
+    const stepElapsed = Math.max(0, elapsed - cumStart);
+    const remaining = Math.max(150, step.ms - stepElapsed);
+    agent.remainingMs = remaining;
+    agent.stepStartAt = Date.now();
+    setAgentStatus(step.label + '…', 'is-live');
+    renderAgentSteps();
+    renderAgentQueue();
+    renderAgentControls();
+    const already = step.stream.filter((l) => l.kind === 'out').length;
+    agent.streamSent = already;
+    for (let i = already; i < step.outputs.length; i++) {
+        const t = setTimeout(() => {
+            if (!agent.running || agent.paused) return;
+            appendLiveLine('out', step.outputs[i]);
+            agent.streamSent = i + 1;
+            persistPendingTask();
+        }, (remaining / (step.outputs.length - already)) * (i - already + 1));
+        agent.streamTimers.push(t);
+    }
+    scheduleStepTimer(idx, remaining);
+    updateElapsedDisplay();
+}
+
+function scheduleAgentRestore() {
+    const pending = readPendingTask();
+    if (pending && !agent.running) resumeAgentFromPending(pending);
 }
 
 // Wrapper em volta do envio para garantir conversa + persistir
@@ -7076,7 +7702,32 @@ async function boot() {
     renderRoute();
 }
 
+// Restaura tarefas pendentes (app fechado a meio da execução):
+// retoma a tarefa e conclui + notifica se o tempo expirou.
+function bootAfterSession() {
+    try {
+        const pending = readPendingTask();
+        if (pending && !agent.running) resumeAgentFromPending(pending);
+    } catch (_) { /* segue */ }
+}
 boot();
+bootAfterSession();
+
+// Continua a tarefa quando o app volta ao primeiro plano (sair/voltar).
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (agent.running) {
+        updateElapsedDisplay();
+        return;
+    }
+    const pending = readPendingTask();
+    if (pending) resumeAgentFromPending(pending);
+});
+window.addEventListener('pageshow', () => {
+    if (agent.running) return;
+    const pending = readPendingTask();
+    if (pending) resumeAgentFromPending(pending);
+});
 
 // Re-renderizar na mudança de sessão
 if (typeof window.supabase !== 'undefined') {
