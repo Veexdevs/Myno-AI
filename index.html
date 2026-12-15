@@ -1409,24 +1409,6 @@
 
         /* ---------- Sidebar ---------- */
 
-        .sidebar-scrim {
-
-            position: fixed;
-
-            inset: 0;
-
-            z-index: 58;
-
-            background: rgba(0, 0, 0, 0.72);
-
-            animation: fadeIn 0.25s ease both;
-        }
-
-        .sidebar-scrim[hidden] {
-
-            display: none;
-        }
-
         .sidebar {
 
             position: fixed;
@@ -1451,7 +1433,7 @@
 
             padding: 1.7rem 1.55rem 1.6rem;
 
-            background: #0E0E10;
+            background: #0A0A0B;
 
             border-radius: 26px;
 
@@ -2402,6 +2384,36 @@
         .kv__k { color: #8E8E93; }
 
         .kv__v { color: #F5F5F7; font-weight: 550; text-align: right; word-break: break-all; }
+
+        /* ---------- Desktop: sidebar fixa (dockada) ---------- */
+
+        @media (min-width: 1024px) {
+
+            .page {
+
+                transition: margin-left 0.34s var(--ease-apple);
+
+            }
+
+            body.sidebar-open .page {
+
+                margin-left: 22.5rem;
+
+            }
+
+            header {
+
+                transition: left 0.34s var(--ease-apple);
+
+            }
+
+            body.sidebar-open header {
+
+                left: 22.5rem;
+
+            }
+
+        }
 
         @media (max-width: 640px) {
 
@@ -3846,10 +3858,6 @@
         </button>
 
     </header>
-
-    <!-- Escurecedor do sidebar -->
-
-    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
 
     <!-- Sidebar: conversas + extensões + conta -->
 
@@ -6209,7 +6217,7 @@ function currentPath() {
 }
 
 function navigate(path) {
-    closeSidebar(true);
+    closeSidebarIfMobile();
     if (isNativeApp) {
         // No app nativo, roteia via hash
         window.location.hash = '#' + path;
@@ -6252,17 +6260,20 @@ function showPage(name) {
 // ---------- Sidebar ----------
 
 const sidebar = document.getElementById('sidebar');
-const sidebarScrim = document.getElementById('sidebar-scrim');
 const menuBtn = document.getElementById('menu-btn');
 
-function openSidebar() {
+const DESKTOP_QUERY = '(min-width: 1024px)';
+const isDesktop = () => Boolean(window.matchMedia && window.matchMedia(DESKTOP_QUERY).matches);
+
+function openSidebar(instant) {
     if (!sidebar) return;
+    document.body.classList.add('sidebar-open');
     sidebar.hidden = false;
-    sidebarScrim.hidden = false;
-    // force reflow then add is-open for transition
-    void sidebar.offsetWidth;
+    if (!instant) {
+        // force reflow then add is-open for transition
+        void sidebar.offsetWidth;
+    }
     sidebar.classList.add('is-open');
-    sidebarScrim.classList.add('is-open');
     sidebar.setAttribute('aria-hidden', 'false');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     sidebarOpen = true;
@@ -6271,20 +6282,23 @@ function openSidebar() {
 
 function closeSidebar(instant) {
     if (!sidebar) return;
+    document.body.classList.remove('sidebar-open');
     sidebar.classList.remove('is-open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     sidebar.setAttribute('aria-hidden', 'true');
     sidebarOpen = false;
     if (instant) {
-        sidebarScrim.hidden = true;
-        sidebarScrim.classList.remove('is-open');
         sidebar.hidden = true;
         return;
     }
     setTimeout(() => {
         sidebar.hidden = true;
-        sidebarScrim.hidden = true;
     }, 320);
+}
+
+// No desktop, o sidebar fica sempre aberto (dockado); só fecha por botão.
+function closeSidebarIfMobile() {
+    if (!isDesktop()) closeSidebar(true);
 }
 
 function toggleSidebar() {
@@ -6870,7 +6884,7 @@ function renderExtensionsPage() {
                 userInput.value = repoContext;
                 autoResizeTextarea(userInput);
                 updateSendButtonState();
-                closeSidebar(true);
+                closeSidebarIfMobile();
                 go('/chat/' + currentConversationId);
                 setTimeout(() => { handleSendMessage({ preventDefault() {} }); }, 350);
             };
@@ -7042,7 +7056,7 @@ function startNewChatFlow() {
     userInput.style.height = 'auto';
     updateSendButtonState();
     userInput.focus({ preventScroll: true });
-    closeSidebar(true);
+    closeSidebarIfMobile();
     navigate('/chat');
     showToast('Nova conversa');
 }
@@ -7081,8 +7095,13 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && sidebarOpen) closeSidebar();
 });
 
-// Escurecedor fecha o sidebar
-document.getElementById('sidebar-scrim')?.addEventListener('click', () => closeSidebar());
+// Desktop: sidebar visível por padrão (dockada). Em mobile, vira uma painel deslizante.
+const sidebarMedia = window.matchMedia ? window.matchMedia(DESKTOP_QUERY) : null;
+if (sidebarMedia && sidebarMedia.matches) openSidebar(true);
+if (sidebarMedia && sidebarMedia.addEventListener) sidebarMedia.addEventListener('change', (e) => {
+    if (e.matches) openSidebar(true);
+    else closeSidebarIfMobile();
+});
 
 window.addEventListener('popstate', renderRoute);
 window.addEventListener('hashchange', renderRoute);
