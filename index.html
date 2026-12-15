@@ -3148,15 +3148,17 @@
 
             max-width: 42rem;
 
-            margin: 0 auto;
+            margin: 0 auto 0.5rem;
 
             background: #161618;
 
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.06);
 
-            border-radius: 20px;
+            border-radius: 24px;
 
-            padding: 0.5rem 1.05rem 0.5rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+
+            padding: 0.55rem 1.05rem 0.55rem;
 
             display: flex;
 
@@ -3167,8 +3169,6 @@
             z-index: 10;
 
             position: relative;
-
-            box-shadow: none;
 
         }
 
@@ -3384,7 +3384,7 @@
 
             color: #A1A1AA;
 
-            padding: 0 0.1rem;
+            padding: 0 0.15rem;
 
         }
 
@@ -3702,17 +3702,19 @@
 
     <!-- Barra Inferior de Controle Visual (Apenas digitação e envio funcionais) -->
 
-    <footer class="relative z-20 px-4 sm:px-6 pb-5 pt-2">
+    <footer class="relative z-20 px-4 sm:px-6 pb-5 pt-2 bg-gradient-to-t from-black via-black to-transparent">
 
         <div class="max-w-2xl mx-auto relative">
 
 
 
-            <!-- Container Único (uma única cor) -->
+            <!-- Container Externo Escuro -->
 
-            <div class="bg-[#161618] rounded-[26px] overflow-hidden px-4 pt-3 pb-3.5 flex flex-col gap-3">
+            <div class="bg-[#161618] rounded-[26px] border border-white/[0.06] shadow-[0_10px_35px_rgba(0,0,0,0.85)] overflow-hidden">
 
-                <div class="flex items-center gap-3 text-[13px] font-serif text-zinc-200 select-none flex-wrap">
+                <!-- Barra de Contexto Visual (chips: acesso / projeto) -->
+
+                <div class="px-4 py-2.5 flex items-center gap-3 text-[13px] font-serif text-zinc-200 select-none flex-wrap">
 
                     <button id="access-btn" type="button" class="access-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="access-menu" aria-label="Acesso do aparelho">
 
@@ -3752,7 +3754,7 @@
 
                 <!-- Cartão Interno Elevado (Input + Barra de Ícones) -->
 
-                <form id="chat-form" onsubmit="handleSendMessage(event)" class="flex flex-col gap-3">
+                <form id="chat-form" onsubmit="handleSendMessage(event)" class="bg-[#232326] rounded-[24px] p-3.5 flex flex-col gap-3 border-t border-white/[0.05]">
 
 
 
