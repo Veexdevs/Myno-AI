@@ -1227,9 +1227,9 @@
 
             bottom: 0;
 
-            width: 19rem;
+            width: 20rem;
 
-            max-width: 86vw;
+            max-width: 90vw;
 
             z-index: 60;
 
@@ -1237,9 +1237,9 @@
 
             flex-direction: column;
 
-            gap: 0.95rem;
+            gap: 1.15rem;
 
-            padding: 1.35rem 1.25rem 1.25rem;
+            padding: 1.55rem 1.5rem 1.45rem;
 
             background: #000000;
 
@@ -1316,11 +1316,11 @@
 
             align-items: center;
 
-            gap: 0.75rem;
+            gap: 0.9rem;
 
             width: 100%;
 
-            padding: 0.68rem 1.05rem 0.68rem 0.62rem;
+            padding: 0.8rem 1.2rem 0.8rem 0.72rem;
 
             border: none;
 
@@ -1330,7 +1330,7 @@
 
             color: #0A0A0C;
 
-            font-size: 0.98rem;
+            font-size: 1.04rem;
 
             font-weight: 650;
 
@@ -1381,16 +1381,16 @@
 
             align-items: center;
 
-            gap: 0.6rem;
+            gap: 0.7rem;
 
-            background: rgba(255, 255, 255, 0.055);
+            background: rgba(255, 255, 255, 0.06);
 
 
             border-radius: 9999px;
 
-            padding: 0.68rem 0.95rem;
+            padding: 0.78rem 1.05rem;
 
-            color: #8E8E93;
+            color: #9A9AA0;
 
             transition: border-color 0.2s ease, background-color 0.2s ease;
         }
@@ -1433,7 +1433,7 @@
 
             flex-direction: column;
 
-            gap: 0.4rem;
+            gap: 0.55rem;
 
             margin: 0 -0.15rem;
             padding-right: 0.15rem;
@@ -1451,9 +1451,9 @@
 
             color: #636366;
 
-            font-size: 0.8rem;
+            font-size: 0.85rem;
 
-            padding: 1.8rem 0.6rem;
+            padding: 2.2rem 0.7rem;
 
             line-height: 1.55;
         }
@@ -1466,15 +1466,15 @@
 
             align-items: center;
 
-            gap: 0.6rem;
+            gap: 0.72rem;
 
             width: 100%;
 
-            padding: 0.62rem 0.55rem;
+            padding: 0.72rem 0.72rem;
 
             border: 1px solid transparent;
 
-            border-radius: 12px;
+            border-radius: 14px;
 
             background: transparent;
 
@@ -1507,7 +1507,7 @@
 
             position: absolute;
 
-            left: -1.25rem;
+            left: -1.35rem;
 
             top: 50%;
 
@@ -1533,9 +1533,9 @@
 
         .chat-item__title {
 
-            font-size: 0.9rem;
+            font-size: 0.94rem;
 
-            font-weight: 600;
+            font-weight: 650;
 
             letter-spacing: -0.005em;
 
@@ -1556,7 +1556,7 @@
 
             color: #62626A;
 
-            margin-top: 0.18rem;
+            margin-top: 0.24rem;
             letter-spacing: 0.01em;
         }
 
@@ -1609,9 +1609,11 @@
 
         .chat-item__iconbtn {
 
-            width: 26px;
+            width: 30px;
 
-            height: 26px;
+            height: 30px;
+
+            border-radius: 9px;
 
             border: none;
 
@@ -1646,28 +1648,28 @@
         .sidebar-section {
 
 
-            padding-top: 0.85rem;
+            padding-top: 1.1rem;
 
             display: flex;
 
             flex-direction: column;
 
-            gap: 0.18rem;
+            gap: 0.28rem;
         }
 
         .sidebar-section__label {
 
-            font-size: 0.6rem;
+            font-size: 0.65rem;
 
-            letter-spacing: 0.18em;
+            letter-spacing: 0.2em;
 
             text-transform: uppercase;
 
             color: #636366;
 
-            font-weight: 650;
+            font-weight: 700;
 
-            padding: 0 0.2rem 0.42rem;
+            padding: 0 0.35rem 0.55rem;
         }
 
         .sidebar-item {
@@ -1676,13 +1678,13 @@
 
             align-items: center;
 
-            gap: 0.7rem;
+            gap: 0.8rem;
 
             width: 100%;
 
-            padding: 0.58rem 0.25rem;
+            padding: 0.72rem 0.5rem;
 
-            border-radius: 10px;
+            border-radius: 12px;
 
             background: transparent;
 
@@ -1690,7 +1692,9 @@
 
             color: #E4E4E7;
 
-            font-size: 0.88rem;
+            font-size: 0.92rem;
+
+            font-weight: 550;
 
             text-decoration: none;
 
@@ -1730,9 +1734,9 @@
 
             flex-shrink: 0;
 
-            width: 1.05rem;
+            width: 1.15rem;
 
-            height: 1.05rem;
+            height: 1.15rem;
 
             transition: color 0.15s ease;
         }
@@ -3059,6 +3063,169 @@
         .settings-radio.is-active { border-color: #FFFFFF; color: #FFFFFF; background: rgba(255, 255, 255, 0.10); }
 
         .settings-radio.is-active svg { color: #FFFFFF; }
+
+        /* ---------- Configurações: cabeçalho de perfil + barras ---------- */
+
+        .settings-profile {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 1.05rem;
+
+            padding: 1.05rem;
+
+            background: #141416;
+
+            border-radius: 22px;
+        }
+
+        .settings-profile__texts {
+
+            flex: 1 1 auto;
+
+            min-width: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.3rem;
+        }
+
+        .settings-profile__name {
+
+            font-size: 1.02rem;
+
+            font-weight: 650;
+
+            color: #FFFFFF;
+
+            letter-spacing: -0.01em;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .settings-profile__edit {
+
+            align-self: flex-start;
+
+            padding: 0;
+
+            background: transparent;
+
+            border: none;
+
+            color: #8E8E93;
+
+            font-size: 0.76rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            letter-spacing: 0.01em;
+
+            transition: color 0.15s ease;
+        }
+
+        .settings-profile__edit:hover { color: #E4E4E7; text-decoration: underline; text-underline-offset: 3px; }
+
+        .settings-bars {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.55rem;
+        }
+
+        .settings-bar {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.85rem;
+
+            width: 100%;
+
+            padding: 0.92rem 1.05rem;
+
+            border: none;
+
+            border-radius: 18px;
+
+            background: #1A1A1D;
+
+            color: #E4E4E7;
+
+            font-family: inherit;
+
+            font-size: 0.93rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            transition: background-color 0.2s ease, transform 0.18s var(--ease-spring), color 0.15s ease;
+        }
+
+        .settings-bar:hover { background: #232326; color: #FFFFFF; transform: translateX(4px); }
+
+        .settings-bar:active { transform: translateX(2px) scale(0.99); }
+
+        .settings-bar__icon {
+
+            width: 2.4rem;
+
+            height: 2.4rem;
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .settings-bar__icon svg { width: 1.1rem; height: 1.1rem; color: #D4D4D8; }
+
+        .settings-bar__label {
+
+            flex: 1 1 auto;
+
+            min-width: 0;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .settings-bar__chev {
+
+            color: #52525B;
+
+            width: 1rem;
+
+            height: 1rem;
+
+            flex-shrink: 0;
+        }
 
         .settings-logout { margin-top: 0.35rem; }
 
@@ -5737,7 +5904,7 @@ function parseRoute(p) {
     const segs = String(p || '/').split('?')[0].split('#')[0].split('/').filter(Boolean);
     if (!segs.length) return { name: 'chat', id: null };
     if (segs[0] === 'login') return { name: 'login' };
-    if (segs[0] === 'settings') return { name: 'settings' };
+    if (segs[0] === 'settings') return { name: 'settings', section: segs[1] || null };
     if (segs[0] === 'account') return { name: 'account' };
     if (segs[0] === 'extensions') return { name: 'extensions' };
     if (segs[0] === 'share' && segs[1]) return { name: 'share', token: segs[1] };
@@ -6529,7 +6696,7 @@ function renderRoute() {
     } else if (route.name === 'login') {
         renderLoginPage();
     } else if (route.name === 'settings') {
-        renderSettingsPage();
+        renderSettingsPage(route.section || null);
     } else if (route.name === 'account') {
         go('/settings');
         return;
@@ -7927,6 +8094,7 @@ const I18N = {
         'settings.about': 'Sobre',
         'settings.aboutDesc': 'Myno AI v1.0.0 — chat local e privado. Este app nunca envia suas conversas para nenhum servidor externo, exceto para a nuvem da conta (Supabase) se você fizer login.',
         'settings.repo': 'Ver repositório',
+        'settings.editAccount': 'Editar conta',
         'settings.logout': 'Sair da conta',
         'settings.logoutGuest': 'Você está em modo visitante — nada a sair.',
         'settings.logoutToast': 'Sessão encerrada.',
@@ -7993,6 +8161,7 @@ const I18N = {
         'settings.about': 'About',
         'settings.aboutDesc': 'Myno AI v1.0.0 — local and private chat. This app never sends your conversations to any external server, except to your account cloud (Supabase) if you sign in.',
         'settings.repo': 'View repository',
+        'settings.editAccount': 'Edit account',
         'settings.logout': 'Sign out',
         'settings.logoutGuest': 'You are in guest mode — nothing to sign out of.',
         'settings.logoutToast': 'Session ended.',
@@ -8328,18 +8497,148 @@ function extensionsCardHTML(pat) {
     `;
 }
 
-function renderSettingsPage() {
+// ---------- Configurações ----------
+
+let currentSettingsSection = null;
+
+const SETTINGS_SECTIONS = [
+    { id: 'conta',    icon: 'user-cog',            key: 'settings.account' },
+    { id: 'extensions', icon: 'git-branch',         key: 'settings.extensions' },
+    { id: 'access',   icon: 'sliders-horizontal',   key: 'settings.accessTitle' },
+    { id: 'idioma',   icon: 'languages',            key: 'settings.language' },
+    { id: 'sobre',    icon: 'info',                 key: 'settings.about' }
+];
+
+function settingsSectionTitle(id) {
+    const s = SETTINGS_SECTIONS.find((x) => x.id === id);
+    return s ? t(s.key) : '';
+}
+
+function settingsProfileHTML(avatarHtml, name, lang) {
+    const email = currentSession && currentSession.user ? (currentSession.user.email || null) : null;
+    return `
+        <div class="settings-profile">
+            ${avatarHtml}
+            <div class="settings-profile__texts">
+                <div class="settings-profile__name">${escapeHTML(name)}</div>
+                <button type="button" class="settings-profile__edit" id="settings-edit-account-btn">${t('settings.editAccount')}</button>
+            </div>
+        </div>`;
+}
+
+function settingsBarsHTML() {
+    return `
+        <div class="settings-bars" role="list">
+            ${SETTINGS_SECTIONS.map((s) => `
+                <button type="button" class="settings-bar" role="listitem" data-section="${s.id}">
+                    <span class="settings-bar__icon"><i data-lucide="${s.icon}"></i></span>
+                    <span class="settings-bar__label">${t(s.key)}</span>
+                    <i data-lucide="chevron-right" class="settings-bar__chev"></i>
+                </button>
+            `).join('')}
+        </div>`;
+}
+
+function settingsAccountSectionHTML(avatarHtml, name, lang, email, since) {
+    const avatarSession = currentSession && currentSession.user ? (currentSession.user.user_metadata && currentSession.user.user_metadata.avatar_url) : null;
+    return `
+        <section class="page-card settings-section">
+            <h3><i data-lucide="user-cog"></i> ${t('settings.account')}</h3>
+            <div class="settings-row" style="margin-bottom: 0.85rem;">
+                ${avatarHtml}
+                <div class="settings-row__texts">
+                    <div style="font-weight: 650; font-size: 0.96rem; color: #FFFFFF;">${escapeHTML(name)}</div>
+                    <div style="font-size: 0.74rem; color: #8E8E93;">${email ? escapeHTML(email) : (lang === 'en' ? 'Guest session' : 'Sessão de visitante')}</div>
+                    <button type="button" id="settings-avatar-btn" class="btn-ghost settings-avatar-btn" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.75rem; font-size: 0.76rem;">
+                        <i data-lucide="camera" class="w-4 h-4"></i> ${t('settings.changePhoto')}
+                    </button>
+                    <input type="file" id="settings-avatar-picker" accept="image/*" hidden>
+                </div>
+            </div>
+            <label class="field">
+                <span style="font-size: 0.72rem; color: #8E8E93; font-weight: 550;">${t('settings.nameField')}</span>
+                <input id="settings-name-input" type="text" maxlength="60" value="${escapeHTML(name)}" placeholder="${lang === 'en' ? 'Your name' : 'Seu nome'}" style="margin-top: 0.4rem;">
+            </label>
+            <div class="settings-row" style="margin-top: 0.85rem;">
+                <button type="button" id="settings-save-profile" class="btn-primary" style="flex: 1 1 auto;">${t('settings.saveProfile')}</button>
+            </div>
+            ${since ? `<div class="kv" style="margin-top: 0.85rem;"><span class="kv__k">${lang === 'en' ? 'Member since' : 'Membro desde'}</span><span class="kv__v">${escapeHTML(since)}</span></div>` : ''}
+        </section>`;
+}
+
+function settingsExtensionsSectionHTML(pat) {
+    return `
+        <section class="page-card settings-section">
+            <h3><i data-lucide="git-branch"></i> ${t('settings.extensions')}</h3>
+            <p style="margin-bottom: 0.8rem;">${t('settings.extensionsDesc')}</p>
+            ${extensionsCardHTML(pat)}
+        </section>`;
+}
+
+function settingsAccessSectionHTML(permissionRows) {
+    return `
+        <section class="page-card settings-section">
+            <h3><i data-lucide="sliders-horizontal"></i> ${t('settings.accessTitle')}</h3>
+            <p style="margin-bottom: 0.6rem;">${t('settings.accessDesc')}</p>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.9rem;" role="radiogroup" aria-label="${t('settings.accessTitle')}">
+                ${[['none', 'lock', t('settings.accessNone')], ['access', 'cloud', t('settings.accessAccess')], ['full', 'triangle-alert', t('settings.accessFull')]].map(([lv, icon, label]) => `
+                    <button type="button" class="sidebar-item settings-access-${lv} ${accessLevel === lv ? 'is-active' : ''}" data-level="${lv}" role="radio" aria-checked="${accessLevel === lv ? 'true' : 'false'}">
+                        <i data-lucide="${icon}" class="w-4 h-4"></i>
+                        <span class="sidebar-item__label">${label}</span>
+                    </button>
+                `).join('')}
+            </div>
+            <h3 style="margin-top: 0.4rem;"><i data-lucide="bell"></i> ${t('settings.permissionsTitle')}</h3>
+            <p style="margin-top: 0.3rem; margin-bottom: 0.55rem;">${t('settings.permissionsDesc')}</p>
+            <div class="settings-grid">
+                ${permissionRows}
+            </div>
+            <div class="settings-row" style="margin-top: 0.75rem;">
+                <button type="button" id="settings-permissions-btn" class="btn-ghost" style="flex: 1 1 auto; justify-content: center;"><i data-lucide="bell" class="w-4 h-4"></i> ${t('settings.requestPermissions')}</button>
+            </div>
+        </section>`;
+}
+
+function settingsLanguageSectionHTML(lang) {
+    return `
+        <section class="page-card settings-section">
+            <h3><i data-lucide="languages"></i> ${t('settings.language')}</h3>
+            <p style="margin: 0.3rem 0 0.6rem;">${t('settings.languageDesc')}</p>
+            <div class="settings-radios" role="radiogroup" aria-label="${t('settings.language')}">
+                <button type="button" class="settings-radio ${lang === 'pt' ? 'is-active' : ''}" role="radio" aria-checked="${lang === 'pt' ? 'true' : 'false'}" data-lang="pt">
+                    <i data-lucide="check" class="w-4 h-4"></i> Português (Brasil)
+                </button>
+                <button type="button" class="settings-radio ${lang === 'en' ? 'is-active' : ''}" role="radio" aria-checked="${lang === 'en' ? 'true' : 'false'}" data-lang="en">
+                    <i data-lucide="check" class="w-4 h-4"></i> English
+                </button>
+            </div>
+        </section>`;
+}
+
+function settingsAboutSectionHTML() {
+    return `
+        <section class="page-card settings-section">
+            <h3><i data-lucide="info"></i> ${t('settings.about')}</h3>
+            <p style="margin-bottom: 0.6rem;">${t('settings.aboutDesc')}</p>
+            <a class="back-link" href="https://github.com/Veexdevs/Myno-AI" target="_blank" rel="noopener noreferrer"><i data-lucide="git-branch" class="w-4 h-4"></i> ${t('settings.repo')}</a>
+        </section>`;
+}
+
+function renderSettingsPage(sectionOverride) {
     const page = document.getElementById('page-settings');
     if (!page) return;
 
+    const currentSection = sectionOverride !== undefined ? sectionOverride : currentSettingsSection;
+    currentSettingsSection = currentSection;
+
     const pat = localStorage.getItem(LS_PAT);
-    const profile = loadProfile();
     const name = getDisplayName();
     const avatarUrl = avatarDataUrl();
     const avatarSession = currentSession && currentSession.user ? (currentSession.user.user_metadata && currentSession.user.user_metadata.avatar_url) : null;
     const initial = profileInitial();
     const email = currentSession && currentSession.user ? (currentSession.user.email || null) : null;
     const since = currentSession && currentSession.user ? (currentSession.user.created_at ? new Date(currentSession.user.created_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : null) : null;
+    const lang = currentLang();
 
     const avatarHtml = (avatarUrl || avatarSession)
         ? '<img class="profile-avatar" src="' + escapeHTML(avatarUrl || avatarSession) + '" alt="' + escapeHTML(name) + '">'
@@ -8355,164 +8654,129 @@ function renderSettingsPage() {
         `;
     }).join('');
 
-    const lang = currentLang();
+    if (!currentSection) {
+        // Landing: perfil + barras de seção
+        page.innerHTML = `
+            <div class="page-inner" style="max-width: 40rem;">
+                ${settingsProfileHTML(avatarHtml, name, lang)}
+                ${settingsBarsHTML()}
+                <button type="button" id="settings-logout-btn" class="btn-danger btn-block settings-logout"><i data-lucide="log-out" class="w-4 h-4"></i> ${t('settings.logout')}</button>
+            </div>
+        `;
+    } else {
+        // Sub-seção: apenas esta parte, com voltar
+        const backLabel = lang === 'en' ? 'Back' : 'Voltar';
+        const section = currentSection;
+        const sectionHTML = {
+            conta: settingsAccountSectionHTML(avatarHtml, name, lang, email, since),
+            extensions: settingsExtensionsSectionHTML(pat),
+            access: settingsAccessSectionHTML(permissionRows),
+            idioma: settingsLanguageSectionHTML(lang),
+            sobre: settingsAboutSectionHTML()
+        }[section] || '';
+        page.innerHTML = `
+            <div class="page-inner" style="max-width: 40rem;">
+                <a href="/settings" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> ${backLabel}</a>
+                <h1 class="page-title">${escapeHTML(settingsSectionTitle(section))}</h1>
+                ${sectionHTML}
+            </div>
+        `;
+        currentSettingsSection = section;
+    }
 
-    page.innerHTML = `
-        <div class="page-inner" style="max-width: 40rem;">
-            <a href="/" class="back-link" style="align-self: flex-start;"><i data-lucide="arrow-left" class="w-4 h-4"></i> ${lang === 'en' ? 'Back' : 'Voltar'}</a>
-            <h1 class="page-title">${t('settings.title')}</h1>
-            <p class="page-subtitle">${t('settings.subtitle')}</p>
-
-            <!-- Conta -->
-            <section class="page-card settings-section">
-                <h3><i data-lucide="user-cog"></i> ${t('settings.account')}</h3>
-                <div class="settings-row" style="margin-bottom: 0.85rem;">
-                    ${avatarHtml}
-                    <div class="settings-row__texts">
-                        <div style="font-weight: 650; font-size: 0.96rem; color: #FFFFFF;">${escapeHTML(name)}</div>
-                        <div style="font-size: 0.74rem; color: #8E8E93;">${email ? escapeHTML(email) : (lang === 'en' ? 'Guest session' : 'Sessão de visitante')}</div>
-                        <button type="button" id="settings-avatar-btn" class="btn-ghost settings-avatar-btn" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.75rem; font-size: 0.76rem;">
-                            <i data-lucide="camera" class="w-4 h-4"></i> ${t('settings.changePhoto')}
-                        </button>
-                        <input type="file" id="settings-avatar-picker" accept="image/*" hidden>
-                    </div>
-                </div>
-                <label class="field">
-                    <span style="font-size: 0.72rem; color: #8E8E93; font-weight: 550;">${t('settings.nameField')}</span>
-                    <input id="settings-name-input" type="text" maxlength="60" value="${escapeHTML(name)}" placeholder="${lang === 'en' ? 'Your name' : 'Seu nome'}" style="margin-top: 0.4rem;">
-                </label>
-                <div class="settings-row" style="margin-top: 0.85rem;">
-                    <button type="button" id="settings-save-profile" class="btn-primary" style="flex: 1 1 auto;">${t('settings.saveProfile')}</button>
-                </div>
-                ${since ? `<div class="kv" style="margin-top: 0.85rem;"><span class="kv__k">${lang === 'en' ? 'Member since' : 'Membro desde'}</span><span class="kv__v">${escapeHTML(since)}</span></div>` : ''}
-            </section>
-
-            <!-- Extensões -->
-            <section class="page-card settings-section">
-                <h3><i data-lucide="git-branch"></i> ${t('settings.extensions')}</h3>
-                <p style="margin-bottom: 0.8rem;">${t('settings.extensionsDesc')}</p>
-                ${extensionsCardHTML(pat)}
-            </section>
-
-            <!-- Acesso e Permissões -->
-            <section class="page-card settings-section">
-                <h3><i data-lucide="sliders-horizontal"></i> ${t('settings.accessTitle')}</h3>
-                <p style="margin-bottom: 0.6rem;">${t('settings.accessDesc')}</p>
-                <div style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.9rem;" role="radiogroup" aria-label="${t('settings.accessTitle')}">
-                    ${[['none', 'lock', t('settings.accessNone')], ['access', 'cloud', t('settings.accessAccess')], ['full', 'triangle-alert', t('settings.accessFull')]].map(([lv, icon, label]) => `
-                        <button type="button" class="sidebar-item settings-access-${lv} ${accessLevel === lv ? 'is-active' : ''}" data-level="${lv}" role="radio" aria-checked="${accessLevel === lv ? 'true' : 'false'}">
-                            <i data-lucide="${icon}" class="w-4 h-4"></i>
-                            <span class="sidebar-item__label">${label}</span>
-                        </button>
-                    `).join('')}
-                </div>
-                <h3 style="margin-top: 0.4rem;"><i data-lucide="bell"></i> ${t('settings.permissionsTitle')}</h3>
-                <p style="margin-top: 0.3rem; margin-bottom: 0.55rem;">${t('settings.permissionsDesc')}</p>
-                <div class="settings-grid">
-                    ${permissionRows}
-                </div>
-                <div class="settings-row" style="margin-top: 0.75rem;">
-                    <button type="button" id="settings-permissions-btn" class="btn-ghost" style="flex: 1 1 auto; justify-content: center;"><i data-lucide="bell" class="w-4 h-4"></i> ${t('settings.requestPermissions')}</button>
-                </div>
-            </section>
-
-            <!-- Idioma -->
-            <section class="page-card settings-section">
-                <h3><i data-lucide="languages"></i> ${t('settings.language')}</h3>
-                <p style="margin: 0.3rem 0 0.6rem;">${t('settings.languageDesc')}</p>
-                <div class="settings-radios" role="radiogroup" aria-label="${t('settings.language')}">
-                    <button type="button" class="settings-radio ${lang === 'pt' ? 'is-active' : ''}" role="radio" aria-checked="${lang === 'pt' ? 'true' : 'false'}" data-lang="pt">
-                        <i data-lucide="check" class="w-4 h-4"></i> Português (Brasil)
-                    </button>
-                    <button type="button" class="settings-radio ${lang === 'en' ? 'is-active' : ''}" role="radio" aria-checked="${lang === 'en' ? 'true' : 'false'}" data-lang="en">
-                        <i data-lucide="check" class="w-4 h-4"></i> English
-                    </button>
-                </div>
-            </section>
-
-            <!-- Sobre -->
-            <section class="page-card settings-section">
-                <h3><i data-lucide="info"></i> ${t('settings.about')}</h3>
-                <p style="margin-bottom: 0.6rem;">${t('settings.aboutDesc')}</p>
-                <a class="back-link" href="https://github.com/Veexdevs/Myno-AI" target="_blank" rel="noopener noreferrer"><i data-lucide="git-branch" class="w-4 h-4"></i> ${t('settings.repo')}</a>
-            </section>
-
-            <!-- Sair -->
-            <button type="button" id="settings-logout-btn" class="btn-danger btn-block settings-logout"><i data-lucide="log-out" class="w-4 h-4"></i> ${t('settings.logout')}</button>
-
-        </div>
-    `;
     lucide.createIcons();
 
-    // Access radios
-    page.querySelectorAll('.settings-access-none, .settings-access-access, .settings-access-full').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            selectAccessLevel(btn.getAttribute('data-level'));
-            renderSettingsPage();
+    // ---------- Wires (landing) ----------
+    if (!currentSection) {
+        page.querySelectorAll('.settings-bar').forEach((bar) => {
+            bar.addEventListener('click', () => {
+                const target = bar.getAttribute('data-section');
+                currentSettingsSection = target;
+                navigate('/settings/' + target);
+            });
         });
-    });
 
-    // Profile save + avatar picker
-    const avatarPicker = document.getElementById('settings-avatar-picker');
-    const avatarBtn = document.getElementById('settings-avatar-btn');
-    if (avatarPicker && avatarBtn) {
-        avatarBtn.addEventListener('click', () => avatarPicker.click());
-        avatarPicker.addEventListener('change', () => {
-            const file = avatarPicker.files && avatarPicker.files[0];
-            if (!file || !file.type.startsWith('image/')) { showToast(t('settings.avatarTitle'), true); return; }
-            if (file.size > 3 * 1024 * 1024) { showToast('Imagem grande — escolha uma foto de até 3 MB.', true); avatarPicker.value = ''; return; }
-            const reader = new FileReader();
-            reader.onload = () => {
+        const editBtn = document.getElementById('settings-edit-account-btn');
+        if (editBtn) editBtn.addEventListener('click', () => {
+            currentSettingsSection = 'conta';
+            navigate('/settings/conta');
+        });
+
+        const logout = document.getElementById('settings-logout-btn');
+        if (logout) logout.addEventListener('click', () => {
+            if (currentSession) { signOut(); return; }
+            showToast(t('settings.logoutGuest'), true);
+        });
+    } else {
+        // ---------- Wires (sub-seção) ----------
+        if (currentSection === 'conta') {
+            // Access radios (não existem aqui, guardado aqui)
+            const avatarPicker = document.getElementById('settings-avatar-picker');
+            const avatarBtn = document.getElementById('settings-avatar-btn');
+            if (avatarPicker && avatarBtn) {
+                avatarBtn.addEventListener('click', () => avatarPicker.click());
+                avatarPicker.addEventListener('change', () => {
+                    const file = avatarPicker.files && avatarPicker.files[0];
+                    if (!file || !file.type.startsWith('image/')) { showToast(t('settings.avatarTitle'), true); return; }
+                    if (file.size > 3 * 1024 * 1024) { showToast('Imagem grande — escolha uma foto de até 3 MB.', true); avatarPicker.value = ''; return; }
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const p = loadProfile();
+                        p.avatarUrl = String(reader.result || '');
+                        saveProfile(p);
+                        renderUserChip();
+                        renderSettingsPage();
+                        showToast(t('settings.savedToast'));
+                    };
+                    reader.readAsDataURL(file);
+                    avatarPicker.value = '';
+                });
+            }
+
+            const saveBtn = document.getElementById('settings-save-profile');
+            if (saveBtn) saveBtn.addEventListener('click', () => {
+                const input = document.getElementById('settings-name-input');
                 const p = loadProfile();
-                p.avatarUrl = String(reader.result || '');
+                p.name = String((input && input.value) || '').trim().slice(0, 60);
                 saveProfile(p);
                 renderUserChip();
                 renderSettingsPage();
                 showToast(t('settings.savedToast'));
-            };
-            reader.readAsDataURL(file);
-            avatarPicker.value = '';
-        });
-    }
-
-    const saveBtn = document.getElementById('settings-save-profile');
-    if (saveBtn) saveBtn.addEventListener('click', () => {
-        const input = document.getElementById('settings-name-input');
-        const p = loadProfile();
-        p.name = String((input && input.value) || '').trim().slice(0, 60);
-        saveProfile(p);
-        renderUserChip();
-        renderSettingsPage();
-        showToast(t('settings.savedToast'));
-    });
-
-    // Permissions
-    const permBtn = document.getElementById('settings-permissions-btn');
-    if (permBtn) permBtn.addEventListener('click', async () => {
-        permBtn.disabled = true;
-        permBtn.innerHTML = '<i data-lucide="bell" class="w-4 h-4"></i> ' + t('settings.permissionsLoading');
-        lucide.createIcons();
-        try {
-            devicePermissionResults = await requestDevicePermissionsForSettings();
-        } catch (_) {
-            devicePermissionResults = {};
+            });
         }
-        renderSettingsPage();
-        showToast(t('settings.permissionsUpdated'));
-    });
 
-    // Language
-    page.querySelectorAll('.settings-radio').forEach((btn) => {
-        btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
-    });
+        if (currentSection === 'access') {
+            page.querySelectorAll('.settings-access-none, .settings-access-access, .settings-access-full').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    selectAccessLevel(btn.getAttribute('data-level'));
+                    renderSettingsPage();
+                });
+            });
 
-    // Logout
-    const logout = document.getElementById('settings-logout-btn');
-    if (logout) logout.addEventListener('click', () => {
-        if (currentSession) { signOut(); return; }
-        showToast(t('settings.logoutGuest'), true);
-    });
+            const permBtn = document.getElementById('settings-permissions-btn');
+            if (permBtn) permBtn.addEventListener('click', async () => {
+                permBtn.disabled = true;
+                permBtn.innerHTML = '<i data-lucide="bell" class="w-4 h-4"></i> ' + t('settings.permissionsLoading');
+                lucide.createIcons();
+                try {
+                    devicePermissionResults = await requestDevicePermissionsForSettings();
+                } catch (_) {
+                    devicePermissionResults = {};
+                }
+                renderSettingsPage();
+                showToast(t('settings.permissionsUpdated'));
+            });
+        }
+
+        if (currentSection === 'idioma') {
+            page.querySelectorAll('.settings-radio').forEach((btn) => {
+                btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
+            });
+        }
+    }
 }
+
+
 
 // ---------- Inicialização ----------
 
