@@ -1016,6 +1016,216 @@
         }
 
 
+        /* ---------- Modal de atualização ---------- */
+
+        .update-backdrop {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 120;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 1.5rem;
+
+        }
+
+        .update-backdrop[hidden] {
+
+            display: none;
+
+        }
+
+        .update-backdrop__scrim {
+
+            position: absolute;
+
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.55);
+
+            backdrop-filter: blur(2px);
+
+            -webkit-backdrop-filter: blur(2px);
+
+            animation: fadeIn 0.25s ease both;
+        }
+
+        .update-modal {
+
+            position: relative;
+
+            z-index: 1;
+
+            width: min(23rem, 100%);
+
+            background: #141416;
+
+            border-radius: 22px;
+
+            padding: 1.7rem 1.6rem 1.6rem;
+
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+
+            text-align: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            animation: updateModalIn 0.3s var(--ease-spring) both;
+        }
+
+        @keyframes updateModalIn {
+
+            from { opacity: 0; transform: translateY(16px) scale(0.96); }
+
+            to { opacity: 1; transform: none; }
+
+        }
+
+        .update-modal__icon {
+
+            width: 2.9rem;
+
+            height: 2.9rem;
+
+            border-radius: 9999px;
+
+            background: #F5F5F7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 0.95rem;
+        }
+
+        .update-modal__icon svg { width: 1.35rem; height: 1.35rem; color: #0A0A0C; }
+
+        .update-modal__title {
+
+            font-family: 'Source Serif 4', Georgia, serif;
+
+            font-size: 1.15rem;
+
+            font-weight: 650;
+
+            color: #FFFFFF;
+
+            letter-spacing: -0.01em;
+
+            margin: 0 0 0.4rem;
+        }
+
+        .update-modal__version {
+
+            font-size: 0.72rem;
+
+            letter-spacing: 0.16em;
+
+            text-transform: uppercase;
+
+            color: #F5F5F7;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border-radius: 9999px;
+
+            padding: 0.26rem 0.8rem;
+
+            margin: 0 0 0.85rem;
+        }
+
+        .update-modal__version:empty { display: none; }
+
+        .update-modal__desc {
+
+            font-size: 0.85rem;
+
+            line-height: 1.55;
+
+            color: #8E8E93;
+
+            margin: 0 0 1.3rem;
+
+            max-width: 19rem;
+        }
+
+        .update-modal__actions {
+
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.55rem;
+        }
+
+        .update-modal__now {
+
+            width: 100%;
+
+            padding: 0.75rem 1rem;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: #F5F5F7;
+
+            color: #0A0A0C;
+
+            font-size: 0.92rem;
+
+            font-weight: 650;
+
+            cursor: pointer;
+
+            transition: transform 0.18s var(--ease-spring), background-color 0.2s ease;
+        }
+
+        .update-modal__now:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+        .update-modal__now:active { transform: scale(0.97); }
+
+        .update-modal__later {
+
+            width: 100%;
+
+            padding: 0.7rem 1rem;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: transparent;
+
+            color: #B8B8BE;
+
+            font-size: 0.85rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .update-modal__later:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+
+
         /* ========================================================================
            SPA: páginas, sidebar e cartões
         ======================================================================== */
@@ -1241,13 +1451,13 @@
 
             padding: 1.7rem 1.55rem 1.6rem;
 
-            background: #161618;
+            background: #121214;
 
             border-radius: 26px;
 
             box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
 
-            overflow-y: auto;
+            overflow: hidden;
 
             transform: translateX(-1.5rem) scale(0.97);
 
@@ -1270,12 +1480,6 @@
 
             visibility: visible;
         }
-
-        .sidebar::-webkit-scrollbar { width: 4px; }
-
-        .sidebar::-webkit-scrollbar-track { background: transparent; }
-
-        .sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 4px; }
 
         .sidebar[hidden] {
 
@@ -1449,9 +1653,12 @@
 
             flex: 1 1 auto;
 
-            min-height: 2rem;
+            min-height: 0;
+
+            flex-shrink: 1;
 
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
 
             display: flex;
 
@@ -3718,39 +3925,13 @@
 
         </div>
 
-        <div class="sidebar-section">
-
-            <div class="sidebar-section__label" data-i18n="sidebar.general">Geral</div>
-
-            <button type="button" id="sidebar-update-btn" class="sidebar-item">
-
-                <span class="sidebar-item__icon"><i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.8]"></i></span>
-
-                <span class="sidebar-item__label" data-i18n="sidebar.update">Verificar atualização</span>
-
-                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
-
-            </button>
-
-            <button type="button" id="sidebar-about-btn" class="sidebar-item">
-
-                <span class="sidebar-item__icon"><i data-lucide="info" class="w-4 h-4 stroke-[1.8]"></i></span>
-
-                <span class="sidebar-item__label" data-i18n="sidebar.about">Sobre o Myno AI</span>
-
-                <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
-
-            </button>
-
-        </div>
-
         <div class="sidebar-section sidebar-section--account">
 
-            <div class="sidebar-section__label" data-i18n="sidebar.settings">Configurações</div>
-
-            <a href="/settings" id="sidebar-settings-link" class="sidebar-item" aria-label="Minha conta">
+            <a href="/settings" id="sidebar-settings-link" class="sidebar-item" aria-label="Configurações">
 
                 <span class="sidebar-account-avatar" id="sidebar-account-avatar" title="Minha conta"><i data-lucide="user"></i></span>
+
+                <span class="sidebar-item__label" data-i18n="sidebar.settings">Configurações</span>
 
                 <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.8] sidebar-item__chev"></i>
 
@@ -4172,6 +4353,35 @@
         <div class="popover-menu__footer" id="project-menu-empty" hidden>
 
             <div class="popover-menu__note">Nenhum projeto criado ainda. Crie o primeiro acima ou use a barra lateral.</div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Modal de atualização (botão "atualizar agora" / "deixar pra depois") -->
+
+    <div id="update-modal" class="update-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+
+        <div class="update-backdrop__scrim" aria-hidden="true"></div>
+
+        <div class="update-modal">
+
+            <div class="update-modal__icon" aria-hidden="true"><i data-lucide="arrow-up-circle" class="w-6 h-6"></i></div>
+
+            <h2 id="update-modal-title" class="update-modal__title" data-i18n="update.title">Atualização disponível</h2>
+
+            <p class="update-modal__version" id="update-modal-version"></p>
+
+            <p class="update-modal__desc"><span data-i18n="update.desc">Uma nova versão está pronta. Instale agora ou deixe para depois?</span></p>
+
+            <div class="update-modal__actions">
+
+                <button type="button" id="update-now-btn" class="update-modal__now" data-i18n="update.now">Atualizar agora</button>
+
+                <button type="button" id="update-later-btn" class="update-modal__later" data-i18n="update.later">Deixar pra depois</button>
+
+            </div>
 
         </div>
 
@@ -5591,58 +5801,78 @@
         }
 
 
-        // ---------- Atualização / Sobre ----------
+        // ---------- Atualização ----------
 
-        function showAboutToast() {
+        // Quando uma nova versão é detectada, mostra um modal pedindo
+        // para atualizar agora ou deixar para depois. Deixar pra depois
+        // não persiste nada: toda vez que o app abre, o aviso volta.
 
-            showToast('Myno AI — chat local, 100% privado — v1.0.0');
+        let pendingUpdateResult = null;
 
-        }
+        function showUpdateModal(result) {
 
+            if (!result || !result.available) return;
 
-        function checkUpdatesNow() {
+            pendingUpdateResult = result;
 
-            if (window.Native && window.Native.isNative()) {
+            const modal = document.getElementById('update-modal');
 
-                if (window.Native.isDesktopNative()) {
+            const versionEl = document.getElementById('update-modal-version');
 
-                    window.Native.checkForUpdates().then((result) => {
+            if (modal) {
 
-                        if (!result || !result.available) {
+                if (versionEl) versionEl.textContent = result.version ? 'v' + result.version : '';
 
-                            showToast('Você está na versão mais recente.');
-
-                            return;
-
-                        }
-
-                        showToast('Nova versão ' + result.version + ' disponível.');
-
-                        window.Native.confirmNative('Deseja atualizar para a versão ' + result.version + ' agora?', 'Atualização disponível').then((ok) => {
-
-                            if (!ok) return;
-
-                            showToast('Baixando atualização…');
-
-                            result.install().then(() => {}).catch(() => { showToast('Não foi possível instalar a atualização. Tente depois.', true); });
-
-                        });
-
-                    }).catch(() => showToast('Não foi possível verificar atualizações.', true));
-
-                    return;
-
-                }
-
-                showToast('Atualizações chegam pelo GitHub Releases — confira a página de Releases.');
-
-                return;
+                modal.hidden = false;
 
             }
 
-            showToast('Atualizações automáticas no app desktop. No navegador, o site é sempre a versão mais nova.');
+        }
+
+        function hideUpdateModal() {
+
+            const modal = document.getElementById('update-modal');
+
+            if (modal) modal.hidden = true;
+
+            pendingUpdateResult = null;
 
         }
+
+        function installPendingUpdate() {
+
+            const result = pendingUpdateResult;
+
+            hideUpdateModal();
+
+            if (!result || typeof result.install !== 'function') return;
+
+            showToast('Baixando atualização…');
+
+            result.install().then(() => {}).catch(() => { showToast('Não foi possível instalar a atualização. Tente depois.', true); });
+
+        }
+
+        function wireUpdateModal() {
+
+            const nowBtn = document.getElementById('update-now-btn');
+
+            const laterBtn = document.getElementById('update-later-btn');
+
+            if (nowBtn) nowBtn.addEventListener('click', () => installPendingUpdate());
+
+            if (laterBtn) laterBtn.addEventListener('click', () => hideUpdateModal());
+
+            // Fechar com Escape
+
+            document.addEventListener('keydown', (e) => {
+
+                if (e.key === 'Escape') hideUpdateModal();
+
+            });
+
+        }
+
 
 
         // ---------- Amarração dos botões ----------
@@ -5665,17 +5895,7 @@
 
                 if (!result || !result.available) return;
 
-                showToast('Nova versão ' + result.version + ' disponível.');
-
-                window.Native.confirmNative('Deseja atualizar para a versão ' + result.version + ' agora?', 'Atualização disponível').then((ok) => {
-
-                    if (!ok) return;
-
-                    showToast('Baixando atualização…');
-
-                    result.install().then(() => {}).catch(() => { showToast('Não foi possível instalar a atualização. Tente depois.', true); });
-
-                });
+                showUpdateModal(result);
 
             }).catch(() => {});
 
@@ -6806,8 +7026,7 @@ menuBtn?.addEventListener('click', (e) => {
     toggleSidebar();
 });
 
-document.getElementById('sidebar-update-btn')?.addEventListener('click', () => { closeSidebar(); checkUpdatesNow(); });
-document.getElementById('sidebar-about-btn')?.addEventListener('click', () => { closeSidebar(); showAboutToast(); });
+wireUpdateModal();
 
 document.getElementById('sidebar-ext-github')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); go('/extensions'); });
 
@@ -8071,10 +8290,11 @@ const I18N = {
         'sidebar.extensions': 'Extensões',
         'sidebar.projects': 'Projeto',
         'sidebar.newProject': 'Criar Projeto',
-        'sidebar.general': 'Geral',
-        'sidebar.update': 'Verificar atualização',
-        'sidebar.about': 'Sobre o Myno AI',
         'sidebar.settings': 'Configurações',
+        'update.title': 'Atualização disponível',
+        'update.desc': 'Uma nova versão está pronta. Instale agora ou deixe para depois?',
+        'update.now': 'Atualizar agora',
+        'update.later': 'Deixar pra depois',
         'chat.placeholder': 'Digite uma mensagem ou comando com /...',
         'bar.voice': 'Entrada por voz',
         'bar.attach': 'Adicionar arquivo',
@@ -8142,10 +8362,11 @@ const I18N = {
         'sidebar.extensions': 'Extensions',
         'sidebar.projects': 'Project',
         'sidebar.newProject': 'New project',
-        'sidebar.general': 'General',
-        'sidebar.update': 'Check for updates',
-        'sidebar.about': 'About Myno AI',
         'sidebar.settings': 'Settings',
+        'update.title': 'Update available',
+        'update.desc': 'A new version is ready. Install now or leave it for later?',
+        'update.now': 'Update now',
+        'update.later': 'Leave for later',
         'chat.placeholder': 'Type a message or command with /...',
         'bar.voice': 'Voice input',
         'bar.attach': 'Add file',
