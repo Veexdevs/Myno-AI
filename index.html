@@ -1451,7 +1451,7 @@
 
             padding: 1.7rem 1.55rem 1.6rem;
 
-            background: #121214;
+            background: #0E0E10;
 
             border-radius: 26px;
 
@@ -1616,7 +1616,7 @@
 
             border-radius: 18px;
 
-            padding: 0.88rem 1.15rem;
+            padding: 0.74rem 1.15rem;
 
             color: #9A9AA0;
 
@@ -1702,7 +1702,7 @@
 
             width: 100%;
 
-            padding: 0.85rem 0.9rem;
+            padding: 0.65rem 0.9rem;
 
             border: none;
 
@@ -1893,7 +1893,7 @@
 
             width: 100%;
 
-            padding: 0.8rem 0.7rem;
+            padding: 0.62rem 0.7rem;
 
             border-radius: 18px;
 
@@ -1956,9 +1956,9 @@
 
         .sidebar-item__icon {
 
-            width: 2.4rem;
+            width: 2.15rem;
 
-            height: 2.4rem;
+            height: 2.15rem;
 
             border-radius: 12px;
 
@@ -3391,7 +3391,7 @@
 
             width: 100%;
 
-            padding: 0.92rem 1.05rem;
+            padding: 0.7rem 1.05rem;
 
             border: none;
 
@@ -3420,9 +3420,9 @@
 
         .settings-bar__icon {
 
-            width: 2.4rem;
+            width: 2.15rem;
 
-            height: 2.4rem;
+            height: 2.15rem;
 
             border-radius: 12px;
 
@@ -3473,9 +3473,9 @@
 
         .sidebar-account-avatar {
 
-            width: 2.4rem;
+            width: 2.15rem;
 
-            height: 2.4rem;
+            height: 2.15rem;
 
             border-radius: 9999px;
 
@@ -5870,6 +5870,42 @@
                 if (e.key === 'Escape') hideUpdateModal();
 
             });
+
+        }
+
+        // ---------- Atualização: verificação manual ----------
+
+        function checkUpdatesNow() {
+
+            if (window.Native && window.Native.isNative()) {
+
+                if (window.Native.isDesktopNative()) {
+
+                    window.Native.checkForUpdates().then((result) => {
+
+                        if (!result || !result.available) {
+
+                            showToast('Você está na versão mais recente.');
+
+                            return;
+
+                        }
+
+                        showUpdateModal(result);
+
+                    }).catch(() => showToast('Não foi possível verificar atualizações.', true));
+
+                    return;
+
+                }
+
+                showToast('Atualizações chegam pelo GitHub Releases — confira a página de Releases.');
+
+                return;
+
+            }
+
+            showToast('Atualizações automáticas no app desktop. No navegador, o site é sempre a versão mais nova.');
 
         }
 
@@ -8349,6 +8385,9 @@ const I18N = {
         'settings.dataDesc': 'Suas conversas ficam salvas neste aparelho (e na nuvem da conta se você estiver logado). Você pode exportar tudo em Markdown a qualquer momento.',
         'settings.exportAll': 'Exportar todas as conversas',
         'settings.conversationCount': 'conversas salvas',
+        'settings.update': 'Verificar atualização',
+        'settings.updateDesc': 'O app verifica atualizações automaticamente a cada abertura. Clique abaixo para verificar agora.',
+        'settings.checkUpdate': 'Verificar atualização',
         'settings.logoutGuest': 'Você está em modo visitante — nada a sair.',
         'settings.logoutToast': 'Sessão encerrada.',
         'settings.accessNone': 'Sem Acesso',
@@ -8421,6 +8460,9 @@ const I18N = {
         'settings.dataDesc': 'Your conversations are stored on this device (and in your account cloud if you are signed in). You can export everything as Markdown at any time.',
         'settings.exportAll': 'Export all conversations',
         'settings.conversationCount': 'conversations saved',
+        'settings.update': 'Check for updates',
+        'settings.updateDesc': 'The app checks for updates automatically each time it opens. Click below to check now.',
+        'settings.checkUpdate': 'Check for updates',
         'settings.logoutGuest': 'You are in guest mode — nothing to sign out of.',
         'settings.logoutToast': 'Session ended.',
         'settings.accessNone': 'No Access',
@@ -8765,6 +8807,7 @@ const SETTINGS_SECTIONS = [
     { id: 'access',   icon: 'sliders-horizontal',   key: 'settings.accessTitle' },
     { id: 'idioma',   icon: 'languages',            key: 'settings.language' },
     { id: 'dados',    icon: 'database',             key: 'settings.data' },
+    { id: 'update',   icon: 'refresh-cw',           key: 'settings.update' },
     { id: 'sobre',    icon: 'info',                 key: 'settings.about' }
 ];
 
@@ -8888,6 +8931,15 @@ function settingsDataSectionHTML() {
         </section>`;
 }
 
+function settingsUpdateSectionHTML() {
+    return `
+        <section class="page-card settings-section">
+            <h3><i data-lucide="refresh-cw"></i> ${t('settings.update')}</h3>
+            <p style="margin-bottom: 0.9rem;">${t('settings.updateDesc')}</p>
+            <button type="button" id="settings-check-update-btn" class="btn-primary" style="width: 100%; justify-content: center;"><i data-lucide="refresh-cw" class="w-4 h-4"></i> ${t('settings.checkUpdate')}</button>
+        </section>`;
+}
+
 function settingsAboutSectionHTML() {
     return `
         <section class="page-card settings-section">
@@ -8946,6 +8998,7 @@ function renderSettingsPage(sectionOverride) {
             access: settingsAccessSectionHTML(permissionRows),
             idioma: settingsLanguageSectionHTML(lang),
             dados: settingsDataSectionHTML(),
+            update: settingsUpdateSectionHTML(),
             sobre: settingsAboutSectionHTML()
         }[section] || '';
         page.innerHTML = `
@@ -9051,6 +9104,11 @@ function renderSettingsPage(sectionOverride) {
         if (currentSection === 'dados') {
             const exportBtn = document.getElementById('settings-export-all');
             if (exportBtn) exportBtn.addEventListener('click', () => exportAllConversations());
+        }
+
+        if (currentSection === 'update') {
+            const updateBtn = document.getElementById('settings-check-update-btn');
+            if (updateBtn) updateBtn.addEventListener('click', () => checkUpdatesNow());
         }
     }
 }
