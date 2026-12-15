@@ -3150,7 +3150,13 @@
 
             margin: 0 auto;
 
-            padding: 0.45rem 1.35rem 0.35rem;
+            background: #161618;
+
+            border: none;
+
+            border-radius: 20px;
+
+            padding: 0.5rem 1.05rem 0.5rem;
 
             display: flex;
 
@@ -3158,11 +3164,11 @@
 
             gap: 0.42rem;
 
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-
             z-index: 10;
 
             position: relative;
+
+            box-shadow: none;
 
         }
 
@@ -3182,15 +3188,15 @@
 
         .agent-live__dot {
 
-            width: 8px;
+            width: 7px;
 
-            height: 8px;
+            height: 7px;
 
             border-radius: 999px;
 
             flex-shrink: 0;
 
-            background: #98989D;
+            background: #71717A;
 
             transition: background 0.25s ease, opacity 0.25s ease;
 
@@ -3206,11 +3212,11 @@
 
         }
 
-        .agent-live__dot.is-paused { background: #FBBF24; animation: none; }
+        .agent-live__dot.is-paused { background: #A1A1AA; animation: none; }
 
         .agent-live__dot.is-done { background: #71717A; animation: none; }
 
-        .agent-live__dot.is-stopped { background: #F87171; animation: none; }
+        .agent-live__dot.is-stopped { background: #71717A; animation: none; }
 
         .agent-live__caption {
 
@@ -3256,7 +3262,7 @@
 
             font-size: 11px;
 
-            color: #8E8E93;
+            color: #71717A;
 
             font-variant-numeric: tabular-nums;
 
@@ -3346,9 +3352,11 @@
 
             font-weight: 500;
 
+            font-family: 'Source Serif 4', Georgia, serif;
+
             letter-spacing: 0.01em;
 
-            color: #D4D4D8;
+            color: #E4E4E7;
 
         }
 
@@ -3374,15 +3382,9 @@
 
             font-size: 0.72rem;
 
-            color: #D4D4D8;
+            color: #A1A1AA;
 
-            padding: 0.32rem 0.55rem;
-
-            border-radius: 10px;
-
-            background: rgba(255, 255, 255, 0.03);
-
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 0.1rem;
 
         }
 
@@ -3414,15 +3416,13 @@
 
             gap: 0.35rem;
 
-            padding: 0.32rem 0.65rem;
+            padding: 0.32rem 0.68rem;
 
             border-radius: 999px;
 
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
 
-            background: rgba(255, 255, 255, 0.05);
-
-            color: #D4D4D8;
+            color: #E4E4E7;
 
             font-size: 0.7rem;
 
@@ -3430,25 +3430,17 @@
 
             cursor: pointer;
 
-            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            border: none;
+
+            transition: background 0.2s ease, color 0.2s ease;
 
         }
 
-        .agent-live__ctrl:hover { background: rgba(255, 255, 255, 0.12); color: #F5F5F7; }
+        .agent-live__ctrl:hover { background: rgba(255, 255, 255, 0.11); color: #F5F5F7; }
 
         .agent-live__ctrl i { width: 0.85rem; height: 0.85rem; }
 
         .agent-live__ctrl span { line-height: 1; }
-
-        .agent-live__ctrl--stop {
-
-            border-color: rgba(248, 113, 113, 0.35);
-
-            color: #FCA5A5;
-
-        }
-
-        .agent-live__ctrl--stop:hover { background: rgba(248, 113, 113, 0.15); color: #FECACA; }
 
         /* ---------- reduced motion ---------- */
 
@@ -3697,7 +3689,7 @@
 
                     <button type="button" class="agent-live__ctrl" id="agent-resume-btn" hidden><i data-lucide="play"></i><span>Continuar</span></button>
 
-                    <button type="button" class="agent-live__ctrl agent-live__ctrl--stop" id="agent-stop-btn"><i data-lucide="square"></i><span>Parar</span></button>
+                    <button type="button" class="agent-live__ctrl" id="agent-stop-btn"><i data-lucide="square"></i><span>Parar</span></button>
 
                 </div>
 
@@ -3710,21 +3702,17 @@
 
     <!-- Barra Inferior de Controle Visual (Apenas digitação e envio funcionais) -->
 
-    <footer class="relative z-20 px-4 sm:px-6 pb-5 pt-2 bg-gradient-to-t from-black via-black to-transparent">
+    <footer class="relative z-20 px-4 sm:px-6 pb-5 pt-2">
 
         <div class="max-w-2xl mx-auto relative">
 
 
 
-            <!-- Container Externo Escuro -->
+            <!-- Container Único (uma única cor) -->
 
-            <div class="bg-[#161618] rounded-[26px] border border-white/[0.06] shadow-[0_10px_35px_rgba(0,0,0,0.85)] overflow-hidden">
+            <div class="bg-[#161618] rounded-[26px] overflow-hidden px-4 pt-3 pb-3.5 flex flex-col gap-3">
 
-                
-
-                <!-- Barra de Contexto Visual -->
-
-                <div class="px-4 py-2.5 flex items-center gap-3 text-[13px] font-serif text-zinc-200 select-none flex-wrap">
+                <div class="flex items-center gap-3 text-[13px] font-serif text-zinc-200 select-none flex-wrap">
 
                     <button id="access-btn" type="button" class="access-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="access-menu" aria-label="Acesso do aparelho">
 
@@ -3764,7 +3752,7 @@
 
                 <!-- Cartão Interno Elevado (Input + Barra de Ícones) -->
 
-                <form id="chat-form" onsubmit="handleSendMessage(event)" class="bg-[#232326] rounded-[24px] p-3.5 flex flex-col gap-3 border-t border-white/[0.05]">
+                <form id="chat-form" onsubmit="handleSendMessage(event)" class="flex flex-col gap-3">
 
 
 
