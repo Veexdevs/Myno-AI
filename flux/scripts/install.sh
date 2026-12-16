@@ -1,9 +1,10 @@
 #!/bin/sh
-# Flux CLI — instalador para Linux e macOS (x64 / arm64)
+# Flux CLI — instalador para Linux, Termux (Android) e macOS (x64 / arm64)
 # Uso: curl -fsSL <url> | sh
 #
 # Variáveis de ambiente opcionais:
-#   FLUX_INSTALL_DIR   onde instalar o binário (default ~/.local/bin)
+#   FLUX_INSTALL_DIR   onde instalar o binário (default: ~/.local/bin, ou
+#                      $PREFIX/bin em Termux)
 #   FLUX_RELEASE_BASE  base URL dos assets (default releases do repositório)
 #   FLUX_VERSION       versão/tag a instalar (default: latest)
 
@@ -11,27 +12,50 @@ set -eu
 
 BASE_URL="${FLUX_RELEASE_BASE:-https://github.com/Veexdevs/Myno-AI/releases}"
 VERSION="${FLUX_VERSION:-latest}"
-INSTALL_DIR="${FLUX_INSTALL_DIR:-$HOME/.local/bin}"
 
-# --- Detectar plataforma e arquitetura ---
+# --- Detectar ambiente (Termux × Linux × macOS) e arquitetura ---
 OS="$(uname -s)"
 ARCH="$(uname -m)"
+
+# Termux: o prefixo aponta para o sistema do app (ex.: /data/data/com.termux/files/usr).
+IS_TERMUX=false
+TERMUX_PREFIX=""
+if [ -n "${PREFIX:-}" ] && [ "${PREFIX#*com.termux}" != "$PREFIX" ]; then
+    IS_TERMUX=true
+    TERMUX_PREFIX="$PREFIX"
+fi
 
 case "$OS" in
     Linux)  OS_SLUG="linux" ;;
     Darwin) OS_SLUG="macos" ;;
-    *) echo "x plataforma não suportada: $OS (Linux/macOS)" >&2; exit 1 ;;
+    *) echo "x plataforma não suportada: $OS (Linux/Termux/macOS)" >&2; exit 1 ;;
 esac
 
-case "$ARCH" in
-    x86_64|amd64)  ARCH_SLUG="x64" ;;
-    aarch64|arm64) ARCH_SLUG="arm64" ;;
-    *) echo "x arquitetura não suportada: $ARCH (x64/arm64)" >&2; exit 1 ;;
-esac
-
-ASSET="flux-${OS_SLUG}-${ARCH_SLUG}.tar.gz"
-echo "flux CLI — instalando $ASSET"
-echo "   plataforma: ${OS_SLUG}-${ARCH_SLUG}"
+if [ "$IS_TERMUX" = true ]; then
+    # Termux: binários estáticos musl (binários glibc não rodam no ambiente musl do Termux).
+    case "$ARCH" in
+        x86_64|amd64)  ARCH_SLUG="x64" ;;
+        aarch64|arm64) ARCH_SLUG="arm64" ;;
+        *) echo "x arquitetura não suportada em Termux: $ARCH (x64/arm64)" >&2
+           echo "   Termux de 32 bits não tem binário estático musl neste release." >&2
+           exit 1 ;;
+    esac
+    ASSET="flux-linux-${ARCH_SLUG}-musl.tar.gz"
+    # Termux: instalar no $PREFIX/bin (já no PATH por padrão).
+    INSTALL_DIR="${FLUX_INSTALL_DIR:-${TERMUX_PREFIX}/bin}"
+    echo "flux CLI — instalando $ASSET (Termux)"
+    echo "   plataforma: linux-${ARCH_SLUG} (musl estático)"
+else
+    case "$ARCH" in
+        x86_64|amd64)  ARCH_SLUG="x64" ;;
+        aarch64|arm64) ARCH_SLUG="arm64" ;;
+        *) echo "x arquitetura não suportada: $ARCH (x64/arm64)" >&2; exit 1 ;;
+    esac
+    ASSET="flux-${OS_SLUG}-${ARCH_SLUG}.tar.gz"
+    INSTALL_DIR="${FLUX_INSTALL_DIR:-$HOME/.local/bin}"
+    echo "flux CLI — instalando $ASSET"
+    echo "   plataforma: ${OS_SLUG}-${ARCH_SLUG}"
+fi
 
 # --- URL de download ---
 if [ "$VERSION" = "latest" ]; then
@@ -80,7 +104,7 @@ mkdir -p "$INSTALL_DIR"
 tar -xzf "$TMP_DIR/$ASSET" -C "$TMP_DIR"
 BINARY="$(find "$TMP_DIR" -name flux -type f | head -1)"
 if [ -z "$BINARY" ]; then
-    echo "x arquvio não contém o binário 'flux'" >&2
+    echo "x arquivo não contém o binário 'flux'" >&2
     exit 1
 fi
 

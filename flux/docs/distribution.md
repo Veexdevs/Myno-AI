@@ -15,12 +15,23 @@ substituto de releases).
    - `flux-linux-arm64.tar.gz` + `.sha256`
    - `flux-macos-arm64.tar.gz` + `.sha256`
    - `flux-macos-x64.tar.gz` + `.sha256`
+   - `flux-linux-x64-musl.tar.gz` + `.sha256` (estático musl — Linux/Termux)
+   - `flux-linux-arm64-musl.tar.gz` + `.sha256` (estático musl — Linux/Termux)
 3. A release é criada como **rascunho** — o responsável revisa, aprova e
    publica manualmente. Nunca publica sozinha.
 
 ## Instalação (a partir de release já publicado)
 
 **Linux/macOS**
+
+```bash
+curl -fsSL <raw-url>/flux/scripts/install.sh | sh
+```
+
+**Termux (Android)** — mesmo comando; o instalador detecta o ambiente Termux e
+baixa o binário estático musl (`flux-linux-<arch>-musl.tar.gz`), instalando em
+`$PREFIX/bin`. Binários glibc NÃO rodam no Termux — esse é o motivo dos dois
+flavors musl:
 
 ```bash
 curl -fsSL <raw-url>/flux/scripts/install.sh | sh
@@ -53,4 +64,11 @@ irm <raw-url>/flux/scripts/install.ps1 | iex
   de binários é uma evolução planejada, não atual.
 - **Releases em tag**: o tag `flux-v*` é o gatilho — e não `v*` (reservado à
   Myno AI).
-- **Segurança de PATH**: instalar em `~/.local/bin` não requer sudo.
+- **Segurança de PATH**: instalar em `~/.local/bin` não requer sudo. No
+  Termux, o binário é colocado em `$PREFIX/bin` (o binário que o Termux
+  executa é exatamente o mesmo — estático musl — portanto funciona nas
+  arquiteturas x64 e ARM64 de 64 bits). Termux de 32 bits não tem binário
+  neste release.
+- **musl estático**: os binários musl (`flux-linux-*-musl.tar.*`) são link-
+  statico — não dependem de glibc no sistema alvo. Esses são os únicos
+  binários que rodam em Termux (ou em distros-like musl/Alpine).
