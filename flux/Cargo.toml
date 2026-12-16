@@ -1,0 +1,32 @@
+[package]
+name = "flux-cli"
+version = "0.1.0"
+description = "Flux CLI — agente autônomo de desenvolvimento e programação"
+edition = "2021"
+rust-version = "1.75"
+
+[[bin]]
+name = "flux"
+path = "src/main.rs"
+
+[lib]
+name = "flux_cli"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+dirs = "5"
+anyhow = "1"
+thiserror = "1"
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "io-util"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = true

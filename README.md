@@ -236,6 +236,21 @@ assinados com `latest.json` (auto-update), use o workflow de Release com tag `v*
 - O workflow de Release cria a release de tag `v*` com os quatro artefatos e
   o `latest.json` assinado para o updater.
 
+## Flux CLI (produto independente)
+
+[`flux/`](flux/README.md) concentra o **Flux CLI** — agente de programação
+autônomo para o terminal. É um produto independente da Myno AI:
+
+- **Código independente** em Rust (crate `flux-cli`), sem imports ou
+  compartilhamento com a Myno.
+- **Página própria** em `/flux` (arquivo `flux.html`, sem tocar no app principal).
+- **Distribuição** via GitHub Actions (workflow `flux-release.yml`) +
+  GitHub Releases do repositório — não via site público.
+- Instalações: `flux/scripts/install.sh` (Linux/macOS) e
+  `flux/scripts/install.ps1` (Windows).
+
+Ver [`flux/README.md`](flux/README.md) e [`flux/docs/architecture.md`](flux/docs/architecture.md).
+
 ## Notas
 
 - As fontes Poppins, Tailwind e Lucide não são auto-hospedadas: os scripts
