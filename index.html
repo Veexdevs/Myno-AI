@@ -2467,28 +2467,6 @@
 
         .page--anim { animation: pageIn 0.42s var(--ease-apple) both; }
 
-        /* ---------- Motion: entrada escalonada ---------- */
-
-        @keyframes motionRise {
-
-            0% { opacity: 0; transform: translateY(12px); }
-
-            100% { opacity: 1; transform: none; }
-
-        }
-
-        @keyframes motionPop {
-
-            0% { opacity: 0; transform: scale(0.92); }
-
-            100% { opacity: 1; transform: none; }
-
-        }
-
-        .motion-rise { animation: motionRise 0.36s var(--ease-spring) both; }
-
-        .motion-pop { animation: motionPop 0.3s var(--ease-spring) both; }
-
         #send-btn:not(:disabled) { animation: senderPulse 2.6s ease-in-out infinite; }
 
         #send-btn:not(:disabled):active { transform: scale(0.82); }
@@ -4433,6 +4411,10 @@
 
         let isGenerating = false;
 
+        // Flag: quando verdadeiro, mensagens renderizadas sem animação de entrada
+        // (evita replay de animação quando a conversa é re-renderizada do store)
+        let suppressMessageEnter = false;
+
         // Sem API de IA: respostas locais (sinalizadas no texto)
 
         let accessLevel = 'none'; // 'none' | 'access' | 'full'
@@ -5375,7 +5357,7 @@
 
             const msgDiv = document.createElement('div');
 
-            msgDiv.className = 'flex items-start gap-2.5 self-end animate-apple-in';
+            msgDiv.className = 'flex items-start gap-2.5 self-end' + (suppressMessageEnter ? '' : ' animate-apple-in');
 
             msgDiv.dataset.role = 'user';
 
@@ -5446,7 +5428,7 @@
 
             const msgDiv = document.createElement('div');
 
-            msgDiv.className = 'flex items-start gap-2.5 animate-apple-in';
+            msgDiv.className = 'flex items-start gap-2.5' + (suppressMessageEnter ? '' : ' animate-apple-in');
 
             msgDiv.dataset.role = 'assistant';
 
@@ -6193,13 +6175,16 @@ function renderConversationIntoDOM(convo) {
         return;
     }
     if (welcome) welcome.style.display = 'none';
-    for (const m of convo.messages) {
-        if (m.role === 'user') appendUserMessage(m.text);
-        else appendBotMessage(m.text);
+    // Sem animação de entrada: as mensagens já existem, só re-renderizamos
+    suppressMessageEnter = true;
+    try {
+        for (const m of convo.messages) {
+            if (m.role === 'user') appendUserMessage(m.text);
+            else appendBotMessage(m.text);
+        }
+    } finally {
+        suppressMessageEnter = false;
     }
-
-    // Motion: entrada escalonada das mensagens re-renderizadas
-    staggerDelay(messagesWrapper, '[data-role]', 45, 800);
 }
 
 function ensureCurrentConversation() {
@@ -6278,37 +6263,7 @@ function showPage(name) {
     }
 }
 
-// ---------- Motion: entrada escalonada ----------
-
-// Aplica atraso escalonado + anima (motionRise) nos elementos selecionados.
-function stagger(parent, selector, step = 50, cap = 630) {
-    if (!parent) return;
-    Array.from(parent.querySelectorAll(selector)).forEach((el, i) => {
-        el.style.animationDelay = Math.min(i * step, cap) + 'ms';
-        el.classList.add('motion-rise');
-    });
-}
-
-// Apenas atraso escalonado (o elemento já tem sua própria animação).
-function staggerDelay(parent, selector, step = 45, cap = 700) {
-    if (!parent) return;
-    Array.from(parent.querySelectorAll(selector)).forEach((el, i) => {
-        el.style.animationDelay = Math.min(i * step, cap) + 'ms';
-    });
-}
-
-// Pop curto (escala) num elemento fixo.
-function popIn(el) {
-    if (!el) return;
-    el.classList.remove('motion-pop');
-    void el.offsetWidth;
-    el.classList.add('motion-pop');
-}
-
 // ---------- Sidebar ----------
-
-let sidebarMotionArmed = false;
-
 const sidebar = document.getElementById('sidebar');
 const menuBtn = document.getElementById('menu-btn');
 
@@ -6327,10 +6282,6 @@ function openSidebar(instant) {
     sidebar.setAttribute('aria-hidden', 'false');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     sidebarOpen = true;
-    if (!instant) {
-        sidebarMotionArmed = true;
-        stagger(sidebar, '.sidebar-head, .sidebar-new-chat, .sidebar-search, .sidebar-chats, .sidebar-section', 45, 360);
-    }
     renderSidebarChats();
 }
 
@@ -6397,11 +6348,6 @@ function renderSidebarChats() {
     }).join('');
 
     lucide.createIcons();
-
-    if (sidebarMotionArmed) {
-        stagger(list, '.chat-item', 40, 640);
-        sidebarMotionArmed = false;
-    }
 
     list.querySelectorAll('.chat-item').forEach((item) => {
         const id = item.getAttribute('data-id');
@@ -6660,10 +6606,6 @@ function renderLoginPage() {
     `;
     lucide.createIcons();
 
-    // Motion: entrada escalonada
-    const loginInner = page.querySelector('.page-inner');
-    if (loginInner) stagger(loginInner, '.page-inner > *', 55, 500);
-
     const pageError = document.getElementById('login-error');
     const form = document.getElementById('login-form');
     const toggle = document.getElementById('login-toggle');
@@ -6779,10 +6721,6 @@ function renderExtensionsPage() {
         </div>
     `;
     lucide.createIcons();
-
-    // Motion: entrada escalonada
-    const extInner = page.querySelector('.page-inner');
-    if (extInner) stagger(extInner, '.page-inner > *', 55, 500);
 
     const statusEl = document.getElementById('ext-github-status');
     const badge = document.getElementById('ext-github-badge');
@@ -7044,9 +6982,6 @@ function renderShareBody(body, data) {
         </div>
     `;
     lucide.createIcons();
-
-    // Motion: entrada escalonada das mensagens compartilhadas
-    stagger(body, '.share-msg, h1, .page-subtitle', 60, 500);
 }
 
 // ---------- Renderização de rotas ----------
@@ -7109,7 +7044,7 @@ function showChatRoute(id) {
     currentConversationId = null;
     clearChatDOM();
     const welcome = document.getElementById('welcome-screen');
-    if (welcome) { welcome.style.display = ''; popIn(welcome); }
+    if (welcome) welcome.style.display = '';
     userInput.value = '';
     userInput.style.height = 'auto';
     updateSendButtonState();
@@ -7121,7 +7056,7 @@ function startNewChatFlow() {
     currentConversationId = null;
     clearChatDOM();
     const welcome = document.getElementById('welcome-screen');
-    if (welcome) { welcome.style.display = ''; popIn(welcome); }
+    if (welcome) welcome.style.display = '';
     userInput.value = '';
     userInput.style.height = 'auto';
     updateSendButtonState();
@@ -7300,7 +7235,6 @@ function showAgentActivity() {
     e.caption.textContent = 'Myno AI · ' + model.name + ' ' + model.version;
     e.track.innerHTML = '<span>' + AGENT_THINKING_TEXT + '</span><span aria-hidden="true">' + AGENT_THINKING_TEXT + '</span>';
     e.card.hidden = false;
-    popIn(e.card);
     e.card.classList.remove('is-paused');
     e.body.hidden = false;
     e.elapsed.textContent = '0.0s';
@@ -9098,16 +9032,6 @@ function renderSettingsPage(sectionOverride) {
     }
 
     lucide.createIcons();
-
-    // Motion: entrada escalonada
-    const inner = page.querySelector('.page-inner');
-    if (inner) {
-        if (!currentSection) {
-            stagger(page, '.settings-profile, .settings-bars .settings-bar, #settings-logout-btn', 60, 420);
-        } else {
-            stagger(inner, '.page-inner > *', 70, 330);
-        }
-    }
 
     // ---------- Wires (landing) ----------
     if (!currentSection) {
