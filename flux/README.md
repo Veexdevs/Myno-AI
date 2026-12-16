@@ -18,6 +18,17 @@ mesmo repositório privado, binários próprios.
 curl -fsSL https://raw.githubusercontent.com/Veexdevs/Myno-AI/main/flux/scripts/install.sh | sh
 ```
 
+**Termux (Android)**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Veexdevs/Myno-AI/main/flux/scripts/install.sh | sh
+```
+
+No Termux o mesmo instalador é detectado automaticamente: baixa o binário
+**estático musl** (`flux-linux-<arch>-musl.tar.gz` — binários glibc não rodam
+no ambiente musl do Termux) e instala em `$PREFIX/bin` (já no PATH por
+padrão). Termux de 32 bits não tem binário neste release.
+
 **Windows (PowerShell)**
 
 ```powershell
@@ -26,10 +37,10 @@ irm https://raw.githubusercontent.com/Veexdevs/Myno-AI/main/flux/scripts/install
 
 Após instalar, execute `flux`.
 
-O instalador detecta a plataforma (Linux/Darwin × x64/arm64), baixa o binário
-do GitHub Releases do repositório, verifica o hash SHA-256 e coloca o binário
-na pasta de binários do usuário (`~/.local/bin` no Unix,
-`%LOCALAPPDATA%\Programs\Flux` no Windows).
+O instalador detecta a plataforma (Linux/Darwin/Termux × x64/arm64), baixa o
+binário do GitHub Releases do repositório, verifica o hash SHA-256 e coloca o
+binário na pasta de binários do usuário (`~/.local/bin` no Unix,
+`$PREFIX/bin` no Termux, `%LOCALAPPDATA%\Programs\Flux` no Windows).
 
 ## Primeiros passos
 

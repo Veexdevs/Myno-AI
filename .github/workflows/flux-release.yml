@@ -33,11 +33,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Windows x64",   os: windows-latest, os_slug: windows, arch: x64,   ext: zip,    target: "" }
-          - { name: "Linux x64",     os: ubuntu-latest,  os_slug: linux,   arch: x64,   ext: tar.gz, target: "" }
-          - { name: "Linux ARM64",   os: ubuntu-latest,  os_slug: linux,   arch: arm64, ext: tar.gz, target: aarch64-unknown-linux-gnu }
-          - { name: "macOS ARM64",   os: macos-latest,   os_slug: macos,   arch: arm64, ext: tar.gz, target: "" }
-          - { name: "macOS x64",     os: macos-13,       os_slug: macos,   arch: x64,   ext: tar.gz, target: "" }
+          - { name: "Windows x64",         os: windows-latest,  os_slug: windows, arch: x64,   ext: zip,    target: "",                          musl: false, suffix: "" }
+          - { name: "Linux x64",           os: ubuntu-latest,   os_slug: linux,   arch: x64,   ext: tar.gz, target: "",                          musl: false, suffix: "" }
+          - { name: "Linux ARM64",         os: ubuntu-latest,   os_slug: linux,   arch: arm64, ext: tar.gz, target: aarch64-unknown-linux-gnu,   musl: false, suffix: "" }
+          - { name: "macOS ARM64",         os: macos-latest,    os_slug: macos,   arch: arm64, ext: tar.gz, target: "",                          musl: false, suffix: "" }
+          - { name: "macOS x64",           os: macos-13,        os_slug: macos,   arch: x64,   ext: tar.gz, target: "",                          musl: false, suffix: "" }
+          - { name: "Linux x64 (musl)",    os: ubuntu-latest,   os_slug: linux,   arch: x64,   ext: tar.gz, target: x86_64-unknown-linux-musl,  musl: true,  suffix: "-musl" }
+          - { name: "Linux ARM64 (musl)",  os: ubuntu-24.04-arm, os_slug: linux,  arch: arm64, ext: tar.gz, target: aarch64-unknown-linux-musl, musl: true,  suffix: "-musl" }
 
     steps:
       - uses: actions/checkout@v4
@@ -52,11 +54,17 @@ jobs:
         with:
           workspaces: flux
 
-      - name: Install cross-linker (Linux ARM64)
-        if: matrix.arch == 'arm64' && matrix.os_slug == 'linux'
+      - name: Install cross-linker (Linux ARM64, glibc)
+        if: matrix.arch == 'arm64' && matrix.os_slug == 'linux' && matrix.musl == false
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu
+
+      - name: Install musl toolchain (Linux musl, Termux)
+        if: matrix.musl == true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends musl-tools
 
       - name: Build (release)
         working-directory: flux
@@ -90,7 +98,7 @@ jobs:
           fi
           STAGING="$(mktemp -d)"
           cp "$BIN" "$STAGING/${{ env.BIN_NAME }}"
-          ASSET="flux-${{ matrix.os_slug }}-${{ matrix.arch }}.tar.gz"
+          ASSET="flux-${{ matrix.os_slug }}-${{ matrix.arch }}${{ matrix.suffix }}.tar.gz"
           tar -czf "$ASSET" -C "$STAGING" flux
           if command -v sha256sum >/dev/null 2>&1; then
             sha256sum "$ASSET" > "$ASSET.sha256"
@@ -114,10 +122,15 @@ jobs:
             - flux-windows-x64.zip
             - flux-linux-x64.tar.gz
             - flux-linux-arm64.tar.gz
+            - flux-linux-x64-musl.tar.gz (Termux/musl)
+            - flux-linux-arm64-musl.tar.gz (Termux/musl)
             - flux-macos-arm64.tar.gz
             - flux-macos-x64.tar.gz
 
             Checksums (.sha256) incluídos.
+
+            Termux (Android): o installer detecta o ambiente e baixa o binário
+            estático musl (`flux-linux-<arch>-musl.tar.gz`).
           files: |
             flux/flux-*.zip
             flux/flux-*.tar.gz

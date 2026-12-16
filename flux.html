@@ -263,10 +263,10 @@
     /* ---------- Install ---------- */
     .install {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 1rem;
     }
-    @media (max-width: 760px) { .install { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .install { grid-template-columns: 1fr; } }
     .install__win, .install__sh {
         background: var(--panel);
         border: 1px solid var(--border);
@@ -304,7 +304,7 @@
     /* ---------- Distribution ---------- */
     .dist {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
         gap: 0.8rem;
     }
     @media (max-width: 900px) { .dist { grid-template-columns: repeat(2, 1fr); } }
@@ -494,6 +494,8 @@
                 <div class="dist__item"><div class="os">Linux</div><div class="arch">ARM64</div><div class="ext">.tar.gz</div></div>
                 <div class="dist__item"><div class="os">macOS</div><div class="arch">ARM64</div><div class="ext">.tar.gz</div></div>
                 <div class="dist__item"><div class="os">macOS</div><div class="arch">x64</div><div class="ext">.tar.gz</div></div>
+                <div class="dist__item"><div class="os">Termux</div><div class="arch">x64</div><div class="ext">.tar.gz musl</div></div>
+                <div class="dist__item"><div class="os">Termux</div><div class="arch">ARM64</div><div class="ext">.tar.gz musl</div></div>
             </div>
             <div class="callout">
                 <span aria-hidden="true">◆</span>
@@ -519,6 +521,13 @@
                     <div class="install__body">
                         <pre>curl -fsSL https://raw.githubusercontent.com/Veexdevs/Myno-AI/main/flux/scripts/install.sh | sh</pre>
                         <div class="note">Executa o script de instalação, detecta a plataforma e coloca o binário no seu PATH.</div>
+                    </div>
+                </div>
+                <div class="install__sh">
+                    <div class="install__head">Termux · Android</div>
+                    <div class="install__body">
+                        <pre>curl -fsSL https://raw.githubusercontent.com/Veexdevs/Myno-AI/main/flux/scripts/install.sh | sh</pre>
+                        <div class="note">No Termux o instalador detecta o ambiente e baixa o binário estático musl (<span class="mono">flux-linux-&lt;arch&gt;-musl.tar.gz</span>), instalando em <span class="mono">$PREFIX/bin</span>.</div>
                     </div>
                 </div>
                 <div class="install__win">
