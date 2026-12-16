@@ -7,3 +7,6 @@ dist-ssr/
 src-tauri/gen/
 .tauri/
 /src-tauri/gen/
+
+# Flux CLI (Rust — build artifacts)
+flux/target/
