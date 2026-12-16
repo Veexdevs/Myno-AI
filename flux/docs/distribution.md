@@ -14,7 +14,6 @@ substituto de releases).
    - `flux-linux-x64.tar.gz` + `.sha256`
    - `flux-linux-arm64.tar.gz` + `.sha256`
    - `flux-macos-arm64.tar.gz` + `.sha256`
-   - `flux-macos-x64.tar.gz` + `.sha256`
    - `flux-linux-x64-musl.tar.gz` + `.sha256` (estático musl — Linux/Termux)
    - `flux-linux-arm64-musl.tar.gz` + `.sha256` (estático musl — Linux/Termux)
 3. A release é criada como **rascunho** — o responsável revisa, aprova e
@@ -69,6 +68,10 @@ irm <raw-url>/flux/scripts/install.ps1 | iex
   executa é exatamente o mesmo — estático musl — portanto funciona nas
   arquiteturas x64 e ARM64 de 64 bits). Termux de 32 bits não tem binário
   neste release.
+- **macOS x64 (Intel) não disponível**: os runners `macos-13` foram
+  descontinuados pelos GitHub Actions — não há mais como compilar binários
+  macOS Intel em CI. macOS ARM64 é o alvo mantido. Para uso em Intel,
+  compilar a partir do código-fonte ou aguardar uma fonte de binários Intel.
 - **musl estático**: os binários musl (`flux-linux-*-musl.tar.*`) são link-
   statico — não dependem de glibc no sistema alvo. Esses são os únicos
   binários que rodam em Termux (ou em distros-like musl/Alpine).

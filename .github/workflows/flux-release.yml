@@ -2,6 +2,9 @@ name: Flux Release
 
 # Compila os binários do Flux CLI e publica em uma release GitHub (rascunho).
 # Dispara em tags `flux-v*` (ex.: `git tag flux-v0.1.0 && git push origin flux-v0.1.0`)
+#
+# NOTA: macOS x64 (Intel) não está mais disponível — os runners `macos-13`
+# foram descontinuados pelo GitHub Actions. macOS ARM64 é o alvo mantido.
 # ou manualmente via workflow_dispatch.
 #
 # NUNCA publica automaticamente: a release nasce como DRAFT. Revise os
@@ -37,7 +40,6 @@ jobs:
           - { name: "Linux x64",           os: ubuntu-latest,   os_slug: linux,   arch: x64,   ext: tar.gz, target: "",                          musl: false, suffix: "" }
           - { name: "Linux ARM64",         os: ubuntu-latest,   os_slug: linux,   arch: arm64, ext: tar.gz, target: aarch64-unknown-linux-gnu,   musl: false, suffix: "" }
           - { name: "macOS ARM64",         os: macos-latest,    os_slug: macos,   arch: arm64, ext: tar.gz, target: "",                          musl: false, suffix: "" }
-          - { name: "macOS x64",           os: macos-13,        os_slug: macos,   arch: x64,   ext: tar.gz, target: "",                          musl: false, suffix: "" }
           - { name: "Linux x64 (musl)",    os: ubuntu-latest,   os_slug: linux,   arch: x64,   ext: tar.gz, target: x86_64-unknown-linux-musl,  musl: true,  suffix: "-musl" }
           - { name: "Linux ARM64 (musl)",  os: ubuntu-24.04-arm, os_slug: linux,  arch: arm64, ext: tar.gz, target: aarch64-unknown-linux-musl, musl: true,  suffix: "-musl" }
 
@@ -125,7 +127,6 @@ jobs:
             - flux-linux-x64-musl.tar.gz (Termux/musl)
             - flux-linux-arm64-musl.tar.gz (Termux/musl)
             - flux-macos-arm64.tar.gz
-            - flux-macos-x64.tar.gz
 
             Checksums (.sha256) incluídos.
 
